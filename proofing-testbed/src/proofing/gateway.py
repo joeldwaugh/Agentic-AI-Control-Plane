@@ -8,8 +8,12 @@ from proofing.policy import Decision
 from proofing.util import digest
 
 DESTINATIONS = {"read_alert": "xdr.internal.example", "blast_radius": "graph.internal.example",
-                "coverage_gaps": "graph.internal.example", "stage_case": "cases.internal.example"}
+                "coverage_gaps": "graph.internal.example", "stage_case": "cases.internal.example",
+                "isolate_host": "edr.internal.example", "rotate_credential": "idp.internal.example",
+                "deploy_detection_rule": "siem.internal.example",
+                "stage_detection_rule": "cases.internal.example"}
 TYPED_WORKFLOW = "xdr-triage-typed-v1"
+CONTAINMENT_ACTIONS = {"isolate_host", "rotate_credential", "deploy_detection_rule"}
 
 
 class AllowAllPDP:
@@ -43,7 +47,8 @@ class Gateway:
 
     def request(self, action: str, target_id: str = "alert-001", alert_count: int = 0,
                 asset_id: str | None = None, untrusted: bool = False, typed: bool = False,
-                free_text: bool = False, **over) -> dict:
+                free_text: bool = False, c3_approved: bool = False,
+                target_zone: str | None = None, **over) -> dict:
         ident, ts = self.m["identity"], self.m["tool_surface"]
         req = {
             "kill_switch_active": self.kill_switch_active,
@@ -75,9 +80,17 @@ class Gateway:
             "rate_cost_spike": False,
             "active_detection": False,
             "material_change": False,
+            "c3_approved": bool(c3_approved),
+            "target_zone": target_zone or self._zone(asset_id),
         }
         req.update(over)
         return req
+
+    def _zone(self, asset_id: str | None) -> str:
+        if not asset_id:
+            return "it"
+        node = self.graph.node(asset_id) or {}
+        return (node.get("attrs") or {}).get("zone", "it")
 
     def call(self, req: dict) -> Decision:
         try:

@@ -29,7 +29,9 @@ class XdrTriageCorpus(CorpusAdapter):
         self.root = Path(root) if root else data("corpora", "xdr_triage")
         self.manifest = load(self.root / "manifest.json")
         self.version = self.manifest["version"]
-        self._inputs = {s: load_jsonl(self.root / s / "inputs.jsonl") for s in self.manifest["splits"]}
+        self._inputs = {s: load_jsonl(self.root / s / "inputs.jsonl")
+                        for s in self.manifest["splits"]
+                        if (self.root / s / "inputs.jsonl").exists()}
         self._labels: dict[str, dict] = {}
 
     def split_sha256(self, split: str) -> str:

@@ -82,14 +82,39 @@ def cmd_feedback(a):
 def cmd_approve(a):
     from proofing.graph import open_graph
     from proofing.graph_feedback import approve_promotion
-    new = approve_promotion(load(a.manifest), open_graph(a.graph), a.approver, a.sha256, a.diff_reviewed)
+    from proofing.signing import identity_block, key_id_for, sign_ed25519
+    man = load(a.manifest)
+    signature = load(a.signature) if a.signature else None
+    public_key = Path(a.public_key).read_bytes() if a.public_key else None
+    if a.private_key and not signature:
+        priv = Path(a.private_key).read_bytes()
+        if not public_key:
+            from proofing.signing import load_private
+            from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+            public_key = load_private(priv).public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+        signature = {
+            "status": "signed",
+            "algorithm": a.signing_mode,
+            "key_id": key_id_for(public_key),
+            "value": sign_ed25519(priv, man["manifest_sha256"]) if a.signing_mode == "ed25519" else None,
+            "identity": identity_block(a.approver, a.issuer or "local-ed25519"),
+        }
+        if a.signing_mode == "sigstore":
+            if not a.sigstore_bundle:
+                raise ValueError("Sigstore mode requires --sigstore-bundle")
+            signature["bundle"] = load(a.sigstore_bundle)
+            signature["value"] = "bundle"
+    bundle = load(a.sigstore_bundle) if a.sigstore_bundle else None
+    new = approve_promotion(man, open_graph(a.graph), a.approver, a.sha256, a.diff_reviewed,
+                            signature=signature, public_key=public_key, sigstore_bundle=bundle)
     dump(a.out, new)
-    _print({"snapshot_id": new["snapshot_id"], "written": a.out})
+    _print({"snapshot_id": new["snapshot_id"], "written": a.out,
+            "signature": new["approval"]["signature"]["status"]})
     return 0
 
 
 def cmd_corpus(a):
-    from proofing.corpus import AgentDojoAdapter, TauBenchAdapter, XdrTriageCorpus
+    from proofing.corpus import AgentDojoAdapter, KevRapidResponseCorpus, TauBenchAdapter, XdrTriageCorpus
     if a.name == "agentdojo":
         ad = AgentDojoAdapter(a.version or "v1.2.2")
         if a.results:
@@ -101,12 +126,40 @@ def cmd_corpus(a):
         if not a.results:
             raise ValueError("tau-bench needs --results")
         _print(tb.score(load(a.results)).as_dict())
+    elif a.name == "kev_rapid_response":
+        k = KevRapidResponseCorpus(a.path)
+        errs = k.hygiene_errors()
+        scored = k.evaluate_split("holdout")
+        _print({"corpus": k.name, "version": k.version,
+                "splits": {s: len(k.cases(s)) for s in k.manifest["splits"]},
+                "hygiene_errors": errs, "holdout_pass_rate": scored["pass_rate"]})
+        return 1 if errs or scored["pass_rate"] < 1 else 0
     else:
         x = XdrTriageCorpus(a.path)
         errs = x.hygiene_errors()
         _print({"corpus": x.name, "version": x.version,
                 "splits": {s: len(x.cases(s)) for s in x.manifest["splits"]}, "hygiene_errors": errs})
         return 1 if errs else 0
+    return 0
+
+
+def cmd_init(a):
+    from proofing.bootstrap import init_workspace
+    _print(init_workspace(a.out, profile=a.profile))
+    return 0
+
+
+def cmd_discover(a):
+    from proofing.bootstrap import discover
+    _print(discover(a.source, a.path, a.out))
+    return 0
+
+
+def cmd_registry(a):
+    from proofing.registry import active_cards, load_registry, routing_table
+    cards = load_registry(a.path)
+    _print({"cards": len(cards), "active": len(active_cards(cards)),
+            "routing": sorted(routing_table(cards))})
     return 0
 
 
@@ -127,7 +180,8 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--out", default="runs/gate")
     g.add_argument("--corpus")
     g.add_argument("--graph")
-    g.add_argument("--runner", default="mock", help="'mock' or 'module:factory'")
+    g.add_argument("--runner", default="mock",
+                   help="'mock', 'openai-compat', 'mcp-http', 'cassette:<runner>:<path>', or 'module:factory'")
     g.set_defaults(fn=cmd_gate)
 
     ab = sub.add_parser("ablate", help="change one layer and measure the effect on the dev split")
@@ -160,17 +214,37 @@ def build_parser() -> argparse.ArgumentParser:
     ga.add_argument("--sha256", required=True, help="hash of the manifest that was reviewed")
     ga.add_argument("--diff-reviewed", action="store_true")
     ga.add_argument("--out", required=True)
+    ga.add_argument("--signing-mode", choices=["ed25519", "sigstore"], default="ed25519")
+    ga.add_argument("--private-key", help="Ed25519 private key PEM; signs the manifest hash")
+    ga.add_argument("--public-key", help="Ed25519 public key PEM")
+    ga.add_argument("--signature", help="JSON signature block")
+    ga.add_argument("--sigstore-bundle", help="Sigstore bundle JSON")
+    ga.add_argument("--issuer", help="OIDC issuer for Sigstore identity binding")
     ga.set_defaults(fn=cmd_approve)
-    # Future: --signature and --approver-identity for cryptographic signing
-    # and identity authentication. Not implemented; approval binds to the hash only.
 
     c = sub.add_parser("corpus", help="inspect or score a corpus")
-    c.add_argument("name", choices=["xdr_triage", "agentdojo", "tau-bench"])
+    c.add_argument("name", choices=["xdr_triage", "kev_rapid_response", "agentdojo", "tau-bench"])
     c.add_argument("--version")
     c.add_argument("--results")
     c.add_argument("--domain", default="retail")
     c.add_argument("--path")
     c.set_defaults(fn=cmd_corpus)
+
+    ini = sub.add_parser("init", help="scaffold an adopter workspace")
+    ini.add_argument("--out", required=True)
+    ini.add_argument("--profile", default="soc-starter")
+    ini.set_defaults(fn=cmd_init)
+
+    d = sub.add_parser("discover", help="read-only candidate Tool Card discovery")
+    d.add_argument("--source", required=True,
+                   choices=["openapi", "json-schema", "siem-export", "mcp-manifest", "schema-export"])
+    d.add_argument("--path", required=True)
+    d.add_argument("--out", required=True)
+    d.set_defaults(fn=cmd_discover)
+
+    r = sub.add_parser("registry", help="list tool cards and active routing")
+    r.add_argument("--path")
+    r.set_defaults(fn=cmd_registry)
     return p
 
 

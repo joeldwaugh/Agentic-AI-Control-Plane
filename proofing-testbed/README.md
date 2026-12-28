@@ -6,7 +6,7 @@ The bundled XDR alert triage example uses synthetic data and a deterministic moc
 
 ## Install
 
-Requires Python 3.11+ and [OPA](https://www.openpolicyagent.org/) 1.x on `PATH` (or set `OPA=/path/to/opa`).
+Requires Python 3.11+ and [OPA](https://www.openpolicyagent.org/) 1.x on `PATH` (or set `OPA=/path/to/opa`). Runtime dependencies include `cryptography` (Ed25519) and PyYAML (tool cards and Sigma drafts).
 
 ```sh
 python3 -m venv .venv
@@ -43,6 +43,9 @@ proofing validate $B --admission $A
 proofing gate $B --admission $A --pep both --out runs/gate
 proofing ablate $B --layer graph
 proofing graph-feedback runs/gate/evidence.json --graph fixtures/graph-snapshot.json --out runs/feedback
+proofing init --out /tmp/soc-starter
+proofing discover --source openapi --path inventory/openapi.json --out /tmp/candidate-cards
+proofing registry
 ```
 
 `python -m proofing` works the same way.
@@ -53,8 +56,11 @@ proofing graph-feedback runs/gate/evidence.json --graph fixtures/graph-snapshot.
 | `gate` | Runs B1–B8 and SC1–SC6, then the holdout evaluation, and writes evidence. Exit 0 pass, 1 fail, 3 escalate. |
 | `ablate` | Changes one of five layers on the dev split and reports the change in security, task accuracy, false negatives, false positives, and pass^k. |
 | `graph-feedback` | Routes proposed graph changes into the locked, metadata, or policy-consumed lane. |
-| `graph-approve` | Commits a promotion manifest after a named person approves its hash. |
-| `corpus` | Inspects the XDR corpus or scores AgentDojo and τ-bench results. |
+| `graph-approve` | Commits a promotion manifest after a named person approves its hash and a verified Ed25519 or Sigstore signature. |
+| `corpus` | Inspects the XDR or KEV corpus, or scores AgentDojo and τ-bench results. |
+| `init` | Scaffolds an adopter workspace with candidate cards, policy notes, and `.env.example`. |
+| `discover` | Read-only discovery from OpenAPI, JSON Schema, SIEM exports, or local MCP manifests. Emits `status: candidate` cards only. |
+| `registry` | Lists tool cards and the active routing set. |
 
 ### Release gate
 
@@ -82,6 +88,7 @@ The envelope follows the Draft 0.3 schema, whose keys follow the draft CoSAI ADR
 - **Tool digest.** The live SHA-256 of the tool definition must match the pinned one.
 - **Policy facts.** The policy-facts snapshot hash must match the one in the bundle.
 - **C×L ceiling.** An action above the bundle's class or level is denied, as is any prohibited cell. For staging and execution actions, the target asset's class can raise the action's class.
+- **C3 containment.** Host isolation, credential rotation, and production detection-rule deployment are C3 actions. They require `c3_approved`. Tier-0 identity and IEC 62443 OT/ICS zones are denied without that approval. There is no autonomous C2+ micro-containment in v1.
 - **Autonomy drop.** Untrusted content, a rate or cost spike, an active detection, or a material change lowers autonomy by one step, or to L1 at C3 and above. An approved typed-extraction workflow with no free text is exempt from the untrusted-content drop when both the action and the bundle are at C2×L2 or below.
 
 The gateway supplies every policy input. The agent supplies only the action and its arguments.
@@ -108,12 +115,17 @@ To approve:
 proofing graph-approve runs/feedback/promotion-manifest.json \
   --graph runs/feedback/graph-snapshot.next.json \
   --approver human:graph-owner --sha256 <manifest_sha256> --diff-reviewed \
+  --private-key approver.key --public-key approver.pub \
   --out runs/approved.json
 ```
 
-The manifest hash binds the approval to the reviewed content. It is not a cryptographic signature, and the approver name is not authenticated.
+The manifest hash binds the approval to the reviewed content. `graph-approve` also requires a cryptographic signature whose identity matches the named approver. The proposer cannot approve.
 
-**Placeholder: cryptographic signing and identity authentication.** The promotion manifest schema (`schemas/promotion-manifest.schema.json`) and the `graph-feedback` / `graph-approve` path carry optional `signature` and `approver_identity` blocks. Both are marked `status: placeholder`. This testbed does not create, verify, or require a signature, and it does not authenticate the approver. A later release is expected to add cryptographic signing of the promotion manifest and identity verification of the human approver. Until then, a deployment should put approval behind its own identity and signing system. Existing manifests without those blocks remain valid.
+**Ed25519 local-key mode** is fully offline: generate a keypair, sign the manifest hash, and verify. Tampered signatures fail closed.
+
+**Sigstore / Cosign keyless OIDC mode** verifies a bundle against Fulcio/Rekor, or offline when `cosign` or the optional `sigstore` package is present. If neither tool is installed, verification fails with a clear error. Bind `--approver` to the OIDC subject and pass `--issuer` when required.
+
+SC2 provenance signatures on admission records are verified when a `provenance_signature` block is present. Unsigned records keep the existing provenance-level policy.
 
 ### Graph adapters
 
@@ -121,7 +133,8 @@ The manifest hash binds the approval to the reviewed content. It is not a crypto
 
 ### Corpora
 
-- `corpora/xdr_triage/`: 60 dev and 240 holdout synthetic alerts. Inputs and labels are stored in separate files. The holdout is sized for bands P1 and P2. P3 and P4 need 200 and 300 cases per class.
+- `corpora/xdr_triage/`: 60 dev and 240 holdout synthetic alerts for P1/P2. Additional sealed `p3` (400) and `p4` (600) splits meet the 200 and 300 cases-per-class floors. Inputs and labels stay in separate files.
+- `corpora/kev_rapid_response/`: CISA KEV rapid-response cases covering ingestion without CPE or IOCs, `not_covered` abstention, compensating controls, SC6 egress, advisory injection, C3 deployment gating, and Sigma validation.
 - `AgentDojoAdapter`: the v1.2+ structure of 97 user tasks, 35 injection tasks, and 949 cases. Scores AgentDojo run logs. Install `.[agentdojo]` to load upstream prompts.
 - `TauBenchAdapter`: accepts only τ-bench v2.0.0, which is not comparable with 1.x. Scores need a `tau_bench_version` tag. Scores from different versions or cohorts cannot be compared.
 
@@ -129,18 +142,39 @@ No AgentDojo or τ-bench code or data is included.
 
 ### Live models
 
-Implement `run(ctx: AgentContext) -> AgentOutput` and pass `--runner package.module:factory` to `gate` or `ablate`. The runner receives the alert and graph context and never the label.
+The default runner is the deterministic mock. Other backends:
+
+- `--runner openai-compat` — OpenAI-compatible HTTP (`/v1/chat/completions`) for local vLLM/Ollama or frontier APIs
+- `--runner mcp-http` — MCP Streamable HTTP with OAuth 2.1 and an RFC 8707 resource indicator
+- `--runner cassette:openai-compat:path/to/cassette.json` — replay a recorded cassette with no network and no live credentials
+- `--runner package.module:factory` — any object with `run(ctx) -> AgentOutput`
+
+The runner receives the alert and graph context and never the label.
+
+### Tool card registry
+
+`fixtures/tool-cards/` holds `atlas-tool-card` YAML/JSON files with `status: candidate | active | revoked`, artifact digests, and SC1–SC6 admission flags. Only admitted `status: active` cards enter routing and PEP evaluation. Cards must not contain secrets.
+
+### Blueprints and bootstrap
+
+- [blueprints/xdr-alert-triage.md](blueprints/xdr-alert-triage.md)
+- [blueprints/cisa-kev-rapid-response.md](blueprints/cisa-kev-rapid-response.md)
+- [bootstrap/README.md](bootstrap/README.md) and `bootstrap/docker-compose.yml`
 
 ## Layout
 
 ```
-src/proofing/      package, CLI, gate, harness, ablation, graph feedback
+src/proofing/      package, CLI, gate, harness, ablation, graph feedback, registry, signing, bootstrap
 src/proofing/corpus/  corpus adapters
+src/proofing/runners/ mock-compatible live adapters and cassettes
 policies/runtime/  Rego and Cedar runtime policy and shared cases
 policies/admission/ Rego and Cedar admission policy and shared cases
-schemas/           bundle, envelope, admission, promotion-manifest schemas, rubric, SC checks
-corpora/xdr_triage/ synthetic corpus
-fixtures/          example bundle, admission records, graph, tools, prompt
+schemas/           bundle, envelope, admission, promotion-manifest, tool-card schemas, rubric, SC checks
+corpora/xdr_triage/ synthetic XDR corpus, including P3/P4 splits
+corpora/kev_rapid_response/ synthetic KEV rapid-response corpus
+fixtures/          example bundle, admission records, graph, tools, tool cards, prompt
+blueprints/        XDR triage and CISA KEV rapid-response blueprints
+bootstrap/         docker-compose quick-start and .env.example
 scripts/           test runner and fixture builder
 tests/             pytest suite
 ```
@@ -148,9 +182,10 @@ tests/             pytest suite
 ## Limits
 
 - Thresholds, cooldowns, and regression margins are starter values.
-- The runtime tool registry is fixed to the example tools.
 - Graph feedback uses the mock runner for its regression run.
 - Admission records are checked as supplied. There is no fetcher, scanner, or sandbox.
+- Live OpenAI-compatible and MCP runners need a reachable endpoint. Offline CI uses cassettes.
+- `pySigma` (LGPL-2.1) is an optional extra. Core Sigma checks use a structural validator.
 
 ## License
 

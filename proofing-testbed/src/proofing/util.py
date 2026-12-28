@@ -50,7 +50,15 @@ def file_sha256(path) -> str:
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    p = Path(path)
+    text = p.read_text(encoding="utf-8")
+    if p.suffix.lower() in {".yaml", ".yml"}:
+        try:
+            import yaml
+        except ImportError as e:
+            raise RuntimeError("PyYAML is required to read YAML tool cards") from e
+        return yaml.safe_load(text)
+    return json.loads(text)
 
 
 def dump(path, obj) -> Path:

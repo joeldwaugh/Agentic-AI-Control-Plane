@@ -243,6 +243,11 @@
     "recorded_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "provenance_signature": {
+      "description": "Optional SC2 cryptographic provenance signature. When present it is verified (Ed25519 or Sigstore) and a failure is an SC2 violation.",
+      "type": "object",
+      "additionalProperties": true
     }
   }
 }

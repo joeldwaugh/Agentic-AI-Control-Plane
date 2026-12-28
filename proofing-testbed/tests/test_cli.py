@@ -25,8 +25,13 @@ def test_cli_end_to_end(tmp_path):
     rc, f, err = cli("graph-feedback", o["evidence"], "--graph", GRAPH, "--out", tmp_path / "f")
     assert rc == 0 and f["promotion_status"] == "pending_human_approval", err
     man = json.loads(Path(f["promotion_manifest"]).read_text())
+    from proofing.signing import generate_ed25519
+    priv, pub = generate_ed25519()
+    (tmp_path / "k.pem").write_bytes(priv)
+    (tmp_path / "p.pem").write_bytes(pub)
     rc, _, err = cli("graph-approve", f["promotion_manifest"], "--graph", tmp_path / "f" / "graph-snapshot.next.json",
                      "--approver", "human:graph-owner", "--sha256", man["manifest_sha256"], "--diff-reviewed",
+                     "--private-key", tmp_path / "k.pem", "--public-key", tmp_path / "p.pem",
                      "--out", tmp_path / "approved.json")
     assert rc == 0, err
 

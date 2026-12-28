@@ -22,6 +22,9 @@ file.
      proofing-testbed/tests/
      proofing-testbed/fixtures/
      proofing-testbed/corpora/
+     proofing-testbed/bootstrap/docker-compose.yml
+     proofing-testbed/bootstrap/.env.example
+     proofing-testbed/blueprints/*.json
      proofing-testbed/pyproject.toml
      proofing-testbed/Makefile
      proofing-testbed/.gitignore
@@ -52,6 +55,8 @@ file.
      proofing-framework/README.md
      proofing-framework/proofing-framework-spec.md
      proofing-testbed/README.md
+     proofing-testbed/bootstrap/README.md
+     proofing-testbed/blueprints/*.md
 
    The full license text is in LICENSE-CC-BY-NC-4.0.
    https://creativecommons.org/licenses/by-nc/4.0/

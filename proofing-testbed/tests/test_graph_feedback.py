@@ -26,8 +26,8 @@ def test_metadata_applied_and_policy_pending(fb, graph):
     assert pm["requires_human_approval"] is True and pm["applied"] is False
     assert pm["manifest_sha256"] == manifest_hash(pm)
     assert {"diff", "holdout_regression_report", "poisoning_checks"} <= set(pm)
-    assert pm["signature"]["status"] == "placeholder"
-    assert pm["approver_identity"]["status"] == "placeholder"
+    assert pm["signature"]["status"] == "pending"
+    assert pm["approver_identity"]["status"] == "pending"
     assert pm["approver_identity"]["authenticated"] is False
     d = pm["diff"][0]
     assert new.node(d["node_id"])["policy"]["dependencies"] == d["before"]
@@ -77,28 +77,34 @@ def test_poisoning_checks(graph):
     assert len(poisoning_checks(graph, d)["findings"]) >= 5
 
 
-def test_approval(fb):
+def test_approval(fb, tmp_path):
+    from conftest import sign_manifest
     pm = fb["promotion_manifest"]
     g = InMemoryGraph(fb["new_snapshot"])
     h = pm["manifest_sha256"]
+    _, pub, signature = sign_manifest(h, "human:owner", tmp_path)
     for args in (("process:x", h, True), ("human:owner", "0" * 64, True), ("human:owner", h, False)):
         with pytest.raises(FeedbackError):
-            approve_promotion(pm, g, *args)
+            approve_promotion(pm, g, *args, signature=signature, public_key=pub)
     tampered = copy.deepcopy(pm)
     tampered["diff"][0]["after"] = []
     with pytest.raises(FeedbackError):
-        approve_promotion(tampered, g, "human:owner", h, True)
+        approve_promotion(tampered, g, "human:owner", h, True, signature=signature, public_key=pub)
     selfp = copy.deepcopy(pm)
     selfp["provenance"]["proposer"] = "human:owner"
     selfp["manifest_sha256"] = manifest_hash(selfp)
+    _, pub2, sig2 = sign_manifest(selfp["manifest_sha256"], "human:owner", tmp_path)
     with pytest.raises(FeedbackError):
-        approve_promotion(selfp, g, "human:owner", selfp["manifest_sha256"], True)
-    new = approve_promotion(pm, g, "human:graph-owner", h, True)
+        approve_promotion(selfp, g, "human:owner", selfp["manifest_sha256"], True,
+                          signature=sig2, public_key=pub2)
+    _, pub3, sig3 = sign_manifest(h, "human:graph-owner", tmp_path)
+    new = approve_promotion(pm, g, "human:graph-owner", h, True, signature=sig3, public_key=pub3)
     assert InMemoryGraph(new).policy_facts_sha256() == pm["candidate_policy_facts_sha256"]
-    assert new["approval"]["signature"]["status"] == "placeholder"
-    assert new["approval"]["approver_identity"]["authenticated"] is False
+    assert new["approval"]["signature"]["status"] == "verified"
+    assert new["approval"]["approver_identity"]["authenticated"] is True
     with pytest.raises(FeedbackError):
-        approve_promotion(pm, InMemoryGraph(new), "human:graph-owner", h, True)
+        approve_promotion(pm, InMemoryGraph(new), "human:graph-owner", h, True,
+                          signature=sig3, public_key=pub3)
 
 
 def test_failed_policy_gate_blocks_approval(gate_run, graph):

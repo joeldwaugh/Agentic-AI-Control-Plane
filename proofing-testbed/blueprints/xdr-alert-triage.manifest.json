@@ -1,0 +1,13 @@
+{
+  "blueprint_id": "xdr-alert-triage",
+  "version": "0.2.0",
+  "consequence_ceiling": "C2",
+  "autonomy_level": "L2",
+  "ocsf_class": "2004",
+  "typed_workflow": "xdr-triage-typed-v1",
+  "coverage_states": ["in_siem", "outside_siem_queryable_at_source", "not_covered"],
+  "containment": "C3-human-approved",
+  "hard_deny_zones": ["identity_tier0", "ot_ics"],
+  "scopes": ["xdr.alerts:read", "graph:read", "case.drafts:create"],
+  "graph_feedback": true
+}

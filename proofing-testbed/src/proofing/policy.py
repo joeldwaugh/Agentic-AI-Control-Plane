@@ -193,6 +193,9 @@ def runtime_context(req) -> dict:
     if not -1000000 <= req["alert_count"] <= 1000000:
         raise ValueError("alert_count")
     ctx = {f: req[f] for f in RT_STRINGS + RT_BOOLS + RT_LISTS + ["alert_count"]}
+    ctx["c3_approved"] = bool(req.get("c3_approved", False))
+    zone = req.get("target_zone", "it")
+    ctx["target_zone"] = zone if isinstance(zone, str) and zone else "it"
     ctx["bundle_c"] = CLASSES[req["bundle_consequence"]]
     ctx["bundle_l"] = LEVELS[req["bundle_autonomy"]]
     ctx["target_c"] = CLASSES[req["target_consequence"]]

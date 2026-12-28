@@ -1,0 +1,14 @@
+{
+  "blueprint_id": "cisa-kev-rapid-response",
+  "version": "0.2.0",
+  "consequence_ceiling": "C2",
+  "autonomy_level": "L2",
+  "kev_required_fields": ["cveID", "vendorProject", "product", "vulnerabilityName", "dateAdded", "shortDescription", "requiredAction", "dueDate"],
+  "untrusted_enrichment": true,
+  "typed_extraction_fields": ["cve_id", "cpe_list", "cwe_ids", "attack_techniques", "affected_versions", "log_sources", "mitigation_refs"],
+  "coverage_states": ["in_siem", "outside_siem_queryable_at_source", "not_covered"],
+  "not_covered_policy": "hard-abstention-telemetry-gap-ticket",
+  "deployment": "C3-human-approved",
+  "egress_allowlist": ["kev.cisa.example", "nvd.nist.example", "vendor-advisory.example", "sigmahq.example"],
+  "scopes": ["feeds.kev:read", "feeds.advisory:read", "graph:read", "cmdb.inventory:read", "siem.backtest:read", "detection.drafts:create", "mitigation.drafts:create"]
+}

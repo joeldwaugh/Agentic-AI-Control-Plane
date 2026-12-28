@@ -26,6 +26,8 @@ type Runtime = {
   rate_cost_spike: Bool,
   active_detection: Bool,
   material_change: Bool,
+  c3_approved: Bool,
+  target_zone: String,
   scopes: Set<String>,
   parent_scopes: Set<String>,
   exposed_tools: Set<String>,
