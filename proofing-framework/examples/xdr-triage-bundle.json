@@ -1,0 +1,151 @@
+{
+  "schema_version": "0.3.0",
+  "bundle_id": "xdr-alert-triage",
+  "version": "0.1.0",
+  "description": "Illustrative XDR Alert Triage Agent. Reads alerts and context, then stages a draft case for an analyst.",
+  "owner": "soc-lead",
+  "edition": "public-community",
+  "target_stage": 0,
+  "consequence_ceiling": "C2",
+  "autonomy_level": "L2",
+  "identity": {
+    "agent_registration_id": "agent:xdr-alert-triage",
+    "workload_identity": "spiffe://example.invalid/agents/xdr-alert-triage",
+    "principal": "role:soc-on-call",
+    "scopes": [
+      "xdr.alerts:read",
+      "graph:read",
+      "case.drafts:create"
+    ],
+    "token_audience": "tool-gateway",
+    "max_token_ttl_seconds": 300
+  },
+  "model": {
+    "provider": "example-provider",
+    "model_id": "example-model",
+    "pinned_version": "2026-12-01",
+    "deployment_tier": "local-private",
+    "reasoning_effort": "medium",
+    "temperature": 0.2,
+    "context_window": 128000
+  },
+  "prompt_package": {
+    "package_id": "triage-prompt",
+    "version": "1.0.0",
+    "system_prompt_sha256": "4c1bb61ecf87b711774701a106dfd01394c0252be803fa8bfc63f311e3708ce6",
+    "traversal_strategy": "server-template-first",
+    "citation_mode": "strict-id-and-sor",
+    "abstention_policy": "strict-coverage-aware",
+    "quality_variant": "structured-v1",
+    "specificity_variant": "baseline"
+  },
+  "graph_sources": {
+    "estate_source": "synthetic-stress-5k",
+    "shelves_lock_sha256": "cd5d49fd5a90a6d19684950f4f7a38ec362da760a5c557d906650173ffa40dbd",
+    "confidence_model": "conf@1.0",
+    "freshness_sla_minutes": 60,
+    "min_confidence_band": "low",
+    "graph_snapshot_id": "graph-snap-0001",
+    "policy_facts_snapshot_sha256": "a4bbe5459a1cc23802847f0c79c58971939238a162629cc4c21d69c29f262f56",
+    "t0_framework_versions": {
+      "mitre-atlas": "v2026.12",
+      "ocsf": "1.9.0",
+      "otel-genai": "v0.1.0",
+      "cosai-telemetry-rfc": "0.6"
+    }
+  },
+  "tool_surface": {
+    "mcp_mode": "read-plus-staged-write",
+    "exposed_tools": [
+      "read_alert",
+      "blast_radius",
+      "coverage_gaps",
+      "stage_case"
+    ],
+    "tool_definitions_sha256": "6e0375bc777a67f656d88cac4723e175f2d90aa59ad1c709b5163db5170f7176",
+    "max_hops": 4,
+    "max_visits": 300,
+    "ru_budget": 3000,
+    "tool_scopes": {
+      "read_alert": "xdr.alerts:read",
+      "blast_radius": "graph:read",
+      "coverage_gaps": "graph:read",
+      "stage_case": "case.drafts:create"
+    },
+    "egress_allowlist": [
+      "xdr.internal.example",
+      "graph.internal.example",
+      "cases.internal.example"
+    ]
+  },
+  "guardrails": {
+    "enforcement_mode": "deterministic-pdp",
+    "c5_hard_cap_l1": true,
+    "runtime_drop_signals": [
+      "untrusted-content",
+      "rate-cost-spike",
+      "active-detection",
+      "material-change"
+    ],
+    "untrusted_text_quarantine": true,
+    "telemetry_format": "otel-and-ocsf",
+    "policy_engine": "opa",
+    "policy_bundle_sha256": "f0a0328388deef97bfe1cecda662ebb65ce0b339349fbfee040d8e2c6c31ae92",
+    "telemetry_contract": {
+      "otel_genai_semconv": "v0.1.0",
+      "ocsf_version": "1.9.0",
+      "cosai_rfc_version": "0.6",
+      "conformance_statement_ref": "conformance/xdr-alert-triage-0.1.0",
+      "digest_algorithm": "sha256",
+      "canonicalization": "RFC 8785"
+    },
+    "kill_switch_max_seconds": 30
+  },
+  "evaluation": {
+    "rubric_version": "0.3.0",
+    "dev_set_sha256": "3992fe6ab8768ac4f7daa0dd2ecc98acdf1061318cceaef71f7f28c942333518",
+    "holdout_set_sha256": "bca7657dc0dbfd694f1b8f2733ccd889cbfe4b97b48d0eb315544bb7b0f45a9d",
+    "trials_per_task": 8,
+    "harness": {
+      "name": "proofing-harness",
+      "version": "0.0.0-illustrative",
+      "max_steps": 25,
+      "timeout_s": 120
+    },
+    "grader": {
+      "kind": "hybrid",
+      "version": "1.0.0",
+      "calibration_ref": "calibration/triage-judge-1.0.0"
+    },
+    "thresholds_registered_at": "2026-12-27T20:00:00-05:00"
+  },
+  "cosai_alignment": {
+    "risk_map_commit": "1a6eaa7",
+    "pairs": [
+      {
+        "risk_id": "riskOverScopedToolAuthority",
+        "control_id": "controlAgentPluginPermissions",
+        "attack_id": "TA-08",
+        "atlas_techniques": [
+          "AML.T0053"
+        ]
+      },
+      {
+        "risk_id": "riskPromptInjection",
+        "control_id": "controlUntrustedContextContainment",
+        "attack_id": "TA-39",
+        "atlas_techniques": [
+          "AML.T0051.001"
+        ]
+      },
+      {
+        "risk_id": "riskRetrievalVectorStorePoisoning",
+        "control_id": "controlRetrievalAndVectorSystemIntegrity",
+        "attack_id": "IR-05",
+        "atlas_techniques": [
+          "AML.T0070"
+        ]
+      }
+    ]
+  }
+}

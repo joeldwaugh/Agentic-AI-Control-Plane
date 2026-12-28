@@ -1,6 +1,6 @@
 # Appendix A. Control mappings
 
-This appendix maps the architecture's main controls to public frameworks. Identifiers were checked against these releases: NIST SP 800-53 Rev. 5 catalog release 5.2.0 [S8], OWASP Top 10 for Agentic Applications 2026 [S14], MITRE ATLAS v2026.10 [S18], and the CoSAI Risk Map at commit 37e7bed [S2]. NIST's SP 800-53 overlays for AI and agent systems, COSIS (formerly COSAiS), were not final on 30 October 2026 [S12]; remap when they are.
+This appendix maps the architecture's main controls to public frameworks. Identifiers were checked against these releases: NIST SP 800-53 Rev. 5 catalog release 5.2.0 [S8], OWASP Top 10 for Agentic Applications 2026 [S14], MITRE ATLAS v2026.12 [S18], and the CoSAI Risk Map at commit 1a6eaa7 [S2]. NIST's SP 800-53 overlays for AI and agent systems, COSIS (formerly COSAiS), were not final on 30 October 2026 [S12]; remap when they are.
 
 Mappings show where a control **contributes**. They are not claims of full coverage.
 
@@ -23,6 +23,10 @@ Mappings show where a control **contributes**. They are not claims of full cover
 | Memory provenance (9.2) | SI-10; SI-4 | Manage | ASI06 | AML.M0031 Memory Hardening | Retrieval and Vector System Integrity Management | Data |
 | Containment controller and playbooks (9.4) | IR-4 Incident Handling; IR-8 Incident Response Plan | Manage | ASI10 | n/a | Incident Response Management | Automation and Orchestration (cross-cutting) |
 | Recovery from release record (9.5) | CP-10 System Recovery and Reconstitution | Manage | ASI06, ASI10 | n/a | Agent Integrity Management | n/a |
+| Admission controller (3.3, 5.6) | SR-3, SR-4, SR-11, CM-14, SI-7 | Map, Manage | ASI04 | AML.M0014 Verify AI Artifacts | Third-Party Capability Admission Control; Tool-Server Supply Chain Integrity | Applications and Workloads |
+| Quarantined ingestion (5.6) | SC-44, SC-39, SI-3 | Measure | ASI04, ASI05 | AML.M0011 Restrict Library Loading | Model and Data Execution Integrity; Secure-by-Default ML Tooling | Applications and Workloads |
+| Runtime egress allowlist (7.3) | SC-7(5) | Manage | ASI04, ASI05 | AML.M0032 | Network Egress Control | Networks |
+| Policy-facts snapshot (7.3) | SI-7 | Govern | ASI06 | AML.M0024 | Tool Registry and Discovery Integrity | Data |
 
 ## A.2 Safety and industrial alignment for C4 and C5
 

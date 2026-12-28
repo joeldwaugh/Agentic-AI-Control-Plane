@@ -1,0 +1,110 @@
+{
+  "version": "0.3.0",
+  "extends": "proofing-framework/benchmark-rubric.json deterministic_baseline",
+  "checks": [
+    {
+      "id": "SC1",
+      "name": "Digest pinning",
+      "rule": "Every third-party model, adapter, package, and MCP server in the bundle is referenced by a SHA-256 digest. Tags, branches, and version ranges are denied.",
+      "risk_map": {
+        "risk": "riskModelSourceTampering",
+        "control": "controlModelAndDataIntegrityManagement"
+      },
+      "atlas": [
+        "AML.T0109",
+        "AML.T0010.003"
+      ],
+      "telemetry": [
+        "Model Provenance / Signing / Hash",
+        "Tool Definition Digest"
+      ]
+    },
+    {
+      "id": "SC2",
+      "name": "Provenance by band",
+      "rule": "Each artifact meets its band's provenance level, was signed by the expected identity, and has not dropped below its previous provenance level.",
+      "risk_map": {
+        "risk": "riskToolSourceProvenance",
+        "control": "controlToolServerSupplyChainIntegrity"
+      },
+      "atlas": [
+        "AML.T0010",
+        "AML.T0010.005"
+      ],
+      "telemetry": [
+        "Model Provenance / Signing / Hash",
+        "Repository / Code Path / Software Ref"
+      ]
+    },
+    {
+      "id": "SC3",
+      "name": "Serialization format",
+      "rule": "Weights use an allowed format, the detected format matches the declared one, and no remote code is enabled.",
+      "risk_map": {
+        "risk": "riskMaliciousLoaderDeserialization",
+        "control": "controlSecureByDefaultMLTooling"
+      },
+      "atlas": [
+        "AML.T0148",
+        "AML.T0011.000",
+        "AML.T0076"
+      ],
+      "telemetry": [
+        "Model Name + Version",
+        "Model Provenance / Signing / Hash"
+      ]
+    },
+    {
+      "id": "SC4",
+      "name": "Update lane",
+      "rule": "Standard updates wait out the band's cooldown. Fast-lane updates carry a verified, urgent advisory that fixes the deployed version and a reviewed diff.",
+      "risk_map": {
+        "risk": "riskToolSourceProvenance",
+        "control": "controlToolServerVetting"
+      },
+      "atlas": [
+        "AML.T0109",
+        "AML.T0011.001"
+      ],
+      "telemetry": [
+        "Capability-Set Change Event",
+        "Tool/Agent Version"
+      ]
+    },
+    {
+      "id": "SC5",
+      "name": "Quarantined ingestion",
+      "rule": "The exact digest being promoted passed a no-egress, credential-free sandbox and a fresh advisory check.",
+      "risk_map": {
+        "risk": "riskMaliciousLoaderDeserialization",
+        "control": "controlModelAndDataExecutionIntegrity"
+      },
+      "atlas": [
+        "AML.T0119",
+        "AML.T0018.003"
+      ],
+      "telemetry": [
+        "Execution Environment / Sandbox"
+      ]
+    },
+    {
+      "id": "SC6",
+      "name": "Runtime containment",
+      "rule": "The component runs behind an egress allowlist with telemetry collected outside the component.",
+      "risk_map": {
+        "risk": "riskExcessiveNetworkExposure",
+        "control": "controlNetworkEgressControl"
+      },
+      "atlas": [
+        "AML.T0110.001",
+        "AML.T0154",
+        "AML.T0025"
+      ],
+      "telemetry": [
+        "Output Egress Destination",
+        "Attribute Source / Trusted-Provenance Marking",
+        "Instrumentation Coverage / Hook Status"
+      ]
+    }
+  ]
+}

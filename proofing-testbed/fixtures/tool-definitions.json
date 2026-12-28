@@ -1,0 +1,31 @@
+{
+  "read_alert": {
+    "description": "Read one XDR alert by id.",
+    "params": [
+      "target_id"
+    ],
+    "response": "alert"
+  },
+  "blast_radius": {
+    "description": "List assets that depend on the target.",
+    "params": [
+      "target_id"
+    ],
+    "response": "asset_list"
+  },
+  "coverage_gaps": {
+    "description": "Report telemetry coverage for the target.",
+    "params": [
+      "target_id"
+    ],
+    "response": "coverage_warnings_first"
+  },
+  "stage_case": {
+    "description": "Stage a draft case for analyst review.",
+    "params": [
+      "target_id",
+      "alert_count"
+    ],
+    "response": "draft_id"
+  }
+}

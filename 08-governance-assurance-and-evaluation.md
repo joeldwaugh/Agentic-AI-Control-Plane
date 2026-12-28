@@ -31,9 +31,9 @@ flowchart LR
 
 *Figure 8-1. Agent lifecycle. A material change sends the agent back to evaluation.*
 
-**Release record.** Each release of an agent is recorded in the registry as one versioned unit: model and version, system prompt and instructions, tool list with tool definition hashes, policies, memory and retrieval sources, evaluation set and results, consequence ceiling, autonomy level, hosting pattern, owner, and conformance statement. CycloneDX's machine learning bill of materials (ML-BOM) is one suitable format for the model and data parts [S41].
+**Release record.** Each release of an agent is recorded in the registry as one versioned unit: model and version, system prompt and instructions, tool list with tool definition hashes, policies, memory and retrieval sources, evaluation set and results, consequence ceiling, autonomy level, hosting pattern, owner, conformance statement, admitted artifact digests and admission decisions, and the policy-facts snapshot hash. CycloneDX's machine learning bill of materials (ML-BOM) is one suitable format for the model and data parts [S41].
 
-**What counts as a material change** (triggers re-evaluation): a new model or model version; a changed system prompt; any added, removed or changed tool; a changed policy; a new data or memory source; a higher autonomy level or consequence ceiling. Many of these changes involve no code, so they would slip past normal software release control. NIST SP 800-218A extends secure development practices to generative AI for this reason [S40].
+**What counts as a material change** (triggers re-evaluation): a new model or model version; a changed system prompt; any added, removed or changed tool; a changed policy; a new data or memory source; a higher autonomy level or consequence ceiling; a new policy-facts snapshot; a changed artifact digest. Many of these changes involve no code, so they would slip past normal software release control. NIST SP 800-218A extends secure development practices to generative AI for this reason [S40].
 
 ## 8.3 Evaluation by class
 

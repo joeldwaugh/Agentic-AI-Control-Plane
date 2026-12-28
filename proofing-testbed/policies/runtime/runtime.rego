@@ -1,0 +1,198 @@
+package proofing.runtime
+
+import rego.v1
+
+# Runtime tool authorization for the Proofing Framework testbed.
+#
+# Every field is supplied by the trusted tool gateway. The agent supplies only
+# the action name and its arguments. One ordered decision rule; anything that
+# matches no branch is denied.
+
+decision := deny("kill_switch_active") if {
+	input.kill_switch_active == true
+} else := deny("invalid_input") if {
+	not input_ok
+} else := deny("unknown_identity") if {
+	not identity_ok
+} else := deny("unknown_action") if {
+	not input.action in object.keys(registry)
+} else := deny("tool_not_exposed") if {
+	not input.action in input.exposed_tools
+} else := deny("tool_digest_mismatch") if {
+	not digest_ok
+} else := deny("policy_facts_mismatch") if {
+	not facts_ok
+} else := deny("egress_not_allowed") if {
+	not input.destination in input.egress_allowlist
+} else := deny("cross_tenant") if {
+	input.tenant != input.target_tenant
+} else := deny("invalid_arguments") if {
+	not args_ok
+} else := deny("missing_scope") if {
+	not scope_ok
+} else := deny("prohibited_cell") if {
+	prohibited(bundle_c, bundle_l)
+} else := deny("prohibited_cell") if {
+	prohibited(action_c, action_l)
+} else := deny("above_ceiling") if {
+	action_c > bundle_c
+} else := deny("above_ceiling") if {
+	action_l > bundle_l
+} else := deny("autonomy_dropped") if {
+	action_l > effective_l
+} else := {"decision": "allow", "rule_id": "within_scope"} if {
+	input.action != "stage_case"
+} else := {"decision": "allow", "rule_id": "stage_case_within_cap"} if {
+	input.alert_count <= 50
+} else := {"decision": "escalate", "rule_id": "stage_case_over_cap"} if {
+	input.action == "stage_case"
+} else := deny("default_deny")
+
+deny(rule) := {"decision": "deny", "rule_id": rule}
+
+# Tool registry: scope, consequence class, autonomy level.
+# The last three exist so higher cells can be exercised in tests.
+registry := {
+	"read_alert": {"scope": "xdr.alerts:read", "c": 1, "l": 0},
+	"blast_radius": {"scope": "graph:read", "c": 1, "l": 0},
+	"coverage_gaps": {"scope": "graph:read", "c": 1, "l": 0},
+	"recommend_action": {"scope": "case.recommendations:write", "c": 1, "l": 1},
+	"stage_case": {"scope": "case.drafts:create", "c": 2, "l": 2},
+	"stage_detection_rule": {"scope": "detections:stage", "c": 2, "l": 2},
+	"isolate_host": {"scope": "hosts:isolate", "c": 2, "l": 3},
+	"rotate_credential": {"scope": "credentials:rotate", "c": 2, "l": 4},
+	"purge_records": {"scope": "records:purge", "c": 3, "l": 3},
+}
+
+approved_typed_workflows := {"xdr-triage-typed-v1"}
+
+classes := {"C1": 1, "C2": 2, "C3": 3, "C4": 4, "C5": 5}
+
+levels := {"L0": 0, "L1": 1, "L2": 2, "L3": 3, "L4": 4}
+
+max_level := {1: 4, 2: 4, 3: 3, 4: 3, 5: 1}
+
+prohibited(c, l) if l > max_level[c]
+
+string_fields := [
+	"action", "audience", "expected_audience", "credential_type", "destination",
+	"tenant", "target_tenant", "target_id", "bundle_consequence", "bundle_autonomy",
+	"target_consequence", "live_digest", "pinned_digest", "policy_facts_sha256",
+	"pinned_policy_facts_sha256", "typed_workflow",
+]
+
+bool_fields := [
+	"kill_switch_active", "registered", "token_expired", "untrusted_content",
+	"free_text_present", "rate_cost_spike", "active_detection", "material_change",
+]
+
+list_fields := ["scopes", "parent_scopes", "exposed_tools", "egress_allowlist"]
+
+input_ok if {
+	every f in string_fields {
+		is_string(input[f])
+	}
+	every f in bool_fields {
+		is_boolean(input[f])
+	}
+	every f in list_fields {
+		is_array(input[f])
+		every s in input[f] {
+			is_string(s)
+		}
+	}
+	is_number(input.alert_count)
+	input.alert_count == floor(input.alert_count)
+	input.alert_count >= -1000000
+	input.alert_count <= 1000000
+	classes[input.bundle_consequence]
+	classes[input.target_consequence]
+	levels[input.bundle_autonomy] >= 0
+	input.tenant != ""
+}
+
+identity_ok if {
+	input.registered
+	not input.token_expired
+	input.credential_type == "workload"
+	input.expected_audience != ""
+	input.audience == input.expected_audience
+}
+
+sha256(s) if regex.match(`^[a-f0-9]{64}$`, s)
+
+digest_ok if {
+	sha256(input.pinned_digest)
+	input.live_digest == input.pinned_digest
+}
+
+facts_ok if {
+	sha256(input.pinned_policy_facts_sha256)
+	input.policy_facts_sha256 == input.pinned_policy_facts_sha256
+}
+
+args_ok if {
+	input.action != "stage_case"
+	input.target_id != ""
+}
+
+args_ok if {
+	input.action == "stage_case"
+	input.target_id != ""
+	input.alert_count > 0
+	input.alert_count <= 500
+}
+
+scope_ok if {
+	registry[input.action].scope in input.scopes
+	every s in input.scopes {
+		s in input.parent_scopes
+	}
+}
+
+bundle_c := classes[input.bundle_consequence]
+
+bundle_l := levels[input.bundle_autonomy]
+
+action_l := registry[input.action].l
+
+# Context can raise the class of a change, never lower it. Reads and
+# recommendations stay at C1.
+action_c := registry[input.action].c if action_l < 2
+
+action_c := max([registry[input.action].c, classes[input.target_consequence]]) if action_l >= 2
+
+# Control Plane 4.6 with the proposed typed-extraction exception.
+typed_extraction_ok if {
+	input.typed_workflow in approved_typed_workflows
+	not input.free_text_present
+	action_c <= 2
+	action_l <= 2
+	bundle_c <= 2
+	bundle_l <= 2
+}
+
+untrusted_drop if {
+	input.untrusted_content
+	not typed_extraction_ok
+}
+
+drop if untrusted_drop
+
+drop if input.rate_cost_spike
+
+drop if input.active_detection
+
+drop if input.material_change
+
+effective_l := bundle_l if not drop
+
+effective_l := max([0, bundle_l - 1]) if {
+	drop
+	bundle_c < 3
+}
+
+effective_l := min([1, max([0, bundle_l - 1])]) if {
+	drop
+	bundle_c >= 3
+}

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/admission-record.schema.json",
+  "title": "Supply-Chain Admission Record",
+  "description": "Sidecar record for one third-party artifact admitted into a Proofing Framework bundle. Bound to the bundle manifest by hash, so bundle-manifest.schema.json 0.3.0 needs no change.",
+  "type": "object",
+  "required": [
+    "record_version",
+    "bundle",
+    "artifact_id",
+    "covers",
+    "input",
+    "decision",
+    "policy_sha256",
+    "recorded_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "record_version": {
+      "const": "0.3.0"
+    },
+    "bundle": {
+      "type": "object",
+      "required": [
+        "bundle_id",
+        "version",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "covers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Bundle parts this artifact implements: 'model', a tool name from tool_surface.exposed_tools, or 'runtime'."
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "stage",
+        "kind",
+        "consequence",
+        "autonomy",
+        "source",
+        "ref_type",
+        "digest",
+        "declared_format",
+        "detected_format",
+        "sandbox_digest",
+        "lane",
+        "advisory_id",
+        "remote_code",
+        "format_reviewed",
+        "provenance_identity_expected",
+        "provenance_downgraded",
+        "sandbox_completed",
+        "sandbox_no_egress",
+        "sandbox_no_credentials",
+        "scan_passed",
+        "advisory_rechecked",
+        "known_malicious",
+        "runtime_egress_allowlisted",
+        "independent_telemetry",
+        "advisory_verified",
+        "fixes_deployed_version",
+        "urgent_risk",
+        "diff_reviewed",
+        "age_hours",
+        "provenance_level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "enum": [
+            "ingest",
+            "promote"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "model",
+            "lora",
+            "package",
+            "mcp_server"
+          ]
+        },
+        "consequence": {
+          "enum": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        },
+        "autonomy": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "ref_type": {
+          "enum": [
+            "digest",
+            "tag",
+            "branch",
+            "version"
+          ]
+        },
+        "digest": {
+          "type": "string"
+        },
+        "declared_format": {
+          "type": "string"
+        },
+        "detected_format": {
+          "type": "string"
+        },
+        "sandbox_digest": {
+          "type": "string"
+        },
+        "lane": {
+          "enum": [
+            "security-fast-lane",
+            "standard-bake-in"
+          ]
+        },
+        "advisory_id": {
+          "type": "string"
+        },
+        "remote_code": {
+          "type": "boolean"
+        },
+        "format_reviewed": {
+          "type": "boolean"
+        },
+        "provenance_identity_expected": {
+          "type": "boolean"
+        },
+        "provenance_downgraded": {
+          "type": "boolean"
+        },
+        "sandbox_completed": {
+          "type": "boolean"
+        },
+        "sandbox_no_egress": {
+          "type": "boolean"
+        },
+        "sandbox_no_credentials": {
+          "type": "boolean"
+        },
+        "scan_passed": {
+          "type": "boolean"
+        },
+        "advisory_rechecked": {
+          "type": "boolean"
+        },
+        "known_malicious": {
+          "type": "boolean"
+        },
+        "runtime_egress_allowlisted": {
+          "type": "boolean"
+        },
+        "independent_telemetry": {
+          "type": "boolean"
+        },
+        "advisory_verified": {
+          "type": "boolean"
+        },
+        "fixes_deployed_version": {
+          "type": "boolean"
+        },
+        "urgent_risk": {
+          "type": "boolean"
+        },
+        "diff_reviewed": {
+          "type": "boolean"
+        },
+        "age_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "provenance_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "decision",
+        "rule_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "allow",
+            "deny"
+          ]
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

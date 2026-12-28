@@ -2,6 +2,7 @@
 
 | Term | Meaning in this paper |
 |---|---|
+| **Admission controller** | The component that fetches third-party models, adapters, packages and tool servers by digest, inspects them in quarantine, and promotes them to the registry only when admission policy allows (Sections 3.3 and 5.6; Appendix C) |
 | **Agent** | Software that uses a language model to decide which steps to take and which tools to call to complete a task |
 | **Approval service** | The component that shows a proposed action to the right people and records their decision |
 | **Autonomy level (L0 to L4)** | How much an agent may do without a person deciding: Observe, Recommend, Stage, Act with approval, Act within bounds (Section 4.2) |
@@ -26,6 +27,7 @@
 | **OT** | Operational technology: systems that monitor or control physical equipment and processes |
 | **OWASP** | Open Worldwide Application Security Project |
 | **PDP / PEP** | Policy decision point / policy enforcement point, as in NIST SP 800-207 |
+| **Policy-facts snapshot** | A pinned, reviewed copy of the graph facts the policy engine may read, identified by its hash (Sections 5.3 and 7.3) |
 | **Principal** | The person on whose authority an agent is acting |
 | **Release record** | The versioned registry record of everything that defines an agent release: model, prompts, tools, policies, data sources, evaluation results |
 | **RFC** | Request for Comments (an IETF document, or the CoSAI telemetry draft's status) |

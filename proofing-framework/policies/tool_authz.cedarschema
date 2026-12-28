@@ -1,0 +1,36 @@
+entity Agent = {
+  registered: Bool,
+  scopes: Set<String>,
+};
+
+entity Tool;
+
+action read_alert appliesTo {
+  principal: Agent,
+  resource: Tool,
+  context: { audience: String, token_expired: Bool, destination: String, target_id: String }
+};
+
+action blast_radius appliesTo {
+  principal: Agent,
+  resource: Tool,
+  context: { audience: String, token_expired: Bool, destination: String, target_id: String }
+};
+
+action coverage_gaps appliesTo {
+  principal: Agent,
+  resource: Tool,
+  context: { audience: String, token_expired: Bool, destination: String, target_id: String }
+};
+
+action stage_case appliesTo {
+  principal: Agent,
+  resource: Tool,
+  context: { audience: String, token_expired: Bool, destination: String, alert_count: Long }
+};
+
+action isolate_host appliesTo {
+  principal: Agent,
+  resource: Tool,
+  context: { audience: String, token_expired: Bool, destination: String }
+};

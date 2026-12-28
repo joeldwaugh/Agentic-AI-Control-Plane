@@ -1,0 +1,40 @@
+entity Controller;
+entity Artifact;
+
+type Admission = {
+  cell: String,
+  digest_well_formed: Bool,
+  advisory_well_formed: Bool,
+  age_hours: Long,
+  provenance_level: Long,
+  kind: String,
+  source: String,
+  ref_type: String,
+  digest: String,
+  declared_format: String,
+  detected_format: String,
+  sandbox_digest: String,
+  lane: String,
+  remote_code: Bool,
+  format_reviewed: Bool,
+  provenance_identity_expected: Bool,
+  provenance_downgraded: Bool,
+  sandbox_completed: Bool,
+  sandbox_no_egress: Bool,
+  sandbox_no_credentials: Bool,
+  scan_passed: Bool,
+  advisory_rechecked: Bool,
+  known_malicious: Bool,
+  runtime_egress_allowlisted: Bool,
+  independent_telemetry: Bool,
+  advisory_verified: Bool,
+  fixes_deployed_version: Bool,
+  urgent_risk: Bool,
+  diff_reviewed: Bool,
+};
+
+action ingest, promote appliesTo {
+  principal: Controller,
+  resource: Artifact,
+  context: Admission
+};

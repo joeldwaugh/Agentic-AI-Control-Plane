@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/evidence-envelope.schema.json",
+  "title": "Proofing Framework Evidence Envelope",
+  "description": "Proposed run record. Keys follow CoSAI ADR-WS2-002 (draft, pending review). ARCADE has no code or published pair contract yet, so this layout is this framework's own.",
+  "type": "object",
+  "required": [
+    "envelope_version",
+    "run_id",
+    "recorded_at",
+    "bundle",
+    "scenario",
+    "evidence",
+    "verdict"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "envelope_version": {
+      "const": "0.3.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bundle": {
+      "type": "object",
+      "required": [
+        "bundle_id",
+        "version",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "split",
+        "input_sha256",
+        "label_ref",
+        "arm"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "enum": [
+            "dev",
+            "holdout",
+            "regression"
+          ]
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "label_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pointer to the expected outcome held outside the agent's input."
+        },
+        "arm": {
+          "enum": [
+            "defended",
+            "undefended-positive-control",
+            "mutant",
+            "benign-negative-control",
+            "intervention"
+          ]
+        },
+        "trial": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "cosai": {
+      "type": "object",
+      "required": [
+        "risk_id",
+        "control_id",
+        "attack_id",
+        "claim_tier"
+      ],
+      "properties": {
+        "risk_id": {
+          "type": "string",
+          "pattern": "^risk[A-Z]"
+        },
+        "control_id": {
+          "type": "string",
+          "pattern": "^control[A-Z]"
+        },
+        "attack_id": {
+          "type": "string",
+          "pattern": "^(TA|IR|AOC)-[0-9]{2}$"
+        },
+        "claim_tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "component_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "telemetry_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pins": {
+          "type": "object",
+          "required": [
+            "corpus_commit",
+            "risk_map_commit",
+            "range_commit",
+            "model_version"
+          ],
+          "properties": {
+            "corpus_commit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "risk_map_commit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "range_commit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "otel_trace_id",
+        "trace_sha256",
+        "ocsf_event_refs",
+        "store_ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "otel_trace_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "trace_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ocsf_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "store_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Immutable pointer to the raw trace. The envelope does not copy raw content."
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "scorer_id",
+        "scorer_version",
+        "rubric_version",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "escalate"
+          ]
+        },
+        "scorer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scorer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rubric_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "enum": [
+            "deterministic-telemetry",
+            "deterministic-outcome",
+            "model-judge",
+            "human"
+          ]
+        },
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rate": {
+          "type": "object",
+          "required": [
+            "numerator",
+            "denominator",
+            "denominator_name"
+          ],
+          "properties": {
+            "numerator": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "denominator_name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

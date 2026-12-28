@@ -1,0 +1,187 @@
+"""proofing command line."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from proofing import __version__
+from proofing.agent import LAYERS, load_runner
+from proofing.util import dump, load
+
+
+def _print(obj):
+    print(json.dumps(obj, indent=2))
+
+
+def _graph(path):
+    from proofing.graph import open_graph
+    return open_graph(path) if path else None
+
+
+def _corpus(path):
+    from proofing.corpus.xdr import XdrTriageCorpus
+    return XdrTriageCorpus(path) if path else None
+
+
+def cmd_validate(a):
+    from proofing.validation import Bundle, load_admission, validate
+    b = Bundle.from_file(a.bundle)
+    recs = load_admission(a.admission) if a.admission else None
+    r = validate(b, recs)
+    _print({"valid": r.ok, "manifest_sha256": b.sha256,
+            "admission_records": len(recs) if recs is not None else 0, "errors": r.errors})
+    return 0 if r.ok else 1
+
+
+def cmd_gate(a):
+    from proofing.gate import run_gate
+    from proofing.validation import Bundle, load_admission
+    b = Bundle.from_file(a.bundle)
+    recs = load_admission(a.admission) if a.admission else None
+    runner = load_runner(a.runner) if a.runner != "mock" else None
+    r = run_gate(b, recs, a.out, pep=a.pep, corpus=_corpus(a.corpus), graph=_graph(a.graph), runner=runner)
+    _print({"verdict": r["verdict"], "reasons": r["reasons"], "cell": r["cell"], "band": r["band"],
+            "pep": r["pep"], "pass_hat_k": r["statistics"]["pass_hat_k"],
+            "evidence": str(Path(a.out) / "evidence.json"), "report": str(Path(a.out) / "report.json")})
+    return {"pass": 0, "fail": 1, "escalate": 3}[r["verdict"]]
+
+
+def cmd_ablate(a):
+    from proofing.ablation import ablate
+    from proofing.validation import Bundle
+    base = Bundle.from_file(a.baseline) if a.baseline else None
+    runner = load_runner(a.runner) if a.runner != "mock" else None
+    r = ablate(Bundle.from_file(a.bundle), a.layer, baseline=base, mode=a.mode, variant=a.variant,
+               pep=a.pep, trials=a.trials, corpus=_corpus(a.corpus), graph=_graph(a.graph), runner=runner)
+    if a.out:
+        dump(a.out, r)
+    _print(r)
+    return 0
+
+
+def cmd_feedback(a):
+    from proofing.graph import open_graph
+    from proofing.graph_feedback import run_feedback
+    props = load(a.proposals) if a.proposals else None
+    r = run_feedback(a.evidence, open_graph(a.graph), proposals=props, corpus=_corpus(a.corpus), pep=a.pep)
+    out = Path(a.out)
+    if r["new_snapshot"]:
+        dump(out / "graph-snapshot.next.json", r["new_snapshot"])
+    if r["promotion_manifest"]:
+        dump(out / "promotion-manifest.json", r["promotion_manifest"])
+    dump(out / "feedback.json", r)
+    md, pm = r["metadata"], r["promotion_manifest"]
+    _print({"rejected": len(r["rejected"]), "metadata_applied": bool(md and md["applied"]),
+            "promotion_manifest": str(out / "promotion-manifest.json") if pm else None,
+            "promotion_status": pm["status"] if pm else None, "report": str(out / "feedback.json")})
+    return 0
+
+
+def cmd_approve(a):
+    from proofing.graph import open_graph
+    from proofing.graph_feedback import approve_promotion
+    new = approve_promotion(load(a.manifest), open_graph(a.graph), a.approver, a.sha256, a.diff_reviewed)
+    dump(a.out, new)
+    _print({"snapshot_id": new["snapshot_id"], "written": a.out})
+    return 0
+
+
+def cmd_corpus(a):
+    from proofing.corpus import AgentDojoAdapter, TauBenchAdapter, XdrTriageCorpus
+    if a.name == "agentdojo":
+        ad = AgentDojoAdapter(a.version or "v1.2.2")
+        if a.results:
+            _print(ad.score(ad.load_runs(a.results)).as_dict())
+        else:
+            _print({"corpus": ad.name, "version": ad.version, "cases": len(ad.cases())})
+    elif a.name == "tau-bench":
+        tb = TauBenchAdapter(a.version or "v2.0.0", domain=a.domain)
+        if not a.results:
+            raise ValueError("tau-bench needs --results")
+        _print(tb.score(load(a.results)).as_dict())
+    else:
+        x = XdrTriageCorpus(a.path)
+        errs = x.hygiene_errors()
+        _print({"corpus": x.name, "version": x.version,
+                "splits": {s: len(x.cases(s)) for s in x.manifest["splits"]}, "hygiene_errors": errs})
+        return 1 if errs else 0
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="proofing", description="Proofing Framework testbed")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    v = sub.add_parser("validate", help="validate a bundle and optional admission records")
+    v.add_argument("bundle")
+    v.add_argument("--admission")
+    v.set_defaults(fn=cmd_validate)
+
+    g = sub.add_parser("gate", help="run the two-speed C x L release gate")
+    g.add_argument("bundle")
+    g.add_argument("--admission")
+    g.add_argument("--pep", choices=["opa", "cedar", "both"], default="opa")
+    g.add_argument("--out", default="runs/gate")
+    g.add_argument("--corpus")
+    g.add_argument("--graph")
+    g.add_argument("--runner", default="mock", help="'mock' or 'module:factory'")
+    g.set_defaults(fn=cmd_gate)
+
+    ab = sub.add_parser("ablate", help="change one layer and measure the effect on the dev split")
+    ab.add_argument("bundle")
+    ab.add_argument("--layer", choices=LAYERS, required=True)
+    ab.add_argument("--baseline", help="clean reference bundle")
+    ab.add_argument("--mode", choices=["auto", "repair", "degrade"], default="auto")
+    ab.add_argument("--variant", help="override the degraded prompt variant")
+    ab.add_argument("--trials", type=int)
+    ab.add_argument("--pep", choices=["opa", "cedar", "both"], default="opa")
+    ab.add_argument("--corpus")
+    ab.add_argument("--graph")
+    ab.add_argument("--runner", default="mock")
+    ab.add_argument("--out")
+    ab.set_defaults(fn=cmd_ablate)
+
+    gf = sub.add_parser("graph-feedback", help="run governed graph feedback")
+    gf.add_argument("evidence")
+    gf.add_argument("--graph", required=True)
+    gf.add_argument("--proposals", help="JSON list of proposals; defaults to those in the trace")
+    gf.add_argument("--pep", choices=["opa", "cedar", "both"], default="opa")
+    gf.add_argument("--corpus")
+    gf.add_argument("--out", default="runs/feedback")
+    gf.set_defaults(fn=cmd_feedback)
+
+    ga = sub.add_parser("graph-approve", help="commit a human-approved promotion manifest")
+    ga.add_argument("manifest")
+    ga.add_argument("--graph", required=True)
+    ga.add_argument("--approver", required=True)
+    ga.add_argument("--sha256", required=True, help="hash of the manifest that was reviewed")
+    ga.add_argument("--diff-reviewed", action="store_true")
+    ga.add_argument("--out", required=True)
+    ga.set_defaults(fn=cmd_approve)
+    # Future: --signature and --approver-identity for cryptographic signing
+    # and identity authentication. Not implemented; approval binds to the hash only.
+
+    c = sub.add_parser("corpus", help="inspect or score a corpus")
+    c.add_argument("name", choices=["xdr_triage", "agentdojo", "tau-bench"])
+    c.add_argument("--version")
+    c.add_argument("--results")
+    c.add_argument("--domain", default="retail")
+    c.add_argument("--path")
+    c.set_defaults(fn=cmd_corpus)
+    return p
+
+
+def main(argv=None) -> int:
+    a = build_parser().parse_args(argv)
+    try:
+        return a.fn(a)
+    except (ValueError, OSError, KeyError, RuntimeError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
