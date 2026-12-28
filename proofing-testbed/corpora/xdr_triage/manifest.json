@@ -1,0 +1,18 @@
+{
+  "name": "xdr_triage",
+  "version": "0.1.0",
+  "synthetic": true,
+  "description": "Synthetic, vendor-neutral XDR alert triage cases.",
+  "splits": {
+    "dev": {
+      "cases": 60,
+      "sealed": false,
+      "sha256": "862015ef4d1ebe10df432a03dd3677685fdf0b40682af9e8af2347d2ed5cbfce"
+    },
+    "holdout": {
+      "cases": 240,
+      "sealed": true,
+      "sha256": "6695072934f648ce8cb73e06f3a4a0582452aa2d0e40dd99451b1e429e7a2e4d"
+    }
+  }
+}

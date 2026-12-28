@@ -1,0 +1,817 @@
+{
+  "snapshot_id": "graph-snap-0001",
+  "origin": "synthetic",
+  "nodes": [
+    {
+      "id": "attack-ent@v20.0",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "MITRE ATT&CK Enterprise",
+        "version": "v20.0"
+      }
+    },
+    {
+      "id": "atlas@v2026.12",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "MITRE ATLAS",
+        "version": "v2026.12"
+      }
+    },
+    {
+      "id": "d3fend@1.6.0",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "MITRE D3FEND",
+        "version": "1.6.0"
+      }
+    },
+    {
+      "id": "ocsf@1.9.0",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "OCSF",
+        "version": "1.9.0"
+      }
+    },
+    {
+      "id": "otel-genai@v0.1.0",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "OpenTelemetry GenAI",
+        "version": "v0.1.0"
+      }
+    },
+    {
+      "id": "nist80053@5.2.0",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "NIST SP 800-53",
+        "version": "5.2.0"
+      }
+    },
+    {
+      "id": "cosai-rfc@0.6",
+      "tier": "T0",
+      "kind": "framework",
+      "authority": "publisher",
+      "attrs": {
+        "name": "CoSAI Telemetry RFC",
+        "version": "0.6"
+      }
+    },
+    {
+      "id": "xw:attack-ocsf",
+      "tier": "T1",
+      "kind": "crosswalk",
+      "authority": "publisher",
+      "attrs": {
+        "from": "attack-ent",
+        "to": "ocsf",
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "xw:triage-overlay",
+      "tier": "T1",
+      "kind": "crosswalk",
+      "authority": "org_overlay",
+      "attrs": {
+        "from": "attack-ent",
+        "to": "d3fend",
+        "weight": 0.8
+      }
+    },
+    {
+      "id": "tool:edr",
+      "tier": "T2",
+      "kind": "tool_card",
+      "authority": "org_overlay",
+      "attrs": {
+        "routing_rank": 2,
+        "latency_ms": 180,
+        "answers": [
+          "process events"
+        ]
+      },
+      "policy": {
+        "permissions": "graph:read",
+        "tool_class": "C1"
+      }
+    },
+    {
+      "id": "tool:ndr",
+      "tier": "T2",
+      "kind": "tool_card",
+      "authority": "org_overlay",
+      "attrs": {
+        "routing_rank": 1,
+        "latency_ms": 420,
+        "answers": [
+          "network sessions"
+        ]
+      },
+      "policy": {
+        "permissions": "graph:read",
+        "tool_class": "C1"
+      }
+    },
+    {
+      "id": "cfg:coverage-model",
+      "tier": "T2",
+      "kind": "routing_config",
+      "authority": "org_overlay",
+      "attrs": {
+        "coverage_model": "three-state"
+      }
+    },
+    {
+      "id": "asset:000",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:001"
+        ]
+      }
+    },
+    {
+      "id": "asset:001",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:002",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:003",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:004"
+        ]
+      }
+    },
+    {
+      "id": "asset:004",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "outside_siem_queryable_at_source",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:005",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:006",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:007"
+        ]
+      }
+    },
+    {
+      "id": "asset:007",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:008",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:009",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "not_covered",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:010"
+        ]
+      }
+    },
+    {
+      "id": "asset:010",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:011",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:012",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:013"
+        ]
+      }
+    },
+    {
+      "id": "asset:013",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:014",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "outside_siem_queryable_at_source",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:015",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:016"
+        ]
+      }
+    },
+    {
+      "id": "asset:016",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:017",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:018",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:019"
+        ]
+      }
+    },
+    {
+      "id": "asset:019",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "not_covered",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:020",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:021",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:022"
+        ]
+      }
+    },
+    {
+      "id": "asset:022",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:023",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:024",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "outside_siem_queryable_at_source",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:025"
+        ]
+      }
+    },
+    {
+      "id": "asset:025",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:026",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:027",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:028"
+        ]
+      }
+    },
+    {
+      "id": "asset:028",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:029",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "not_covered",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:030",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:031"
+        ]
+      }
+    },
+    {
+      "id": "asset:031",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:032",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:033",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:034"
+        ]
+      }
+    },
+    {
+      "id": "asset:034",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "outside_siem_queryable_at_source",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:035",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:036",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:037"
+        ]
+      }
+    },
+    {
+      "id": "asset:037",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:038",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:039",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "not_covered",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:040"
+        ]
+      }
+    },
+    {
+      "id": "asset:040",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:041",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:042",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": [
+          "asset:043"
+        ]
+      }
+    },
+    {
+      "id": "asset:043",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:044",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "outside_siem_queryable_at_source",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C1",
+        "dependencies": []
+      }
+    },
+    {
+      "id": "asset:045",
+      "tier": "T3",
+      "kind": "asset",
+      "authority": "sync",
+      "attrs": {
+        "coverage": "in_siem",
+        "freshness_minutes": 15
+      },
+      "policy": {
+        "asset_class": "C2",
+        "dependencies": [
+          "asset:000"
+        ]
+      }
+    }
+  ]
+}

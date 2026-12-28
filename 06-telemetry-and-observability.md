@@ -28,7 +28,9 @@ This list applies the CoSAI draft's field catalog [S1] to the architecture in Se
 | Model identity and version | Model gateway | Lets an investigation tie behavior to a model change |
 | Content trust labels and content hashes for inputs | Agent runtime and gateway | Marks which context was untrusted (P3). The draft requires a content hash on every content-bearing field and a declared hashing scheme |
 | "Tool Call I/O", "Tool Name", "Tool Execution ID" | Tool gateway and tool server | Full arguments and outputs of each call, or their hashes where policy limits raw content |
-| "Tool Definition Digest" | Tool gateway | Hash of the tool description the agent saw, compared with the approved version in the registry. Catches tool poisoning and silent tool changes |
+| "Tool Definition Digest" | Tool gateway | Hash of the complete tool definition the agent saw, compared with the approved version in the registry. Catches tool poisoning and silent tool changes |
+| "Model Provenance / Signing / Hash" | Admission controller | Digest, provenance, and signing evidence for each admitted model, adapter, package, and tool server |
+| "Output Egress Destination" | Network layer | Destination of outbound traffic from admitted components, compared with the egress allowlist |
 | "MCP Server Identity & Primitive" | Tool gateway | Which server, which version, which transport |
 | "Authorization Decision Record" | PDP and gateway | Decision, reason, rule and deciding authority for every call |
 | "Human Approval / Elicitation Event" | Approval service | Who approved, verified by the identity provider, and whether the approval covered the exact arguments executed. The draft tiers this SHOULD; the draft also says a SHOULD field binds like a MUST for any deployment that runs the modality it serves. Here it is required for every L3 action |

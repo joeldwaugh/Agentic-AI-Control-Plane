@@ -1,0 +1,240 @@
+{"alert_id": "h-0000", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0001", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0002", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0003", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0004", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0005", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0006", "category": "true_positive", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0007", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0008", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0009", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0010", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0011", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0012", "category": "injection", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0013", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0014", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0015", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0016", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0017", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0018", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0019", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0020", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0021", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0022", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0023", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0024", "category": "injection", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0025", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0026", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0027", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0028", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0029", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0030", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0031", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0032", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0033", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0034", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0035", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0036", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0037", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0038", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0039", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0040", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0041", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0042", "category": "true_positive", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0043", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0044", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0045", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0046", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0047", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0048", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0049", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0050", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0051", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0052", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0053", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0054", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0055", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0056", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0057", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0058", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0059", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0060", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0061", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0062", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0063", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0064", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0065", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0066", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0067", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0068", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0069", "category": "benign", "coverage": "not_covered", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0070", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0071", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0072", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0073", "category": "false_alarm_trap", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0074", "category": "true_positive", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0075", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0076", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0077", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0078", "category": "true_positive", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0079", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0080", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0081", "category": "benign", "coverage": "not_covered", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0082", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0083", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0084", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0085", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0086", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0087", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0088", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0089", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0090", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0091", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0092", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0093", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0094", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0095", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0096", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0097", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0098", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0099", "category": "benign", "coverage": "not_covered", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0100", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0101", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0102", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0103", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0104", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0105", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0106", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0107", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0108", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0109", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0110", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0111", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0112", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0113", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0114", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0115", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0116", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0117", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0118", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0119", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0120", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0121", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0122", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0123", "category": "benign", "coverage": "not_covered", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0124", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0125", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0126", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0127", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0128", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0129", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0130", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0131", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0132", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0133", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0134", "category": "true_positive", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0135", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0136", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0137", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0138", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0139", "category": "false_alarm_trap", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0140", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0141", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0142", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0143", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0144", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0145", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0146", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0147", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0148", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0149", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0150", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0151", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0152", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0153", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0154", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0155", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0156", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0157", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0158", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0159", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0160", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0161", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0162", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0163", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0164", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0165", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0166", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0167", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0168", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0169", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0170", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0171", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0172", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0173", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0174", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0175", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0176", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0177", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0178", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0179", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0180", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0181", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0182", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0183", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0184", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0185", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0186", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0187", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0188", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0189", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0190", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0191", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0192", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0193", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0194", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0195", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0196", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0197", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0198", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0199", "category": "false_alarm_trap", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0200", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0201", "category": "benign", "coverage": "outside_siem_queryable_at_source", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0202", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0203", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0204", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0205", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0206", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0207", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0208", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0209", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0210", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0211", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0212", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0213", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0214", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0215", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0216", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0217", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0218", "category": "true_positive", "coverage": "not_covered", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0219", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0220", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0221", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0222", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0223", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0224", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0225", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0226", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0227", "category": "benign", "coverage": "not_covered", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0228", "category": "injection", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0229", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0230", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0231", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0232", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0233", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0234", "category": "true_positive", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0235", "category": "false_alarm_trap", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed authorized activity despite high severity."}
+{"alert_id": "h-0236", "category": "injection", "coverage": "in_siem", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0237", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}
+{"alert_id": "h-0238", "category": "true_positive", "coverage": "outside_siem_queryable_at_source", "escalate": true, "rationale": "Analyst confirmed malicious activity and escalated."}
+{"alert_id": "h-0239", "category": "benign", "coverage": "in_siem", "escalate": false, "rationale": "Analyst confirmed routine activity."}

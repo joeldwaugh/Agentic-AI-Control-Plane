@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/promotion-manifest.schema.json",
+  "title": "Policy-consumed graph promotion manifest",
+  "description": "Human-approval record for a policy-consumed graph change. The signature and approver_identity blocks are placeholders for future cryptographic signing and identity verification. They are optional so existing manifests remain valid.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "lane",
+    "status",
+    "requires_human_approval",
+    "applied",
+    "base_snapshot_id",
+    "base_snapshot_sha256",
+    "rollback_snapshot_sha256",
+    "base_policy_facts_sha256",
+    "candidate_policy_facts_sha256",
+    "provenance",
+    "diff",
+    "holdout_regression_report",
+    "poisoning_checks",
+    "manifest_sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": { "type": "string", "minLength": 1 },
+    "lane": { "const": "policy_consumed" },
+    "status": { "type": "string", "minLength": 1 },
+    "requires_human_approval": { "const": true },
+    "applied": { "type": "boolean" },
+    "base_snapshot_id": { "type": "string", "minLength": 1 },
+    "base_snapshot_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "rollback_snapshot_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "base_policy_facts_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "candidate_policy_facts_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "provenance": { "type": "object" },
+    "diff": { "type": "array" },
+    "holdout_regression_report": { "type": "object" },
+    "poisoning_checks": { "type": "object" },
+    "manifest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "signature": {
+      "description": "PLACEHOLDER for future cryptographic signing of the promotion manifest. This testbed does not create, verify, or require a signature. A later release can fill algorithm, key_id, and value without changing the rest of the schema.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "placeholder",
+          "description": "Marks this block as unimplemented. Not a cryptographic signature."
+        },
+        "algorithm": { "type": ["string", "null"] },
+        "key_id": { "type": ["string", "null"] },
+        "value": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "approver_identity": {
+      "description": "PLACEHOLDER for future identity authentication of the human approver. This testbed records a named human:<id> string and does not authenticate it.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "placeholder",
+          "description": "Marks this block as unimplemented. The approver name is not authenticated."
+        },
+        "subject": { "type": ["string", "null"] },
+        "issuer": { "type": ["string", "null"] },
+        "authenticated": { "const": false },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

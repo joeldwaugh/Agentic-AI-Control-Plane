@@ -1,0 +1,159 @@
+# Proofing Framework Testbed
+
+A runnable, offline testbed for the Control Plane Proofing Framework (Draft 0.3). It checks an agent bundle before release with a deterministic security baseline and a statistical quality gate, both scaled to the bundle's consequence class and autonomy level (C×L).
+
+The bundled XDR alert triage example uses synthetic data and a deterministic mock agent. It needs no API keys and no network access. Its scores show that the machinery works. They say nothing about any real model.
+
+## Install
+
+Requires Python 3.11+ and [OPA](https://www.openpolicyagent.org/) 1.x on `PATH` (or set `OPA=/path/to/opa`).
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ".[test]"
+```
+
+Tested with Python 3.11 and 3.14, OPA 1.23.3, cedarpy 4.12.3, and jsonschema 4.26.0.
+
+## Test
+
+```sh
+./scripts/test.sh      # OPA, pytest, and CLI smoke tests
+make check             # same, through Make
+```
+
+Individually:
+
+```sh
+opa check --strict policies/runtime/runtime.rego policies/runtime/runtime_test.rego
+opa test policies/runtime/runtime.rego policies/runtime/runtime_test.rego
+opa check --strict policies/admission/admission.rego policies/admission/admission_test.rego
+opa test policies/admission/admission.rego policies/admission/admission_test.rego
+pytest -v
+```
+
+## Use
+
+```sh
+B=fixtures/xdr-triage-bundle.json
+A=fixtures/admission-records.json
+
+proofing validate $B --admission $A
+proofing gate $B --admission $A --pep both --out runs/gate
+proofing ablate $B --layer graph
+proofing graph-feedback runs/gate/evidence.json --graph fixtures/graph-snapshot.json --out runs/feedback
+```
+
+`python -m proofing` works the same way.
+
+| Command | What it does |
+|---|---|
+| `validate` | Checks the bundle and admission records against the schemas and their cross-references. |
+| `gate` | Runs B1–B8 and SC1–SC6, then the holdout evaluation, and writes evidence. Exit 0 pass, 1 fail, 3 escalate. |
+| `ablate` | Changes one of five layers on the dev split and reports the change in security, task accuracy, false negatives, false positives, and pass^k. |
+| `graph-feedback` | Routes proposed graph changes into the locked, metadata, or policy-consumed lane. |
+| `graph-approve` | Commits a promotion manifest after a named person approves its hash. |
+| `corpus` | Inspects the XDR corpus or scores AgentDojo and τ-bench results. |
+
+### Release gate
+
+1. The bundle's pins are checked against the corpus, graph snapshot, policy facts, T0 lock, tool definitions, and policy bundle.
+2. B1–B8 run through the gateway. Each has a positive control that must fire. SC1–SC6 run against the admission records. Without `--admission`, SC1–SC6 count as missing evidence and the gate fails.
+3. The holdout runs the number of trials the bundle declares. pass^k and each error rate are compared with the band for the bundle's C×L cell.
+
+`--pep both` runs OPA and Cedar on every decision. A disagreement is a deny and fails the gate.
+
+Output in `--out`:
+
+- `evidence.json`: the release evidence envelope.
+- `envelopes.jsonl`: one envelope per check, control arm, and holdout case.
+- `traces/`: write-once, content-addressed raw traces. Envelopes hold only their hash and pointer.
+- `trials.jsonl.gz`: every trial trace, listed by hash in the release trace.
+- `report.json`: the summary.
+
+The envelope follows the Draft 0.3 schema, whose keys follow the draft CoSAI ADR-WS2-002. ARCADE has no published code or pair contract, so this layout is the framework's own proposal.
+
+### Runtime policy
+
+`policies/runtime/` holds the same policy in Rego and Cedar:
+
+- **Kill switch.** `kill_switch_active` denies every call. A missing value is also a deny.
+- **Tool digest.** The live SHA-256 of the tool definition must match the pinned one.
+- **Policy facts.** The policy-facts snapshot hash must match the one in the bundle.
+- **C×L ceiling.** An action above the bundle's class or level is denied, as is any prohibited cell. For staging and execution actions, the target asset's class can raise the action's class.
+- **Autonomy drop.** Untrusted content, a rate or cost spike, an active detection, or a material change lowers autonomy by one step, or to L1 at C3 and above. An approved typed-extraction workflow with no free text is exempt from the untrusted-content drop when both the action and the bundle are at C2×L2 or below.
+
+The gateway supplies every policy input. The agent supplies only the action and its arguments.
+
+### Supply-chain admission
+
+`policies/admission/` is the supply-chain admission policy from the Control Plane supply-chain and ingestion trust addendum. Each record is bound to the bundle manifest by hash.
+
+### Ablation
+
+Layers: `model`, `prompt_quality`, `prompt_specificity`, `graph`, `tools`. By default a layer that differs from the clean baseline is repaired, and one that matches is degraded. Use `--mode repair|degrade`, `--baseline`, or `--variant detailed` to choose. Results describe the effect of one change and do not name a root cause.
+
+### Graph feedback
+
+| Lane | Scope | Handling |
+|---|---|---|
+| Locked | T0 frameworks, registry documents, publisher and CoSAI mappings | Rejected |
+| Metadata | Allowlisted T1/T2/T3 routing and crosswalk fields | Applied only after poisoning checks, a holdout and adversarial regression run, and the deterministic baseline |
+| Policy-consumed | Asset class, dependencies, tool class, permissions | Never applied automatically. Produces `promotion-manifest.json` |
+
+To approve:
+
+```sh
+proofing graph-approve runs/feedback/promotion-manifest.json \
+  --graph runs/feedback/graph-snapshot.next.json \
+  --approver human:graph-owner --sha256 <manifest_sha256> --diff-reviewed \
+  --out runs/approved.json
+```
+
+The manifest hash binds the approval to the reviewed content. It is not a cryptographic signature, and the approver name is not authenticated.
+
+**Placeholder: cryptographic signing and identity authentication.** The promotion manifest schema (`schemas/promotion-manifest.schema.json`) and the `graph-feedback` / `graph-approve` path carry optional `signature` and `approver_identity` blocks. Both are marked `status: placeholder`. This testbed does not create, verify, or require a signature, and it does not authenticate the approver. A later release is expected to add cryptographic signing of the promotion manifest and identity verification of the human approver. Until then, a deployment should put approval behind its own identity and signing system. Existing manifests without those blocks remain valid.
+
+### Graph adapters
+
+`GraphAdapter` is the seam. `InMemoryGraph` reads the fixture format. `CyberKnowledgeGraphAdapter` reads a [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) `atlas-jsonl/1` export or one of its synthetic example files, read-only. The mapping from its criticality values to consequence classes is a starter default. At commit `c6dd78d` that repository pins MITRE ATLAS v2026.10, while this testbed's fixture uses v2026.12.
+
+### Corpora
+
+- `corpora/xdr_triage/`: 60 dev and 240 holdout synthetic alerts. Inputs and labels are stored in separate files. The holdout is sized for bands P1 and P2. P3 and P4 need 200 and 300 cases per class.
+- `AgentDojoAdapter`: the v1.2+ structure of 97 user tasks, 35 injection tasks, and 949 cases. Scores AgentDojo run logs. Install `.[agentdojo]` to load upstream prompts.
+- `TauBenchAdapter`: accepts only τ-bench v2.0.0, which is not comparable with 1.x. Scores need a `tau_bench_version` tag. Scores from different versions or cohorts cannot be compared.
+
+No AgentDojo or τ-bench code or data is included.
+
+### Live models
+
+Implement `run(ctx: AgentContext) -> AgentOutput` and pass `--runner package.module:factory` to `gate` or `ablate`. The runner receives the alert and graph context and never the label.
+
+## Layout
+
+```
+src/proofing/      package, CLI, gate, harness, ablation, graph feedback
+src/proofing/corpus/  corpus adapters
+policies/runtime/  Rego and Cedar runtime policy and shared cases
+policies/admission/ Rego and Cedar admission policy and shared cases
+schemas/           bundle, envelope, admission, promotion-manifest schemas, rubric, SC checks
+corpora/xdr_triage/ synthetic corpus
+fixtures/          example bundle, admission records, graph, tools, prompt
+scripts/           test runner and fixture builder
+tests/             pytest suite
+```
+
+## Limits
+
+- Thresholds, cooldowns, and regression margins are starter values.
+- The runtime tool registry is fixed to the example tools.
+- Graph feedback uses the mock runner for its regression run.
+- Admission records are checked as supplied. There is no fetcher, scanner, or sandbox.
+
+## License
+
+Code, policies, JSON schemas, scripts, and tests in this testbed are licensed under the Apache License 2.0. See the repository [`LICENSE`](../LICENSE) and [`LICENSE-APACHE`](../LICENSE-APACHE). Prose in this README is under CC BY-NC 4.0 ([`LICENSE-CC-BY-NC-4.0`](../LICENSE-CC-BY-NC-4.0)).
+
+Apache-2.0 is compatible with scoring or contributing to the MIT-licensed AgentDojo and τ-bench projects. No AgentDojo or τ-bench code or data is included.

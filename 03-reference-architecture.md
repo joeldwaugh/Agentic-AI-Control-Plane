@@ -82,7 +82,8 @@ flowchart TB
 
 | Component | What it does | Why it exists |
 |---|---|---|
-| **Agent and tool registry** | Inventory of every approved agent and tool: owner, purpose, model, version, consequence ceiling, autonomy level, evaluation results, status | You cannot govern or switch off what you have not listed. CoSAI Risk Map control "Agent Inventory Management" [S2] |
+| **Agent and tool registry** | Inventory of every approved agent and tool: owner, purpose, model, version, consequence ceiling, autonomy level, evaluation results, status. For each model, adapter, package, and tool server it also records the artifact digest, provenance level, admission decision, and the update lane used | You cannot govern or switch off what you have not listed. CoSAI Risk Map control "Agent Inventory Management" [S2] |
+| **Admission controller** | Fetches third-party models, adapters, packages, and tool servers by digest, inspects them in an isolated quarantine, and promotes them to the registry only when admission policy allows | Pinning and attestation confirm that an artifact is the approved one. They do not show it was clean when approved (Appendix C) |
 | **Delegation service** | Issues short-lived, audience-bound tokens for each tool call, exchanging the user's and agent's identities rather than passing tokens through | MCP forbids token passthrough [S16][S17]; OAuth token exchange [S30] |
 | **Policy decision point (PDP)** | Evaluates each proposed call against the agent's registry entry, the target's consequence class, the user's rights and live risk signals; returns allow, deny or "needs approval" | Zero trust policy engine [S9] |
 | **Tool gateway** | The policy enforcement point (PEP). All in-scope tool calls pass through it. It validates arguments, applies rate and cost limits, calls the PDP, and logs the decision | Without a single enforcement point, policy is advisory |
@@ -100,11 +101,12 @@ Data and control cross between parties that should not fully trust each other at
 | Boundary | Crossing | Main risk | Primary control |
 |---|---|---|---|
 | Person to agent | Requests and approvals | Approver is misled by a confident summary (OWASP ASI09) | Approval screens show the raw change and its class, not only the agent's summary |
-| Content to agent | Email, tickets, web pages, files, tool results | Indirect prompt injection (ASI01, LLM01) | Untrusted-content tagging; untrusted content cannot authorize a higher-class call (P3) |
+| Content to agent | Email, tickets, web pages, files, tool results | Indirect prompt injection (ASI01, LLM01:2026) | Untrusted-content tagging; untrusted content cannot authorize a higher-class call (P3) |
 | Agent to model | Prompts and responses | Data leakage, cost abuse | Model gateway, data classification, metering |
 | Agent to agent | Delegated tasks and messages | Spoofed or manipulated messages (ASI07) | Mutual authentication; the receiving agent re-checks policy on its own identity |
 | Agent to tool gateway | Every tool call | Over-privileged or forged calls (ASI02, ASI03) | Delegation tokens, PDP decision per call |
-| Gateway to tool server | Calls to MCP servers and APIs | Poisoned or impostor tools (ASI04) | Tool registry with pinned versions and signatures; audience-bound tokens |
+| Gateway to tool server | Calls to MCP servers and APIs | Poisoned or impostor tools (ASI04) | Tool registry with pinned digests and verified provenance; audience-bound tokens |
+| Upstream source to registry | Models, adapters, packages, tool servers | Compromised or backdoored artifacts (ASI04) | Digest pinning, provenance checks, quarantined ingestion, admission policy (Appendix C) |
 | Organization to vendor platform | Embedded SaaS agents | Actions the organization cannot block in-line | Configuration baselines, vendor logs into the SIEM, autonomy cap (P6) |
 | IT to OT, and OT to safety zone | Industrial networks | Agent reaches a control or safety function | ISA/IEC 62443 zones and conduits [S26]; one-way export from the safety zone |
 

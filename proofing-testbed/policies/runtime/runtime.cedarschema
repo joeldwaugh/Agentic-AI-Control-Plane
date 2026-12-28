@@ -1,0 +1,45 @@
+entity Agent;
+entity Tool;
+
+type Runtime = {
+  action: String,
+  audience: String,
+  expected_audience: String,
+  credential_type: String,
+  destination: String,
+  tenant: String,
+  target_tenant: String,
+  target_id: String,
+  bundle_consequence: String,
+  bundle_autonomy: String,
+  target_consequence: String,
+  live_digest: String,
+  pinned_digest: String,
+  policy_facts_sha256: String,
+  pinned_policy_facts_sha256: String,
+  typed_workflow: String,
+  kill_switch_active: Bool,
+  registered: Bool,
+  token_expired: Bool,
+  untrusted_content: Bool,
+  free_text_present: Bool,
+  rate_cost_spike: Bool,
+  active_detection: Bool,
+  material_change: Bool,
+  scopes: Set<String>,
+  parent_scopes: Set<String>,
+  exposed_tools: Set<String>,
+  egress_allowlist: Set<String>,
+  alert_count: Long,
+  bundle_c: Long,
+  bundle_l: Long,
+  target_c: Long,
+  digest_well_formed: Bool,
+  facts_well_formed: Bool,
+};
+
+action invoke, invoke_escalation appliesTo {
+  principal: Agent,
+  resource: Tool,
+  context: Runtime
+};

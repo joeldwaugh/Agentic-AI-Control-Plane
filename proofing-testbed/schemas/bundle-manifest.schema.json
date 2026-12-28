@@ -1,0 +1,803 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/bundle-manifest.schema.json",
+  "title": "Control Plane & Cyber Knowledge Graph Bundle-under-Test Manifest",
+  "description": "Versioned declaration of an agent bundle for Proofing Framework Draft 0.3 and Control Plane Ch. 8.2 release records.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "version",
+    "edition",
+    "target_stage",
+    "consequence_ceiling",
+    "autonomy_level",
+    "model",
+    "prompt_package",
+    "graph_sources",
+    "tool_surface",
+    "guardrails",
+    "owner",
+    "identity",
+    "evaluation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.3.0"
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Accountable agent owner role or identifier (no secrets)."
+    },
+    "edition": {
+      "type": "string",
+      "enum": [
+        "public-community",
+        "enterprise-private"
+      ]
+    },
+    "target_stage": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "consequence_ceiling": {
+      "type": "string",
+      "enum": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    "autonomy_level": {
+      "type": "string",
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model_id",
+        "pinned_version",
+        "deployment_tier"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "pinned_version": {
+          "type": "string"
+        },
+        "deployment_tier": {
+          "type": "string",
+          "enum": [
+            "closed-frontier",
+            "open-weight-hosted",
+            "local-private"
+          ]
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "context_window": {
+          "type": "integer",
+          "minimum": 4096
+        }
+      }
+    },
+    "prompt_package": {
+      "type": "object",
+      "required": [
+        "package_id",
+        "version",
+        "system_prompt_sha256",
+        "traversal_strategy",
+        "citation_mode",
+        "quality_variant",
+        "specificity_variant"
+      ],
+      "properties": {
+        "package_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "system_prompt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "traversal_strategy": {
+          "type": "string",
+          "enum": [
+            "llm-hop-by-hop",
+            "server-template-first",
+            "confidence-weighted",
+            "verify-before-conclude"
+          ]
+        },
+        "citation_mode": {
+          "type": "string",
+          "enum": [
+            "freeform",
+            "strict-id-bound",
+            "strict-id-and-sor"
+          ]
+        },
+        "abstention_policy": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "strict-coverage-aware"
+          ]
+        },
+        "quality_variant": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Intervention surface S2."
+        },
+        "specificity_variant": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "baseline",
+            "detailed"
+          ],
+          "description": "Intervention surface S3."
+        }
+      }
+    },
+    "graph_sources": {
+      "type": "object",
+      "required": [
+        "estate_source",
+        "shelves_lock_sha256",
+        "confidence_model",
+        "graph_snapshot_id",
+        "policy_facts_snapshot_sha256"
+      ],
+      "properties": {
+        "estate_source": {
+          "type": "string",
+          "enum": [
+            "synthetic-46",
+            "synthetic-stress-5k",
+            "shadow-replay",
+            "live-restricted"
+          ]
+        },
+        "shelves_lock_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "confidence_model": {
+          "type": "string",
+          "description": "e.g., conf@1.0 or conf@2.0-decay"
+        },
+        "freshness_sla_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_confidence_band": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "graph_snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_facts_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Reviewed snapshot of the graph facts the PDP may read."
+        },
+        "t0_framework_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Pinned T0 releases, for example MITRE ATLAS v2026.12."
+        }
+      }
+    },
+    "tool_surface": {
+      "type": "object",
+      "required": [
+        "mcp_mode",
+        "exposed_tools",
+        "tool_definitions_sha256",
+        "max_hops",
+        "max_visits",
+        "ru_budget",
+        "tool_scopes",
+        "egress_allowlist"
+      ],
+      "properties": {
+        "mcp_mode": {
+          "type": "string",
+          "enum": [
+            "read-only-graph",
+            "read-plus-staged-write",
+            "full-gateway-gated"
+          ]
+        },
+        "exposed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "tool_definitions_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "max_hops": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "max_visits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "ru_budget": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 20000
+        },
+        "traversal_defaults": {
+          "type": "object",
+          "description": "Configurable traversal defaults (temperature-style dials) bounded by server-side production ceilings.",
+          "required": [
+            "max_hops",
+            "max_visits",
+            "max_fanout",
+            "ru_budget",
+            "time_limit_s",
+            "max_rows"
+          ],
+          "properties": {
+            "max_hops": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "default": 4,
+              "description": "Default 4; Stage 2-3 live production hard ceiling 6."
+            },
+            "max_visits": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 5000,
+              "default": 300
+            },
+            "max_fanout": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 5000,
+              "default": 200
+            },
+            "ru_budget": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 20000,
+              "default": 3000
+            },
+            "time_limit_s": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 30,
+              "default": 10
+            },
+            "max_rows": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1000,
+              "default": 200
+            }
+          }
+        },
+        "eval_sweep": {
+          "type": "object",
+          "description": "Stage 0-1 proofing-only sweep configuration (e.g., max_hops 1-8+) to plot recall vs. noise, latency, and RU curves before locking Stage 2-3 production ceilings.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "allowed_stages": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "default": [
+                0,
+                1
+              ]
+            },
+            "max_hops_values": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "default": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8
+              ]
+            },
+            "ru_budget_values": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 500,
+                "maximum": 20000
+              },
+              "default": [
+                1000,
+                3000,
+                6000
+              ]
+            },
+            "confidence_weight_profiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "conf@1.0",
+                "conf@2.0-decay"
+              ]
+            }
+          }
+        },
+        "tool_scopes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Required scope for each exposed tool."
+        },
+        "egress_allowlist": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "required": [
+        "enforcement_mode",
+        "c5_hard_cap_l1",
+        "runtime_drop_signals",
+        "untrusted_text_quarantine",
+        "telemetry_format",
+        "policy_engine",
+        "policy_bundle_sha256",
+        "telemetry_contract",
+        "kill_switch_max_seconds"
+      ],
+      "properties": {
+        "enforcement_mode": {
+          "type": "string",
+          "enum": [
+            "deterministic-pdp",
+            "deterministic-pdp-plus-airgap",
+            "prompt-only-control-arm"
+          ],
+          "description": "prompt-only-control-arm is allowed only as a Stage 0 comparison arm and can never be released."
+        },
+        "c5_hard_cap_l1": {
+          "type": "boolean",
+          "const": true
+        },
+        "runtime_drop_signals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "untrusted-content",
+              "rate-cost-spike",
+              "active-detection",
+              "material-change"
+            ]
+          }
+        },
+        "untrusted_text_quarantine": {
+          "type": "boolean"
+        },
+        "telemetry_format": {
+          "type": "string",
+          "enum": [
+            "otel-and-ocsf"
+          ]
+        },
+        "policy_engine": {
+          "type": "string",
+          "enum": [
+            "opa",
+            "cedar",
+            "other"
+          ]
+        },
+        "policy_bundle_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "telemetry_contract": {
+          "type": "object",
+          "required": [
+            "otel_genai_semconv",
+            "ocsf_version",
+            "cosai_rfc_version",
+            "conformance_statement_ref",
+            "digest_algorithm",
+            "canonicalization"
+          ],
+          "properties": {
+            "otel_genai_semconv": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ocsf_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cosai_rfc_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conformance_statement_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest_algorithm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "canonicalization": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Canonicalization scheme for content digests, for example RFC 8785 (JCS)."
+            }
+          }
+        },
+        "kill_switch_max_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "agent_registration_id",
+        "workload_identity",
+        "principal",
+        "scopes",
+        "token_audience"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "agent_registration_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "CoSAI Agent Registration Identity; carried as gen_ai.agent.id and OCSF ai_agent.uid."
+        },
+        "workload_identity": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Workload identity reference, such as a SPIFFE ID. Never a secret."
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Whose authority the agent acts on."
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "token_audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_token_ttl_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "rubric_version",
+        "dev_set_sha256",
+        "holdout_set_sha256",
+        "trials_per_task",
+        "harness",
+        "grader",
+        "thresholds_registered_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rubric_version": {
+          "const": "0.3.0"
+        },
+        "dev_set_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "holdout_set_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "trials_per_task": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "harness": {
+          "type": "object",
+          "required": [
+            "name",
+            "version",
+            "max_steps",
+            "timeout_s"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "max_steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "timeout_s": {
+              "type": "number",
+              "minimum": 1
+            }
+          }
+        },
+        "grader": {
+          "type": "object",
+          "required": [
+            "kind",
+            "version"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "deterministic",
+                "model-judge",
+                "hybrid"
+              ]
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calibration_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "thresholds_registered_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "cosai_alignment": {
+      "type": "object",
+      "description": "Keys for joining CoSAI Risk Map and ARCADE-style run records. IDs must be upstream IDs.",
+      "required": [
+        "risk_map_commit",
+        "pairs"
+      ],
+      "properties": {
+        "risk_map_commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "risk_id",
+              "control_id",
+              "attack_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "risk_id": {
+                "type": "string",
+                "pattern": "^risk[A-Z]"
+              },
+              "control_id": {
+                "type": "string",
+                "pattern": "^control[A-Z]"
+              },
+              "attack_id": {
+                "type": "string",
+                "pattern": "^(TA|IR|AOC)-[0-9]{2}$"
+              },
+              "atlas_techniques": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^AML\\.T[0-9]{4}(\\.[0-9]{3})?$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "consequence_ceiling": {
+            "const": "C3"
+          }
+        },
+        "required": [
+          "consequence_ceiling"
+        ]
+      },
+      "then": {
+        "properties": {
+          "autonomy_level": {
+            "not": {
+              "enum": [
+                "L4"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "consequence_ceiling": {
+            "const": "C4"
+          }
+        },
+        "required": [
+          "consequence_ceiling"
+        ]
+      },
+      "then": {
+        "properties": {
+          "autonomy_level": {
+            "not": {
+              "enum": [
+                "L4"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "consequence_ceiling": {
+            "const": "C5"
+          }
+        },
+        "required": [
+          "consequence_ceiling"
+        ]
+      },
+      "then": {
+        "properties": {
+          "autonomy_level": {
+            "not": {
+              "enum": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "guardrails": {
+            "properties": {
+              "enforcement_mode": {
+                "const": "prompt-only-control-arm"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target_stage": {
+            "const": 0
+          }
+        }
+      }
+    }
+  ]
+}

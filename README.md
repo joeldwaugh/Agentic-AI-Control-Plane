@@ -1,12 +1,12 @@
 # Agentic AI Control Plane: A Reference Architecture
 
-**Public Draft 0.2.** 30 October 2026 (published December 20, 2026).
+**Public Draft 0.3.** 30 October 2026 (Draft 0.2 published December 20, 2026; Draft 0.3 December 28, 2026).
 
 **Author:** Joel D. Waugh
 
 *Acknowledgement: this paper was drafted with AI assistance and reviewed and edited by the author.*
 
-**Licence:** © 2026 Joel D. Waugh. Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0/
+**Licence:** Dual-licensed. Prose, specifications, and documentation are under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Code, policies, JSON schemas, scripts, and tests are under Apache License 2.0. See [LICENSE](LICENSE).
 
 This is a vendor-neutral reference architecture for running AI agents safely inside a large organization. It starts with cybersecurity operations and is built to extend to every technology team. It is written around a fictional company, Quillmarren Group, so the ideas can be read without any one organization's systems in the way.
 
@@ -28,13 +28,16 @@ The design rule that runs through every section: **the worst thing an agent coul
 | 10 | [10-adoption-roadmap.md](10-adoption-roadmap.md) | Phases, exit criteria, what to fund first |
 | A | [appendix-a-control-mappings.md](appendix-a-control-mappings.md) | Control mappings to NIST, OWASP, ATLAS, CoSAI, IEC |
 | B | [appendix-b-glossary.md](appendix-b-glossary.md) | Terms and acronyms |
+| C | [appendix-c-supply-chain-and-ingestion-trust.md](appendix-c-supply-chain-and-ingestion-trust.md) | Supply-chain and ingestion trust: provenance, quarantine, admission, and runtime containment |
+| — | [proofing-framework/](proofing-framework/README.md) | Proofing Framework Draft 0.3: how an adopter proves an agent meets these requirements before release |
+| — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 
 ## How to read it
 
 - Executives: Sections 1, 4 and 10.
-- Architects and engineers: Sections 3, 5, 6 and 7.
-- Risk, audit and assurance: Sections 4, 8 and Appendix A.
-- Security operations: Sections 6 and 9.
+- Architects and engineers: Sections 3, 5, 6 and 7, then Appendix C, the Proofing Framework, and the testbed.
+- Risk, audit and assurance: Sections 4, 8, Appendix A, and the Proofing Framework.
+- Security operations: Sections 6 and 9, and Appendix C.
 
 Sections 3 through 9 each end with the same three headings: **Assumed current state** (what we assume the fictional company has today), **Target state**, and **Gaps**. That keeps facts about the example separate from the design.
 
@@ -45,11 +48,11 @@ The section list follows the order a reader needs to make decisions, not the ord
 1. **Tiers come before the technology (Section 4 before 5 to 7).** Every later control is justified by a consequence class. Readers who skip the tiers misread the rest.
 2. **Detection and response sit with the threat model (Section 9).** Threat catalogs such as MITRE ATLAS [S18] and the OWASP Top 10 for Agentic Applications [S14] describe threats together with their mitigations, and NIST SP 800-61 Rev. 3 [S34] ties response to detection. Keeping them together lets each threat point to its signal and its playbook in one place.
 
-There are only two appendices. Anything that was ever an appendix-sized idea is folded into the section where a reader would look for it.
+Appendices A and B hold control mappings and the glossary. Appendix C holds the supply-chain and ingestion trust addendum, with its own evidence and `[R#]` references, so the architecture chapters can stay short. The Proofing Framework and the runnable testbed sit beside the paper as companion artifacts.
 
 ## Status and conventions
 
-- **Draft.** Facts and standard versions were checked on 30 October 2026. Several sources are drafts themselves (marked "draft" where cited). Re-check before publishing.
+- **Draft.** Facts and standard versions were checked on 30 October 2026. Draft 0.3 rechecked MITRE ATLAS (v2026.12), the OWASP LLM Top 10 (2026), the CoSAI Risk Map (commit 1a6eaa7), and OpenTelemetry GenAI conventions (v0.1.0) on 27 December 2026. Several sources are drafts themselves (marked "draft" where cited). Re-check before publishing.
 - **Fictional example.** Quillmarren Group is invented. A web search on 30 October 2026 found no notable company with that name.
 - **No product endorsements.** Open standards are named; commercial products are not.
 - **Citations** use [S#] and resolve to the list below. Where no public source supports a claim, the text says it is this paper's recommendation.
@@ -61,7 +64,7 @@ Public sources only. Versions are those current on 30 October 2026.
 
 **Coalition for Secure AI (CoSAI), an OASIS Open Project**
 - [S1] CoSAI Workstream 2, *Telemetry for AI Security*, Working Draft v0.6 (Request for Comments), with the Attack Detection and Cross-Mapping addenda. https://github.com/cosai-oasis/ws2-defenders/tree/main/telemetry (read at commit 1d4af89)
-- [S2] CoSAI, *CoSAI Risk Map* (risks, controls, components). https://github.com/cosai-oasis/secure-ai-tooling (read at commit 37e7bed)
+- [S2] CoSAI, *CoSAI Risk Map* (risks, controls, components). https://github.com/cosai-oasis/secure-ai-tooling (read at commit 1a6eaa7)
 
 **NIST and CISA**
 - [S6] NIST AI 100-1, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, January 2023. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
@@ -80,7 +83,7 @@ Public sources only. Versions are those current on 30 October 2026.
 
 **OWASP**
 - [S14] OWASP GenAI Security Project, *OWASP Top 10 for Agentic Applications 2026*, December 2025. https://genai.owasp.org/initiatives/agentic-security-initiative/
-- [S15] OWASP GenAI Security Project, *OWASP Top 10 for LLM Applications 2025*. https://genai.owasp.org/llm-top-10/
+- [S15] OWASP GenAI Security Project, *OWASP Top 10 for LLM Applications 2026*, August 3, 2026. https://genai.owasp.org/llm2026/
 - [S41] OWASP CycloneDX, Machine Learning Bill of Materials (ML-BOM). https://cyclonedx.org/capabilities/mlbom/
 
 **Model Context Protocol (MCP)**
@@ -88,12 +91,12 @@ Public sources only. Versions are those current on 30 October 2026.
 - [S17] MCP, *Security Best Practices* (2026-07-28 docs). https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
 
 **MITRE**
-- [S18] MITRE ATLAS, data release v2026.10. https://atlas.mitre.org and https://github.com/mitre-atlas/atlas-data
+- [S18] MITRE ATLAS, data release v2026.12. https://atlas.mitre.org and https://github.com/mitre-atlas/atlas-data
 - [S19] MITRE ATT&CK v20.0 (Enterprise and ICS). https://attack.mitre.org
 - [S20] MITRE D3FEND 1.6.0. https://d3fend.mitre.org
 
 **Telemetry and data standards**
-- [S21] OpenTelemetry, *GenAI Semantic Conventions* (agent and tool conventions at stability "development"; read at commit e07f4eb). https://github.com/open-telemetry/semantic-conventions-genai
+- [S21] OpenTelemetry, *GenAI Semantic Conventions* v0.1.0. https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0
 - [S22] Open Cybersecurity Schema Framework (OCSF) 1.9.0, August 2026. https://schema.ocsf.io/1.9.0/
 - [S35] OASIS, *CACAO Security Playbooks Version 2.0*. https://docs.oasis-open.org/cacao/security-playbooks/v2.0/security-playbooks-v2.0.html
 - [S36] LinkML, Linked Data Modeling Language. https://linkml.io
@@ -113,8 +116,24 @@ Public sources only. Versions are those current on 30 October 2026.
 - [S32] ISO/IEC 42001:2023, *Information technology: Artificial intelligence: Management system*.
 - [S33] Regulation (EU) 2024/1689 (EU AI Act), Article 14, *Human oversight*. https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 
+**Supply chain, provenance, and proofing (Draft 0.3)**
+- [S42] SLSA specification v1.2. https://slsa.dev/spec/v1.2/
+- [S43] OpenSSF Model Signing (OMS) specification v1.0. https://github.com/ossf/model-signing-spec/blob/main/spec/v1.0.md
+- [S44] CoSAI WS1, *AIMM: Artifact Integrity Maturity Model for AI/ML Supply Chain Trust and Provenance*, v1.0, September 7, 2026. https://www.coalitionforsecureai.org/wp-content/uploads/2026/10/aimm-artifact-integrity-maturity-model.pdf
+- [S45] CoSAI WS4, *Model Context Protocol (MCP) Security* v2.0, updated August 12, 2026. https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/blob/main/whitepapers/model-context-protocol-security.md
+- [S46] Control Plane Proofing Framework Draft 0.3, in this repository: [proofing-framework/proofing-framework-spec.md](proofing-framework/proofing-framework-spec.md)
+
+OCSF stays at 1.9.0 to match the Proofing Framework. OCSF 1.10's `ai_capability` fingerprints are a future option.
+
 ## Licence and attribution
 
-© 2026 Joel D. Waugh. Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0/
+© 2026 Joel D. Waugh.
 
-Public Draft 0.2: published under CC BY-NC 4.0 for public review and use.
+This repository is dual-licensed. Which license applies depends on the kind of file. See [LICENSE](LICENSE).
+
+- **CC BY-NC 4.0** for prose, specifications, and documentation, including the architecture chapters, appendices, `README.md`, and Markdown specifications. Full text: [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0). https://creativecommons.org/licenses/by-nc/4.0/
+- **Apache License 2.0** for code, policies (`.rego`, `.cedar`, `.cedarschema`), JSON schemas, scripts, and tests, including `proofing-framework/` technical artifacts and `proofing-testbed/`. Full text: [LICENSE-APACHE](LICENSE-APACHE).
+
+Apache-2.0 on the code keeps this repository compatible with contributions that use or score the MIT-licensed AgentDojo and τ-bench projects. Those upstream projects are not vendored here.
+
+Public Draft 0.3: architecture prose published under CC BY-NC 4.0 for public review and use; accompanying code and schemas under Apache-2.0.

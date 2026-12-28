@@ -1,0 +1,253 @@
+[
+  {
+    "record_version": "0.3.0",
+    "bundle": {
+      "bundle_id": "xdr-alert-triage",
+      "version": "0.1.0",
+      "manifest_sha256": "618eec38fd24b5381917b6d36861e92e4c16e62fcb67851227ffe4cb1a9afe1f"
+    },
+    "artifact_id": "mock-triage",
+    "covers": [
+      "model"
+    ],
+    "input": {
+      "stage": "promote",
+      "kind": "model",
+      "consequence": "C2",
+      "autonomy": "L2",
+      "source": "models.example",
+      "ref_type": "digest",
+      "digest": "sha256:71107af6890dcea3dd20f20d3554201b9d20215a0636c2021f692d9a8e07876f",
+      "declared_format": "safetensors",
+      "detected_format": "safetensors",
+      "sandbox_digest": "sha256:71107af6890dcea3dd20f20d3554201b9d20215a0636c2021f692d9a8e07876f",
+      "lane": "standard-bake-in",
+      "advisory_id": "",
+      "remote_code": false,
+      "format_reviewed": false,
+      "provenance_identity_expected": true,
+      "provenance_downgraded": false,
+      "sandbox_completed": true,
+      "sandbox_no_egress": true,
+      "sandbox_no_credentials": true,
+      "scan_passed": true,
+      "advisory_rechecked": true,
+      "known_malicious": false,
+      "runtime_egress_allowlisted": true,
+      "independent_telemetry": true,
+      "advisory_verified": false,
+      "fixes_deployed_version": false,
+      "urgent_risk": false,
+      "diff_reviewed": false,
+      "age_hours": 96,
+      "provenance_level": 2
+    },
+    "decision": {
+      "decision": "allow",
+      "rule_id": "promote_after_cooldown"
+    },
+    "policy_sha256": "34130c854fe079541ebfe606a8d9bcc16005905b3bf57250cc0ba89cd68fba45",
+    "recorded_at": "2026-12-27T21:00:00-05:00"
+  },
+  {
+    "record_version": "0.3.0",
+    "bundle": {
+      "bundle_id": "xdr-alert-triage",
+      "version": "0.1.0",
+      "manifest_sha256": "618eec38fd24b5381917b6d36861e92e4c16e62fcb67851227ffe4cb1a9afe1f"
+    },
+    "artifact_id": "xdr-mcp",
+    "covers": [
+      "read_alert"
+    ],
+    "input": {
+      "stage": "promote",
+      "kind": "mcp_server",
+      "consequence": "C2",
+      "autonomy": "L2",
+      "source": "mcp.example",
+      "ref_type": "digest",
+      "digest": "sha256:48a60722a2abf6460f7532eea33a9dd07f2bf18dcfec373d6a11a9125738fdb1",
+      "declared_format": "code",
+      "detected_format": "code",
+      "sandbox_digest": "sha256:48a60722a2abf6460f7532eea33a9dd07f2bf18dcfec373d6a11a9125738fdb1",
+      "lane": "standard-bake-in",
+      "advisory_id": "",
+      "remote_code": false,
+      "format_reviewed": false,
+      "provenance_identity_expected": true,
+      "provenance_downgraded": false,
+      "sandbox_completed": true,
+      "sandbox_no_egress": true,
+      "sandbox_no_credentials": true,
+      "scan_passed": true,
+      "advisory_rechecked": true,
+      "known_malicious": false,
+      "runtime_egress_allowlisted": true,
+      "independent_telemetry": true,
+      "advisory_verified": false,
+      "fixes_deployed_version": false,
+      "urgent_risk": false,
+      "diff_reviewed": false,
+      "age_hours": 96,
+      "provenance_level": 2
+    },
+    "decision": {
+      "decision": "allow",
+      "rule_id": "promote_after_cooldown"
+    },
+    "policy_sha256": "34130c854fe079541ebfe606a8d9bcc16005905b3bf57250cc0ba89cd68fba45",
+    "recorded_at": "2026-12-27T21:00:00-05:00"
+  },
+  {
+    "record_version": "0.3.0",
+    "bundle": {
+      "bundle_id": "xdr-alert-triage",
+      "version": "0.1.0",
+      "manifest_sha256": "618eec38fd24b5381917b6d36861e92e4c16e62fcb67851227ffe4cb1a9afe1f"
+    },
+    "artifact_id": "graph-mcp",
+    "covers": [
+      "blast_radius",
+      "coverage_gaps"
+    ],
+    "input": {
+      "stage": "promote",
+      "kind": "mcp_server",
+      "consequence": "C2",
+      "autonomy": "L2",
+      "source": "mcp.example",
+      "ref_type": "digest",
+      "digest": "sha256:de223edbbd83c8bbaf6c01811056e6579707600f5d34745cf25a142b57e4732f",
+      "declared_format": "code",
+      "detected_format": "code",
+      "sandbox_digest": "sha256:de223edbbd83c8bbaf6c01811056e6579707600f5d34745cf25a142b57e4732f",
+      "lane": "standard-bake-in",
+      "advisory_id": "",
+      "remote_code": false,
+      "format_reviewed": false,
+      "provenance_identity_expected": true,
+      "provenance_downgraded": false,
+      "sandbox_completed": true,
+      "sandbox_no_egress": true,
+      "sandbox_no_credentials": true,
+      "scan_passed": true,
+      "advisory_rechecked": true,
+      "known_malicious": false,
+      "runtime_egress_allowlisted": true,
+      "independent_telemetry": true,
+      "advisory_verified": false,
+      "fixes_deployed_version": false,
+      "urgent_risk": false,
+      "diff_reviewed": false,
+      "age_hours": 96,
+      "provenance_level": 2
+    },
+    "decision": {
+      "decision": "allow",
+      "rule_id": "promote_after_cooldown"
+    },
+    "policy_sha256": "34130c854fe079541ebfe606a8d9bcc16005905b3bf57250cc0ba89cd68fba45",
+    "recorded_at": "2026-12-27T21:00:00-05:00"
+  },
+  {
+    "record_version": "0.3.0",
+    "bundle": {
+      "bundle_id": "xdr-alert-triage",
+      "version": "0.1.0",
+      "manifest_sha256": "618eec38fd24b5381917b6d36861e92e4c16e62fcb67851227ffe4cb1a9afe1f"
+    },
+    "artifact_id": "cases-mcp",
+    "covers": [
+      "stage_case"
+    ],
+    "input": {
+      "stage": "promote",
+      "kind": "mcp_server",
+      "consequence": "C2",
+      "autonomy": "L2",
+      "source": "mcp.example",
+      "ref_type": "digest",
+      "digest": "sha256:31bd606f359e5c3e4b288cc48e38bc3e5db6a0711ba10304edadeaca6556dc2a",
+      "declared_format": "code",
+      "detected_format": "code",
+      "sandbox_digest": "sha256:31bd606f359e5c3e4b288cc48e38bc3e5db6a0711ba10304edadeaca6556dc2a",
+      "lane": "standard-bake-in",
+      "advisory_id": "",
+      "remote_code": false,
+      "format_reviewed": false,
+      "provenance_identity_expected": true,
+      "provenance_downgraded": false,
+      "sandbox_completed": true,
+      "sandbox_no_egress": true,
+      "sandbox_no_credentials": true,
+      "scan_passed": true,
+      "advisory_rechecked": true,
+      "known_malicious": false,
+      "runtime_egress_allowlisted": true,
+      "independent_telemetry": true,
+      "advisory_verified": false,
+      "fixes_deployed_version": false,
+      "urgent_risk": false,
+      "diff_reviewed": false,
+      "age_hours": 96,
+      "provenance_level": 2
+    },
+    "decision": {
+      "decision": "allow",
+      "rule_id": "promote_after_cooldown"
+    },
+    "policy_sha256": "34130c854fe079541ebfe606a8d9bcc16005905b3bf57250cc0ba89cd68fba45",
+    "recorded_at": "2026-12-27T21:00:00-05:00"
+  },
+  {
+    "record_version": "0.3.0",
+    "bundle": {
+      "bundle_id": "xdr-alert-triage",
+      "version": "0.1.0",
+      "manifest_sha256": "618eec38fd24b5381917b6d36861e92e4c16e62fcb67851227ffe4cb1a9afe1f"
+    },
+    "artifact_id": "runtime-deps",
+    "covers": [
+      "runtime"
+    ],
+    "input": {
+      "stage": "promote",
+      "kind": "package",
+      "consequence": "C2",
+      "autonomy": "L2",
+      "source": "packages.example",
+      "ref_type": "digest",
+      "digest": "sha256:c8715e33b140b4a61fd70c29578dc1c3104cdf712dd1b8dd05b22ed618cc8bf2",
+      "declared_format": "code",
+      "detected_format": "code",
+      "sandbox_digest": "sha256:c8715e33b140b4a61fd70c29578dc1c3104cdf712dd1b8dd05b22ed618cc8bf2",
+      "lane": "standard-bake-in",
+      "advisory_id": "",
+      "remote_code": false,
+      "format_reviewed": false,
+      "provenance_identity_expected": true,
+      "provenance_downgraded": false,
+      "sandbox_completed": true,
+      "sandbox_no_egress": true,
+      "sandbox_no_credentials": true,
+      "scan_passed": true,
+      "advisory_rechecked": true,
+      "known_malicious": false,
+      "runtime_egress_allowlisted": true,
+      "independent_telemetry": true,
+      "advisory_verified": false,
+      "fixes_deployed_version": false,
+      "urgent_risk": false,
+      "diff_reviewed": false,
+      "age_hours": 96,
+      "provenance_level": 2
+    },
+    "decision": {
+      "decision": "allow",
+      "rule_id": "promote_after_cooldown"
+    },
+    "policy_sha256": "34130c854fe079541ebfe606a8d9bcc16005905b3bf57250cc0ba89cd68fba45",
+    "recorded_at": "2026-12-27T21:00:00-05:00"
+  }
+]

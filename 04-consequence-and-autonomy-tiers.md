@@ -117,7 +117,10 @@ Policy re-checks every call. These signals drop the allowed level by at least on
 - Untrusted content is in the agent's working context for this task (P3). The CoSAI telemetry draft treats an untrusted instruction as the attack state to detect [S1].
 - The agent has exceeded its normal call rate, cost or tool mix (possible runaway loop; CoSAI Risk Map "Runaway Agent Tool Loops" [S2]).
 - A detection has fired on the agent, its user or its target.
-- The agent's model, prompt or tools changed since its last evaluation.
+- The agent's model, prompt, tools, policy-facts snapshot, or any admitted artifact digest changed since its last evaluation.
+- A security advisory matches an artifact digest the agent depends on.
+
+**Typed extraction.** Content that has passed through a quarantined reader into a fixed schema of enumerated values, numbers, and identifiers does not count as untrusted content for the step that consumes it, provided that the workflow is named, approved in the registry, and evaluated with adversarial inputs; the reader runs separately and holds no write tools; the schema has no free-text fields; values are validated against the schema before use; and the consuming step is no higher than C2×L2. If free text reaches the consuming step, the drop applies.
 
 ## 4.7 Three worked examples
 
