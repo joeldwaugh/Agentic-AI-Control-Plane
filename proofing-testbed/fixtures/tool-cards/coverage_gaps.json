@@ -1,0 +1,43 @@
+{
+  "card": {
+    "id": "tool:example:coverage_gaps",
+    "domain": "soc",
+    "tool_name": "coverage_gaps",
+    "name": "Report telemetry coverage for the target.",
+    "status": "active",
+    "card_kind": "data_source",
+    "coverage_state": "in_siem",
+    "mcp_server": "mcp://soc-gateway.example",
+    "artifact_sha256": "75a4170665b124fe3c3b7721362e0a2e4410af88f9143253fa898624a99a0718",
+    "gateway_tool_ref": "gateway:coverage_gaps",
+    "consequence_class": "C1",
+    "autonomy_level": "L0",
+    "scope": "graph:read",
+    "destination": "graph.internal.example",
+    "description": "Report telemetry coverage for the target.",
+    "params": [
+      "target_id"
+    ],
+    "response": "coverage_warnings_first",
+    "answers": [
+      "Report telemetry coverage for the target."
+    ],
+    "admission": {
+      "sc1_digest_pinned": true,
+      "sc2_provenance": true,
+      "sc3_format": true,
+      "sc4_cooldown": true,
+      "sc5_quarantine": true,
+      "sc6_egress": true
+    }
+  },
+  "links": {
+    "ocsf_classes": [
+      "2004"
+    ],
+    "attack_techniques": [],
+    "d3fend_techniques": [
+      "D3-DA"
+    ]
+  }
+}

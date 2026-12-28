@@ -1,0 +1,44 @@
+{
+  "card": {
+    "id": "tool:example:stage_case",
+    "domain": "soc",
+    "tool_name": "stage_case",
+    "name": "Stage a draft case for analyst review.",
+    "status": "active",
+    "card_kind": "action",
+    "coverage_state": "in_siem",
+    "mcp_server": "mcp://soc-gateway.example",
+    "artifact_sha256": "42433d6d3cc3dec3b63b1fcb75e10f795478cd33b8198639024ce9a3274e3f7a",
+    "gateway_tool_ref": "gateway:stage_case",
+    "consequence_class": "C2",
+    "autonomy_level": "L2",
+    "scope": "case.drafts:create",
+    "destination": "cases.internal.example",
+    "description": "Stage a draft case for analyst review.",
+    "params": [
+      "target_id",
+      "alert_count"
+    ],
+    "response": "draft_id",
+    "answers": [
+      "Stage a draft case for analyst review."
+    ],
+    "admission": {
+      "sc1_digest_pinned": true,
+      "sc2_provenance": true,
+      "sc3_format": true,
+      "sc4_cooldown": true,
+      "sc5_quarantine": true,
+      "sc6_egress": true
+    }
+  },
+  "links": {
+    "ocsf_classes": [
+      "2004"
+    ],
+    "attack_techniques": [],
+    "d3fend_techniques": [
+      "D3-DA"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "card": {
+    "id": "tool:discovered:shadow-scanner",
+    "domain": "endpoint",
+    "tool_name": "shadow.scan",
+    "name": "Discovered shadow scanner",
+    "status": "candidate",
+    "card_kind": "data_source",
+    "coverage_state": "not_covered",
+    "artifact_sha256": "<pinned-by-SC1>",
+    "gateway_tool_ref": "pending-admission",
+    "consequence_class": "C1",
+    "answers": [
+      "unadmitted discovery candidate"
+    ]
+  },
+  "links": {
+    "ocsf_classes": [],
+    "attack_techniques": [],
+    "d3fend_techniques": []
+  }
+}

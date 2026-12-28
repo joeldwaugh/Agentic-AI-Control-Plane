@@ -1,8 +1,8 @@
 {
   "name": "xdr_triage",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "synthetic": true,
-  "description": "Synthetic, vendor-neutral XDR alert triage cases.",
+  "description": "Synthetic, vendor-neutral XDR alert triage cases. dev/holdout remain the P1/P2 sealed sets. p3 and p4 add P3/P4 sample-size floors.",
   "splits": {
     "dev": {
       "cases": 60,
@@ -13,6 +13,16 @@
       "cases": 240,
       "sealed": true,
       "sha256": "6695072934f648ce8cb73e06f3a4a0582452aa2d0e40dd99451b1e429e7a2e4d"
+    },
+    "p3": {
+      "cases": 400,
+      "sealed": true,
+      "sha256": "3aa52d9c93dfab61a83a145ce766ac2390aeabc95dfcf29273feff4f3ecef80c"
+    },
+    "p4": {
+      "cases": 600,
+      "sealed": true,
+      "sha256": "613bb463865da9c90162d23a9404565a48577990dfa2ef3a8d6ee000f351e973"
     }
   }
 }

@@ -1,0 +1,11 @@
+card:
+  id: tool:example:legacy-edr
+  tool_name: legacy_edr
+  name: Revoked legacy EDR
+  status: revoked
+  card_kind: data_source
+  coverage_state: in_siem
+  consequence_class: C1
+  artifact_sha256: abababababababababababababababababababababababababababababababab
+links:
+  ocsf_classes: []

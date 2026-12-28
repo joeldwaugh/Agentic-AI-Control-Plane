@@ -152,24 +152,23 @@ def regression_report(manifest: dict, base: GraphAdapter, cand: GraphAdapter, co
             "deterministic_baseline_passed": base_ok, "holdout_sha256": corpus.split_sha256("holdout")}
 
 
-# Fields excluded from the reviewed hash: the hash itself, and the placeholder
-# signature / approver_identity blocks reserved for future cryptographic signing
-# and identity verification. Those blocks are not authenticated in this testbed.
+# Fields excluded from the reviewed hash: the hash itself, and the signature /
+# approver_identity blocks that are filled at approval time.
 HASH_EXCLUDE = {"manifest_sha256", "signature", "approver_identity"}
 
-SIGNATURE_PLACEHOLDER = {
-    "status": "placeholder",
+SIGNATURE_PENDING = {
+    "status": "pending",
     "algorithm": None,
     "key_id": None,
     "value": None,
-    "note": "Placeholder for future cryptographic signing of the promotion manifest. Not verified.",
+    "note": "Filled and verified at graph-approve. Ed25519 local-key or Sigstore/Cosign.",
 }
-APPROVER_IDENTITY_PLACEHOLDER = {
-    "status": "placeholder",
+APPROVER_IDENTITY_PENDING = {
+    "status": "pending",
     "subject": None,
     "issuer": None,
     "authenticated": False,
-    "note": "Placeholder for future identity authentication of the approver. The approver name is not authenticated.",
+    "note": "Filled and authenticated at graph-approve. The proposer cannot approve.",
 }
 
 
@@ -268,9 +267,8 @@ def run_feedback(evidence_path, graph: GraphAdapter, proposals: list[dict] | Non
             "candidate_policy_facts_sha256": cand.policy_facts_sha256(),
             "provenance": provenance, "diff": policy,
             "holdout_regression_report": rr, "poisoning_checks": pc,
-            # Placeholders: future cryptographic signing and identity verification.
-            "signature": dict(SIGNATURE_PLACEHOLDER),
-            "approver_identity": dict(APPROVER_IDENTITY_PLACEHOLDER),
+            "signature": dict(SIGNATURE_PENDING),
+            "approver_identity": dict(APPROVER_IDENTITY_PENDING),
         }
         man["manifest_sha256"] = manifest_hash(man)
         errs = schema_errors("promotion-manifest.schema.json", man)
@@ -281,11 +279,12 @@ def run_feedback(evidence_path, graph: GraphAdapter, proposals: list[dict] | Non
 
 
 def approve_promotion(man: dict, graph: GraphAdapter, approver: str, approved_sha256: str,
-                      diff_reviewed: bool) -> dict:
+                      diff_reviewed: bool, signature: dict | None = None,
+                      public_key=None, sigstore_bundle=None) -> dict:
     """Commit a policy-consumed change. Fails closed on any problem."""
+    from proofing.signing import SigningError, identity_block, verify_approval
     if man.get("requires_human_approval") is not True or man.get("lane") != "policy_consumed":
         raise FeedbackError("not a policy-consumed promotion manifest")
-    # signature and approver_identity are optional placeholders; absence is allowed.
     errs = schema_errors("promotion-manifest.schema.json", man)
     if errs:
         raise FeedbackError("invalid promotion manifest: " + "; ".join(errs))
@@ -296,6 +295,11 @@ def approve_promotion(man: dict, graph: GraphAdapter, approver: str, approved_sh
         raise FeedbackError("approver must be a named human (human:<id>)")
     if approver == man["provenance"]["proposer"]:
         raise FeedbackError("the proposer cannot approve")
+    try:
+        verified = verify_approval(h, approver, signature or man.get("signature"),
+                                   public_key=public_key, sigstore_bundle=sigstore_bundle)
+    except SigningError as e:
+        raise FeedbackError(str(e)) from e
     if not diff_reviewed:
         raise FeedbackError("diff review is required")
     if not man["poisoning_checks"]["passed"]:
@@ -316,12 +320,13 @@ def approve_promotion(man: dict, graph: GraphAdapter, approver: str, approved_sh
         "approver": approver,
         "manifest_sha256": h,
         "committer": COMMITTER,
-        # Placeholders: this approval is bound to the manifest hash only.
-        # Cryptographic signing and identity authentication are not implemented.
-        "signature": dict(SIGNATURE_PLACEHOLDER),
-        "approver_identity": {
-            **APPROVER_IDENTITY_PLACEHOLDER,
-            "subject": approver,
+        "signature": {
+            "status": "verified",
+            "algorithm": verified["mode"],
+            "key_id": verified.get("key_id"),
+            "value": (signature or man.get("signature") or {}).get("value"),
+            "identity": {"subject": approver, "issuer": verified.get("issuer")},
         },
+        "approver_identity": identity_block(approver, verified.get("issuer") or "local-ed25519", True),
     }
     return new

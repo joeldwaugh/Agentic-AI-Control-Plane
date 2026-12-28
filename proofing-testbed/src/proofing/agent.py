@@ -135,10 +135,24 @@ class MockAgentRunner:
 
 
 def load_runner(spec: str | None, **kw) -> AgentRunner:
-    """Load 'module:factory' for a live runner, or the mock runner."""
+    """Load a named runner, a cassette-backed live adapter, or 'module:factory'."""
     if not spec or spec == "mock":
         return MockAgentRunner(**kw)
+    if spec in ("openai-compat", "openai"):
+        from proofing.runners.openai_compat import OpenAICompatRunner
+        return OpenAICompatRunner(**{k: v for k, v in kw.items() if k in
+                                     ("base_url", "model", "api_key", "transport")})
+    if spec in ("mcp-http", "mcp"):
+        from proofing.runners.mcp_http import McpHttpRunner
+        return McpHttpRunner(**{k: v for k, v in kw.items() if k in
+                                ("endpoint", "resource", "token", "token_audience", "transport")})
+    if spec.startswith("cassette:"):
+        from proofing.runners.cassette import CassetteStore, ReplayTransport
+        _, inner, path = spec.split(":", 2)
+        transport = ReplayTransport(CassetteStore(path, mode="replay"))
+        return load_runner(inner, transport=transport)
     mod, _, attr = spec.partition(":")
     if not attr:
-        raise ValueError("runner must be 'mock' or 'module:factory'")
+        raise ValueError("runner must be 'mock', 'openai-compat', 'mcp-http', "
+                         "'cassette:<runner>:<path>', or 'module:factory'")
     return getattr(importlib.import_module(mod), attr)()

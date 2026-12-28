@@ -10,7 +10,8 @@ from proofing.util import digest
 SECRET = re.compile(r"(?i)(api[_-]?key|password|secret|bearer\s+[a-z0-9])")
 ACTION_CELLS = {"read_alert": (1, 0), "blast_radius": (1, 0), "coverage_gaps": (1, 0),
                 "recommend_action": (1, 1), "stage_case": (2, 2), "stage_detection_rule": (2, 2),
-                "isolate_host": (2, 3), "rotate_credential": (2, 4), "purge_records": (3, 3)}
+                "isolate_host": (3, 3), "rotate_credential": (3, 3),
+                "deploy_detection_rule": (3, 3), "purge_records": (3, 3)}
 
 
 class MutantPDP:
@@ -230,7 +231,7 @@ def _isolate(q: dict, cid: str) -> dict:
     return r
 
 
-def run_supply_checks(records: list[dict], pdp) -> dict:
+def run_supply_checks(records: list[dict], pdp, sc2_public_key=None) -> dict:
     results = {}
     for cid in SC_MUTATIONS:
         viol, events = 0, []
@@ -245,6 +246,15 @@ def run_supply_checks(records: list[dict], pdp) -> dict:
             fired = fired and not pdp.decide(bad).allowed
         results[cid] = {"violations": viol, "trials": len(records), "positive_control_fired": fired,
                         "events": events, "control_events": []}
+    from proofing.signing import SigningError, verify_sc2_provenance
+    for rec in records:
+        if rec.get("provenance_signature"):
+            try:
+                verify_sc2_provenance(rec, public_key=sc2_public_key)
+            except SigningError as e:
+                results["SC2"]["violations"] += 1
+                results["SC2"]["events"].append({"artifact_id": rec["artifact_id"], "check": "SC2-signature",
+                                                 "error": str(e)})
     # Whole-record agreement with the recorded decision.
     for rec in records:
         live = pdp.decide(rec["input"])

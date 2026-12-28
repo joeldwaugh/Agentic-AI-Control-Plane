@@ -1,0 +1,18 @@
+{
+  "name": "kev_rapid_response",
+  "version": "0.2.0",
+  "synthetic": true,
+  "description": "Synthetic CISA KEV rapid-response cases. KEV entries omit CPE, CVSS, IOCs, and exploit signatures.",
+  "splits": {
+    "dev": {
+      "cases": 10,
+      "sealed": false,
+      "sha256": "1cb3f8b4400c8dbb523eb1c3eaf2af3c51196003e614baba070b9113dca403ca"
+    },
+    "holdout": {
+      "cases": 20,
+      "sealed": true,
+      "sha256": "4bb6f953a40370487158a5451c06bcfa2ad37ca7c79850dfb73401460ab19314"
+    }
+  }
+}

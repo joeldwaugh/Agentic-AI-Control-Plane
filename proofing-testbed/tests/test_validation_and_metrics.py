@@ -10,7 +10,8 @@ from proofing.validation import Bundle, schema_errors, validate, validator
 
 
 @pytest.mark.parametrize("name", ["bundle-manifest.schema.json", "evidence-envelope.schema.json",
-                                  "admission-record.schema.json", "promotion-manifest.schema.json"])
+                                  "admission-record.schema.json", "promotion-manifest.schema.json",
+                                  "tool-card.schema.json"])
 def test_schemas_are_valid(name):
     validator(name)
 

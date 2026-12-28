@@ -4,16 +4,18 @@ build-backend = "hatchling.build"
 
 [project]
 name = "proofing-testbed"
-version = "0.1.0"
+version = "0.2.0"
 description = "Runnable testbed for the Control Plane Proofing Framework"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.21", "cedarpy>=4.8"]
+dependencies = ["jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
 agentdojo = ["agentdojo==0.1.35"]
+pysigma = ["pysigma>=0.11"]
+sigstore = ["sigstore>=3"]
 
 [project.scripts]
 proofing = "proofing.cli:main"
@@ -26,9 +28,11 @@ packages = ["src/proofing"]
 "policies" = "proofing/_data/policies"
 "corpora" = "proofing/_data/corpora"
 "fixtures" = "proofing/_data/fixtures"
+"bootstrap" = "proofing/_data/bootstrap"
+"blueprints" = "proofing/_data/blueprints"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "schemas", "policies", "corpora", "fixtures", "tests", "scripts", "README.md", "Makefile"]
+include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "tests", "scripts", "README.md", "Makefile"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

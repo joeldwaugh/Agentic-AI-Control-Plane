@@ -1,0 +1,49 @@
+# Local quick-start profile for the Proofing Framework testbed.
+# Bind services to loopback. Egress is deny-by-default: this compose file
+# does not grant containers a route to the public internet. Add an explicit
+# allowlist only after SC6 review. No secrets are hardcoded; copy
+# .env.example and supply values out of band.
+#
+# Services:
+#   opa            local policy decision point
+#   proofing       offline proofing runner (mock by default)
+#   ocsf-fixture   optional mock OCSF / CKG fixture service
+
+services:
+  opa:
+    image: openpolicyagent/opa:1.23.3
+    command: ["run", "--server", "--addr", "127.0.0.1:8181", "/policies"]
+    volumes:
+      - ../policies:/policies:ro
+    network_mode: host
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+  ocsf-fixture:
+    image: python:3.12-slim
+    working_dir: /data
+    command: ["python", "-m", "http.server", "8099", "--bind", "127.0.0.1"]
+    volumes:
+      - ../fixtures:/data:ro
+    network_mode: host
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+  proofing:
+    image: python:3.12-slim
+    working_dir: /work
+    command: ["python", "-m", "proofing", "validate", "fixtures/xdr-triage-bundle.json",
+              "--admission", "fixtures/admission-records.json"]
+    volumes:
+      - ..:/work:ro
+    environment:
+      PYTHONPATH: /work/src
+      OPA: opa
+    network_mode: host
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - opa

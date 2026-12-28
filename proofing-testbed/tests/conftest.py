@@ -8,6 +8,21 @@ from proofing.graph import open_graph
 from proofing.util import data, load
 from proofing.validation import Bundle, load_admission
 
+from proofing.signing import generate_ed25519, identity_block, key_id_for, sign_ed25519
+
+
+def sign_manifest(manifest_sha256: str, approver: str, tmp):
+    priv, pub = generate_ed25519()
+    signature = {
+        "status": "signed",
+        "algorithm": "ed25519",
+        "key_id": key_id_for(pub),
+        "value": sign_ed25519(priv, manifest_sha256),
+        "identity": identity_block(approver, "local-ed25519"),
+    }
+    return priv, pub, signature
+
+
 BUNDLE = data("fixtures", "xdr-triage-bundle.json")
 ADMISSION = data("fixtures", "admission-records.json")
 GRAPH = data("fixtures", "graph-snapshot.json")

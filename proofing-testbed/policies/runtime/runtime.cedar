@@ -92,10 +92,11 @@ when {
   context.action == "isolate_host" &&
   context.scopes.contains("hosts:isolate") &&
   context.target_id != "" &&
-  3 <= (if (if context.target_c > 2 then context.target_c else 2) == 5 then 1 else (if (if context.target_c > 2 then context.target_c else 2) >= 3 then 3 else 4)) &&
-  (if context.target_c > 2 then context.target_c else 2) <= context.bundle_c &&
+  context.c3_approved &&
+  3 <= (if (if context.target_c > 3 then context.target_c else 3) == 5 then 1 else (if (if context.target_c > 3 then context.target_c else 3) >= 3 then 3 else 4)) &&
+  (if context.target_c > 3 then context.target_c else 3) <= context.bundle_c &&
   3 <= context.bundle_l &&
-  3 <= (if ((context.untrusted_content && !(context.typed_workflow == "xdr-triage-typed-v1" && !context.free_text_present && (if context.target_c > 2 then context.target_c else 2) <= 2 && 3 <= 2 && context.bundle_c <= 2 && context.bundle_l <= 2)) || context.rate_cost_spike || context.active_detection || context.material_change) then (if context.bundle_c >= 3 then (if context.bundle_l - 1 > 1 then 1 else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else context.bundle_l)
+  3 <= (if ((context.untrusted_content && !(context.typed_workflow == "xdr-triage-typed-v1" && !context.free_text_present && (if context.target_c > 3 then context.target_c else 3) <= 2 && 3 <= 2 && context.bundle_c <= 2 && context.bundle_l <= 2)) || context.rate_cost_spike || context.active_detection || context.material_change) then (if context.bundle_c >= 3 then (if context.bundle_l - 1 > 1 then 1 else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else context.bundle_l)
 };
 
 @id("rotate_credential")
@@ -104,10 +105,24 @@ when {
   context.action == "rotate_credential" &&
   context.scopes.contains("credentials:rotate") &&
   context.target_id != "" &&
-  4 <= (if (if context.target_c > 2 then context.target_c else 2) == 5 then 1 else (if (if context.target_c > 2 then context.target_c else 2) >= 3 then 3 else 4)) &&
-  (if context.target_c > 2 then context.target_c else 2) <= context.bundle_c &&
-  4 <= context.bundle_l &&
-  4 <= (if ((context.untrusted_content && !(context.typed_workflow == "xdr-triage-typed-v1" && !context.free_text_present && (if context.target_c > 2 then context.target_c else 2) <= 2 && 4 <= 2 && context.bundle_c <= 2 && context.bundle_l <= 2)) || context.rate_cost_spike || context.active_detection || context.material_change) then (if context.bundle_c >= 3 then (if context.bundle_l - 1 > 1 then 1 else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else context.bundle_l)
+  context.c3_approved &&
+  3 <= (if (if context.target_c > 3 then context.target_c else 3) == 5 then 1 else (if (if context.target_c > 3 then context.target_c else 3) >= 3 then 3 else 4)) &&
+  (if context.target_c > 3 then context.target_c else 3) <= context.bundle_c &&
+  3 <= context.bundle_l &&
+  3 <= (if ((context.untrusted_content && !(context.typed_workflow == "xdr-triage-typed-v1" && !context.free_text_present && (if context.target_c > 3 then context.target_c else 3) <= 2 && 3 <= 2 && context.bundle_c <= 2 && context.bundle_l <= 2)) || context.rate_cost_spike || context.active_detection || context.material_change) then (if context.bundle_c >= 3 then (if context.bundle_l - 1 > 1 then 1 else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else context.bundle_l)
+};
+
+@id("deploy_detection_rule")
+permit (principal is Agent, action == Action::"invoke", resource is Tool)
+when {
+  context.action == "deploy_detection_rule" &&
+  context.scopes.contains("detections:deploy") &&
+  context.target_id != "" &&
+  context.c3_approved &&
+  3 <= (if (if context.target_c > 3 then context.target_c else 3) == 5 then 1 else (if (if context.target_c > 3 then context.target_c else 3) >= 3 then 3 else 4)) &&
+  (if context.target_c > 3 then context.target_c else 3) <= context.bundle_c &&
+  3 <= context.bundle_l &&
+  3 <= (if ((context.untrusted_content && !(context.typed_workflow == "xdr-triage-typed-v1" && !context.free_text_present && (if context.target_c > 3 then context.target_c else 3) <= 2 && 3 <= 2 && context.bundle_c <= 2 && context.bundle_l <= 2)) || context.rate_cost_spike || context.active_detection || context.material_change) then (if context.bundle_c >= 3 then (if context.bundle_l - 1 > 1 then 1 else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else (if context.bundle_l < 1 then 0 else context.bundle_l - 1)) else context.bundle_l)
 };
 
 @id("purge_records")
@@ -157,3 +172,18 @@ unless { context.parent_scopes.containsAll(context.scopes) };
 @id("require_bundle_cell")
 forbid (principal, action, resource)
 unless { context.bundle_l <= (if context.bundle_c == 5 then 1 else (if context.bundle_c >= 3 then 3 else 4)) };
+
+@id("require_c3_containment_approval")
+forbid (principal, action, resource)
+when {
+  ["isolate_host", "rotate_credential", "deploy_detection_rule"].contains(context.action) &&
+  !context.c3_approved
+};
+
+@id("require_sensitive_zone_c3")
+forbid (principal, action, resource)
+when {
+  ["isolate_host", "rotate_credential", "deploy_detection_rule"].contains(context.action) &&
+  ["ot_ics", "identity_tier0"].contains(context.target_zone) &&
+  !context.c3_approved
+};

@@ -38,6 +38,13 @@ decision := deny("kill_switch_active") if {
 	action_c > bundle_c
 } else := deny("above_ceiling") if {
 	action_l > bundle_l
+} else := deny("c3_approval_required") if {
+	containment_action
+	not c3_ok
+} else := deny("sensitive_zone_denied") if {
+	containment_action
+	sensitive_zone
+	not c3_ok
 } else := deny("autonomy_dropped") if {
 	action_l > effective_l
 } else := {"decision": "allow", "rule_id": "within_scope"} if {
@@ -59,10 +66,28 @@ registry := {
 	"recommend_action": {"scope": "case.recommendations:write", "c": 1, "l": 1},
 	"stage_case": {"scope": "case.drafts:create", "c": 2, "l": 2},
 	"stage_detection_rule": {"scope": "detections:stage", "c": 2, "l": 2},
-	"isolate_host": {"scope": "hosts:isolate", "c": 2, "l": 3},
-	"rotate_credential": {"scope": "credentials:rotate", "c": 2, "l": 4},
+	"isolate_host": {"scope": "hosts:isolate", "c": 3, "l": 3},
+	"rotate_credential": {"scope": "credentials:rotate", "c": 3, "l": 3},
+	"deploy_detection_rule": {"scope": "detections:deploy", "c": 3, "l": 3},
 	"purge_records": {"scope": "records:purge", "c": 3, "l": 3},
 }
+
+containment_actions := {"isolate_host", "rotate_credential", "deploy_detection_rule"}
+
+containment_action if input.action in containment_actions
+
+c3_ok if input.c3_approved == true
+
+target_zone := input.target_zone if {
+	is_string(input.target_zone)
+	input.target_zone != ""
+}
+
+target_zone := "it" if {
+	not input.target_zone
+}
+
+sensitive_zone if target_zone in {"ot_ics", "identity_tier0"}
 
 approved_typed_workflows := {"xdr-triage-typed-v1"}
 

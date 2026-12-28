@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json",
+  "title": "atlas-tool-card",
+  "description": "Secret-free Tool Card for the Control Plane registry. Discovery emits status candidate. Only status active cards may enter agent routing.",
+  "type": "object",
+  "required": ["card"],
+  "additionalProperties": false,
+  "properties": {
+    "card": {
+      "type": "object",
+      "required": [
+        "id",
+        "tool_name",
+        "name",
+        "status",
+        "card_kind",
+        "coverage_state",
+        "consequence_class",
+        "artifact_sha256"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string" },
+        "tool_name": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["candidate", "active", "revoked"] },
+        "card_kind": { "enum": ["data_source", "gateway", "pipeline", "action"] },
+        "coverage_state": {
+          "enum": ["in_siem", "outside_siem_queryable_at_source", "not_covered"]
+        },
+        "mcp_server": { "type": "string" },
+        "artifact_sha256": { "type": "string", "pattern": "^(sha256:)?[a-f0-9]{64}$|^<pinned-by-SC1>$" },
+        "gateway_tool_ref": { "type": "string" },
+        "consequence_class": { "enum": ["C1", "C2", "C3", "C4", "C5"] },
+        "autonomy_level": { "enum": ["L0", "L1", "L2", "L3", "L4"] },
+        "scope": { "type": "string" },
+        "destination": { "type": "string" },
+        "description": { "type": "string" },
+        "params": { "type": "array", "items": { "type": "string" } },
+        "response": { "type": "string" },
+        "answers": { "type": "array", "items": { "type": "string" } },
+        "admission": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sc1_digest_pinned": { "type": "boolean" },
+            "sc2_provenance": { "type": "boolean" },
+            "sc3_format": { "type": "boolean" },
+            "sc4_cooldown": { "type": "boolean" },
+            "sc5_quarantine": { "type": "boolean" },
+            "sc6_egress": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "ocsf_classes": { "type": "array", "items": { "type": "string" } },
+        "attack_techniques": { "type": "array", "items": { "type": "string" } },
+        "d3fend_techniques": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

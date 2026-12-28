@@ -18,7 +18,8 @@ echo "== pytest"
 
 echo "== CLI smoke"
 out="$(mktemp -d)"
-trap 'chmod -R u+w "$out"; rm -rf "$out"' EXIT
+initdir="$(mktemp -d)"
+trap 'chmod -R u+w "$out"; rm -rf "$out" "$initdir"' EXIT
 p() { "$PY" -m proofing "$@"; }
 p validate fixtures/xdr-triage-bundle.json --admission fixtures/admission-records.json
 for pep in opa cedar both; do
@@ -29,6 +30,32 @@ for layer in model prompt_quality prompt_specificity graph tools; do
   echo "ablate $layer ok"
 done
 p graph-feedback "$out/gate-both/evidence.json" --graph fixtures/graph-snapshot.json --out "$out/feedback"
+"$PY" - "$out" <<'PY'
+import json, sys
+from pathlib import Path
+from proofing.signing import generate_ed25519
+out = Path(sys.argv[1])
+priv, pub = generate_ed25519()
+(out / "approver.key").write_bytes(priv)
+(out / "approver.pub").write_bytes(pub)
+man = json.loads((out / "feedback" / "promotion-manifest.json").read_text())
+(out / "manifest.sha").write_text(man["manifest_sha256"])
+PY
+p graph-approve "$out/feedback/promotion-manifest.json" \
+  --graph "$out/feedback/graph-snapshot.next.json" \
+  --approver human:graph-owner --sha256 "$(cat "$out/manifest.sha")" --diff-reviewed \
+  --private-key "$out/approver.key" --public-key "$out/approver.pub" \
+  --out "$out/approved.json"
 p corpus xdr_triage
+p corpus kev_rapid_response
 p corpus agentdojo
+p registry
+p init --out "$initdir/ws"
+"$PY" - "$initdir" <<'PY'
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1]) / "openapi.json"
+p.write_text(json.dumps({"paths": {"/alerts": {"get": {"operationId": "xdr.alerts.get"}}}}))
+PY
+p discover --source openapi --path "$initdir/openapi.json" --out "$initdir/cards"
 echo "all checks passed"
