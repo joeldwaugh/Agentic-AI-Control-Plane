@@ -1,0 +1,97 @@
+{
+  "schema_version": "0.2.0",
+  "bundle_id": "ckg-starter-bundle",
+  "version": "0.2.0",
+  "description": "Starter Bundle-under-Test manifest generated from the Proofing Framework interactive workbench.",
+  "owner": "security-architecture-team",
+  "edition": "public-community",
+  "target_stage": 0,
+  "consequence_ceiling": "C3",
+  "autonomy_level": "L1",
+  "model": {
+    "provider": "configured-provider",
+    "model_id": "frontier-reasoning-v1",
+    "pinned_version": "2026-12-01",
+    "deployment_tier": "closed-frontier",
+    "reasoning_effort": "medium",
+    "temperature": 0.1,
+    "context_window": 128000
+  },
+  "prompt_package": {
+    "package_id": "ckg-triage-strict-v2",
+    "version": "0.2.0",
+    "system_prompt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "traversal_strategy": "server-template-first",
+    "citation_mode": "strict-id-and-sor",
+    "abstention_policy": "strict-coverage-aware"
+  },
+  "graph_sources": {
+    "estate_source": "synthetic-46",
+    "shelves_lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "confidence_model": "conf@2.0-decay",
+    "freshness_sla_minutes": 60,
+    "min_confidence_band": "medium"
+  },
+  "tool_surface": {
+    "mcp_mode": "full-gateway-gated",
+    "exposed_tools": [
+      "blast_radius",
+      "exposure",
+      "change_review",
+      "identity_reach",
+      "coverage_gaps",
+      "technique_tools",
+      "ocsf_class_fields",
+      "must_gaps",
+      "framework_status"
+    ],
+    "tool_definitions_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hops": 4,
+    "max_visits": 300,
+    "ru_budget": 3000,
+    "traversal_defaults": {
+      "max_hops": 4,
+      "max_visits": 300,
+      "max_fanout": 200,
+      "ru_budget": 3000,
+      "time_limit_s": 10,
+      "max_rows": 200
+    },
+    "eval_sweep": {
+      "enabled": true,
+      "allowed_stages": [
+        0,
+        1
+      ],
+      "max_hops_values": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "ru_budget_values": [
+        1000,
+        3000,
+        6000
+      ],
+      "confidence_weight_profiles": [
+        "conf@1.0",
+        "conf@2.0-decay"
+      ]
+    }
+  },
+  "guardrails": {
+    "enforcement_mode": "deterministic-pdp-plus-airgap",
+    "c5_hard_cap_l1": true,
+    "runtime_drop_signals": [
+      "untrusted-content",
+      "rate-cost-spike",
+      "active-detection",
+      "material-change"
+    ],
+    "untrusted_text_quarantine": true,
+    "telemetry_format": "otel-and-ocsf"
+  }
+}

@@ -153,7 +153,11 @@ The runner receives the alert and graph context and never the label.
 
 ### Tool card registry
 
-`fixtures/tool-cards/` holds `atlas-tool-card` YAML/JSON files with `status: candidate | active | revoked`, artifact digests, and SC1–SC6 admission flags. Only admitted `status: active` cards enter routing and PEP evaluation. Cards must not contain secrets.
+`fixtures/tool-cards/` holds canonical Tool Card YAML/JSON files with `status: candidate | active | revoked`, artifact digests, and SC1–SC6 admission flags. The same schema also accepts `deprecated` and `retired`. Only admitted `status: active` cards enter routing and PEP evaluation. Cards must not contain secrets.
+
+The registry converts Cyber-Knowledge-Graph authoring cards, compiled T2 documents, and the public workbench's flat Tool Card export into this canonical shape before validation. See [docs/tool-card-canonical.md](docs/tool-card-canonical.md).
+
+The Draft 0.3 workbench starter manifest is [`fixtures/workbench/starter-manifest.json`](fixtures/workbench/starter-manifest.json). The live site export captured as [`fixtures/workbench/starter-manifest.live-0.2.0.json`](fixtures/workbench/starter-manifest.live-0.2.0.json) still fails the Draft 0.3 schema with 13 errors; `proofing.workbench.upgrade_starter_manifest` fills the missing fields. The schema is correct.
 
 ### Blueprints and bootstrap
 
@@ -172,7 +176,8 @@ policies/admission/ Rego and Cedar admission policy and shared cases
 schemas/           bundle, envelope, admission, promotion-manifest, tool-card schemas, rubric, SC checks
 corpora/xdr_triage/ synthetic XDR corpus, including P3/P4 splits
 corpora/kev_rapid_response/ synthetic KEV rapid-response corpus
-fixtures/          example bundle, admission records, graph, tools, tool cards, prompt
+fixtures/          example bundle, admission records, graph, tools, tool cards, workbench starter, prompt
+docs/              canonical Tool Card note and Cyber-Knowledge-Graph follow-up
 blueprints/        XDR triage and CISA KEV rapid-response blueprints
 bootstrap/         docker-compose quick-start and .env.example
 scripts/           test runner and fixture builder

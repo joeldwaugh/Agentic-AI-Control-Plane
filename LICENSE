@@ -57,6 +57,8 @@ file.
      proofing-testbed/README.md
      proofing-testbed/bootstrap/README.md
      proofing-testbed/blueprints/*.md
+     proofing-testbed/docs/
+     THIRD-PARTY-NOTICES.md
 
    The full license text is in LICENSE-CC-BY-NC-4.0.
    https://creativecommons.org/licenses/by-nc/4.0/

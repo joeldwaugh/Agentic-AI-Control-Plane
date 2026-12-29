@@ -1,0 +1,98 @@
+# Third-party notices
+
+This file inventories every third-party dependency, vendored file, dataset, and referenced framework used or cited by this repository. Every reuse of someone else's open source is credited here.
+
+This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelemetry, NIST, CoSAI, OWASP, CISA KEV, AgentDojo, or τ-bench data or code. Technique identifiers, control names, and short citations appear in the architecture prose. The companion [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) repository fetches public framework files at load time; its `sources/` directory is not copied here.
+
+There is no `sources/` directory in this repository. Synthetic corpora under `proofing-testbed/corpora/` were generated for this project and are not third-party datasets.
+
+Licenses below were read from the publishers' repositories or package metadata on 29 December 2026. **This is a working note, not legal advice. Re-check the publisher's current terms before redistributing.**
+
+The repository itself stays dual-licensed: Apache-2.0 for code, policies, and schemas; CC BY-NC 4.0 for prose. See [LICENSE](LICENSE).
+
+## Vendored files
+
+None. No third-party source, schema dump, or dataset is committed.
+
+## Runtime and test dependencies (`proofing-testbed/pyproject.toml`)
+
+| Component | Role | License | Attribution |
+|---|---|---|---|
+| [jsonschema](https://github.com/python-jsonschema/jsonschema) | JSON Schema validation | MIT | Copyright jsonschema contributors |
+| [cedarpy](https://github.com/k9securityio/cedar-py) | Cedar policy evaluation | Apache-2.0 | k9securityio; Cedar engine from [cedar-policy/cedar](https://github.com/cedar-policy/cedar) (Apache-2.0) |
+| [cryptography](https://github.com/pyca/cryptography) | Ed25519 signing | Apache-2.0 OR BSD-3-Clause | PyCA |
+| [PyYAML](https://pyyaml.org/) | Tool Card and Sigma YAML | MIT | Copyright Kirill Simonov and PyYAML contributors |
+| [pytest](https://github.com/pytest-dev/pytest) | Test runner (`[test]` extra) | MIT | pytest-dev |
+| [hatchling](https://github.com/pypa/hatch) | Build backend | MIT | PyPA |
+
+## Optional extras (not installed by default, not vendored)
+
+| Component | Role | License | Attribution |
+|---|---|---|---|
+| [AgentDojo](https://github.com/ethz-spylab/agentdojo) (`agentdojo==0.1.35`) | Optional loader for upstream task prompts | MIT | Copyright (c) 2024 Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr |
+| [τ-bench / tau2-bench](https://github.com/sierra-research/tau2-bench) | Score adapter only; v2.0.0 | MIT | Copyright (c) 2025 Sierra Research |
+| [pySigma](https://github.com/SigmaHQ/pySigma) | Optional Sigma backend | LGPL-2.1 | SigmaHQ. Used unmodified as an optional extra. Core Sigma checks in this repo are a clean structural validator. |
+| [sigstore](https://github.com/sigstore/sigstore-python) | Optional keyless signature verification | Apache-2.0 | Sigstore project |
+
+## External tools invoked by tests or bootstrap
+
+| Component | Role | License | Attribution |
+|---|---|---|---|
+| [Open Policy Agent](https://github.com/open-policy-agent/opa) | Runtime and admission policy tests; bootstrap image `openpolicyagent/opa:1.23.3` | Apache-2.0 | Styra / CNCF OPA project |
+| [Cedar](https://github.com/cedar-policy/cedar) | Policy language used by `.cedar` files | Apache-2.0 | Cedar Policy project |
+| [Cosign](https://github.com/sigstore/cosign) | Optional Sigstore verification path | Apache-2.0 | Sigstore project |
+| Python 3.11+ and image `python:3.12-slim` | Runtime and bootstrap | PSF License | Python Software Foundation; Debian base image keeps its own licenses |
+
+## Datasets
+
+| Dataset | In this repo? | License | Notes |
+|---|---|---|---|
+| `proofing-testbed/corpora/xdr_triage/` | Yes, synthetic | Apache-2.0 (this repo) | Generated for the testbed. Not a third-party corpus. |
+| `proofing-testbed/corpora/kev_rapid_response/` | Yes, synthetic | Apache-2.0 (this repo) | Field names follow the public CISA KEV catalog shape. No live KEV records are copied. |
+| AgentDojo tasks and run logs | No | MIT | Adapter scores AgentDojo structure; upstream prompts load only with `.[agentdojo]`. |
+| τ-bench / tau2-bench tasks | No | MIT | Adapter requires a `tau_bench_version` tag of v2.0.0. |
+| CISA KEV catalog | No | CC0-1.0 | [cisagov/kev-data](https://github.com/cisagov/kev-data). Blueprint cites the catalog; records are not vendored. |
+| MITRE ATLAS data | No | Apache-2.0 | [mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data). This repo cites ATLAS v2026.12 identifiers. The graph repo pins and fetches the data. |
+
+## Referenced frameworks and standards
+
+These works are cited. Their texts and datasets are not redistributed here.
+
+| Work | Publisher | License or terms | How this repo uses it |
+|---|---|---|---|
+| MITRE ATLAS v2026.12 | MITRE | Apache-2.0 ([atlas-data LICENSE](https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE)); ATLAS is a MITRE trademark | Threat and mitigation identifiers in Ch. 9, Appendix A, Appendix C, and the Proofing Framework |
+| MITRE ATT&CK v20.0 | MITRE | MITRE ATT&CK Terms of Use: royalty-free use with copyright designation and license reproduced on copies | Technique identifiers in Ch. 9 and Tool Card links |
+| MITRE D3FEND 1.6.0 | MITRE | MIT ([d3fend-ontology LICENSE.md](https://github.com/d3fend/d3fend-ontology/blob/main/LICENSE.md)); D3FEND is a MITRE trademark | Countermeasure identifiers in Ch. 9 and Tool Card links |
+| OCSF 1.9.0 | OCSF project | Apache-2.0 | Event class identifiers in Ch. 6 and Tool Cards |
+| OpenTelemetry GenAI semantic conventions v0.1.0 | OpenTelemetry | Apache-2.0 | Trace attribute names in Ch. 6 |
+| NIST AI RMF, SP 800-53 Rev. 5, SP 800-207, SP 800-61 Rev. 3, SP 800-82 Rev. 3, SP 800-218A, FIPS 199/200, IR 8596, OSCAL | NIST | US government work; OSCAL content also carries a CC0 waiver | Control mappings and citations |
+| CISA Zero Trust Maturity Model 2.0; joint AI-in-OT guidance | CISA and partners | US government work | Citations |
+| CoSAI telemetry RFC v0.6, Risk Map, AIMM, MCP Security | CoSAI / OASIS Open Projects | Apache-2.0 | Field names, risk/control pairs, citations |
+| OWASP Top 10 for LLM Applications 2026; Top 10 for Agentic Applications 2026 | OWASP Foundation | CC BY-SA 4.0 | Category identifiers and short quotations |
+| CycloneDX ML-BOM | OWASP / Ecma | Apache-2.0 | Citation |
+| Model Context Protocol specification 2026-07-28 | MCP / Linux Foundation | Transition from MIT to Apache-2.0; documentation CC BY 4.0 | Authorization and security citations |
+| SLSA v1.2 | OpenSSF | Community Specification License 1.0 | Citation |
+| OpenSSF Model Signing v1.0 | OpenSSF | Apache-2.0 (project specification) | Citation |
+| OASIS CACAO Security Playbooks 2.0 | OASIS | OASIS specification terms | Citation |
+| LinkML | LinkML project | Apache-2.0 | Citation; the graph repo uses LinkML |
+| W3C PROV-O | W3C | W3C Document License | Citation |
+| SPIFFE | CNCF | Apache-2.0 | Citation |
+| IETF RFC 9334, RFC 8693, RFC 8707, RFC 8785 | IETF | IETF Trust Legal Provisions | Citations; RFC 8785 names the digest canonicalization |
+| ISO/IEC 42001, IEC 61508, IEC 61511, ISA/IEC 62443 | ISO / IEC / ISA | Copyrighted standards; cited, not reproduced | Citations |
+| EU AI Act Article 14 | European Union | Official journal text | Citation |
+
+## Companion repositories
+
+| Repository | Relationship | License |
+|---|---|---|
+| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Read-only graph adapter and T2 Tool Card source format | Apache-2.0 for code; CC BY-NC 4.0 for docs. See that repo's `THIRD-PARTY-NOTICES.md`. |
+| This repository's Proofing Framework workbench on the public site | Browser teaching tool that exports a starter bundle manifest | Same dual license as this repo |
+
+## Marks
+
+ATT&CK®, MITRE ATLAS™, and D3FEND™ are MITRE marks. OWASP, OCSF, OpenTelemetry, CoSAI, NIST, CISA, and MCP names belong to their owners. This project is not affiliated with or endorsed by any of them.
+
+## `sources/` and `proofing-testbed/`
+
+- `sources/`: not present in this repository. Framework pins live in citations (`README.md` sources list) and in graph-snapshot fixture names such as MITRE ATLAS v2026.12.
+- `proofing-testbed/`: Python package, schemas, policies, synthetic corpora, and fixtures listed above. Optional extras and external tools are credited in the tables. No third-party corpus is copied into `corpora/`.

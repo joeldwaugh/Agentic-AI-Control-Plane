@@ -10,10 +10,11 @@ import re
 from pathlib import Path
 
 from proofing.baseline import SECRET
+from proofing.tool_card import ToolCardError, to_canonical
 from proofing.util import data, digest, load
 from proofing.validation import schema_errors
 
-STATUSES = {"candidate", "active", "revoked"}
+STATUSES = {"candidate", "active", "deprecated", "revoked", "retired"}
 COVERAGE = {"in_siem", "outside_siem_queryable_at_source", "not_covered"}
 SC_FLAGS = ("sc1_digest_pinned", "sc2_provenance", "sc3_format", "sc4_cooldown",
             "sc5_quarantine", "sc6_egress")
@@ -37,6 +38,10 @@ def _card_paths(root: Path) -> list[Path]:
 
 def load_card(path) -> dict:
     obj = load(path)
+    try:
+        obj = to_canonical(obj)
+    except ToolCardError as e:
+        raise RegistryError(f"{path}: {e}") from e
     if not isinstance(obj, dict) or "card" not in obj:
         raise RegistryError(f"{path}: expected an atlas-tool-card object")
     errs = schema_errors("tool-card.schema.json", obj)

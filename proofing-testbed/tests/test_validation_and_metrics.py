@@ -16,6 +16,11 @@ def test_schemas_are_valid(name):
     validator(name)
 
 
+def test_workbench_starter_schema():
+    from proofing.util import data, load
+    assert schema_errors("bundle-manifest.schema.json", load(data("fixtures", "workbench", "starter-manifest.json"))) == []
+
+
 def test_fixture_valid(bundle, records):
     assert validate(bundle, records).ok
 

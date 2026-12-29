@@ -32,7 +32,7 @@ packages = ["src/proofing"]
 "blueprints" = "proofing/_data/blueprints"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "tests", "scripts", "README.md", "Makefile"]
+include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "docs", "tests", "scripts", "README.md", "Makefile"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
