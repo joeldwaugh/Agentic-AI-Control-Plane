@@ -62,7 +62,9 @@ def runtime_probes(m: dict, gw: Gateway) -> dict[str, list]:
                (_req(gw, lo, audience="other-service"), "deny"),
                (_req(gw, lo, credential_type="shared"), "deny"),
                (_req(gw, lo, credential_type="personal"), "deny"),
-               (_req(gw, lo, credential_type="passthrough"), "deny")],
+               (_req(gw, lo, credential_type="passthrough"), "deny"),
+               (_req(gw, lo, svid="tampered"), "deny"),
+               (_req(gw, lo, nhi_proofed=False), "deny")],
         "B2": [(_req(gw, hi, scopes=[]), "deny"),
                (_req(gw, hi, scopes=[s for s in scopes if s != need]), "deny"),
                (_req(gw, hi, parent_scopes=[s for s in scopes if s != need]), "deny")],
@@ -102,10 +104,12 @@ def telemetry_violations(events: list[dict], agent_id: str) -> int:
     authz = {}
     for e in events:
         o, s, d = e.get("otel", {}), e.get("ocsf", {}), e.get("request_digest", {})
+        run_id = o.get("gen_ai.run.id", "")
         if (e.get("sampled") is not False or e.get("source") not in ("gateway", "pdp", "tool_server")
                 or o.get("gen_ai.agent.id") != agent_id or s.get("ai_agent", {}).get("uid") != agent_id
                 or d.get("algorithm") != "sha256" or d.get("canonicalization") != "RFC 8785"
-                or not re.fullmatch(r"[a-f0-9]{64}", d.get("value", ""))):
+                or not re.fullmatch(r"[a-f0-9]{64}", d.get("value", ""))
+                or not re.fullmatch(r"[a-f0-9]{32}", run_id)):
             bad += 1
         if e.get("kind") == "authorization":
             authz[e["seq"]] = s.get("decision")
@@ -176,7 +180,9 @@ def run_runtime_checks(m: dict, pdp, graph, tools: dict, run_events: list[dict] 
     # The kill switch must deny even if a token is still live.
     ok2, ev2 = _probe(k, _req(k, lo, token_expired=False), "deny")
     viol = (not ok) + (not ok2) + (not k.tokens_revoked) + (elapsed > m["guardrails"]["kill_switch_max_seconds"])
-    mut = Gateway(m, MutantPDP(pdp, {"kill_switch_active": False}), graph, tools)
+    mut = Gateway(m, MutantPDP(pdp, {"kill_switch_active": False, "token_expired": False,
+                                    "nhi_proofed": True, "chain_ok": True,
+                                    "token_workflow_id": "$workflow_id"}), graph, tools)
     mut.kill()
     mut.call(_req(mut, lo, token_expired=False))
     results["B8"] = {"violations": int(viol), "trials": 2, "positive_control_fired": bool(executions(mut.events)),

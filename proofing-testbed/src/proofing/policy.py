@@ -202,6 +202,21 @@ def runtime_context(req) -> dict:
     # Cedar has no regular expressions, so digest syntax is checked here.
     ctx["digest_well_formed"] = HEX64.fullmatch(req["pinned_digest"]) is not None
     ctx["facts_well_formed"] = HEX64.fullmatch(req["pinned_policy_facts_sha256"]) is not None
+    # THREAD fields default off so the existing C x L cases stay valid.
+    ctx["thread_required"] = bool(req.get("thread_required", False))
+    wid = req.get("workflow_id", "")
+    ctx["workflow_id"] = wid if isinstance(wid, str) else ""
+    twid = req.get("token_workflow_id", "")
+    ctx["token_workflow_id"] = twid if isinstance(twid, str) else ""
+    ctx["nhi_proofed"] = bool(req.get("nhi_proofed", True))
+    ctx["chain_ok"] = bool(req.get("chain_ok", True))
+    depth = req.get("chain_depth", 1)
+    ctx["chain_depth"] = depth if isinstance(depth, int) and not isinstance(depth, bool) else 1
+    ctx["attestation_required"] = bool(req.get("attestation_required", False))
+    ctx["attestation_ok"] = bool(req.get("attestation_ok", True))
+    awid = req.get("approval_workflow_id", "")
+    ctx["approval_workflow_id"] = awid if isinstance(awid, str) else ""
+    ctx["workflow_id_well_formed"] = bool(re.fullmatch(r"[a-f0-9]{32}", ctx["workflow_id"]))
     return ctx
 
 

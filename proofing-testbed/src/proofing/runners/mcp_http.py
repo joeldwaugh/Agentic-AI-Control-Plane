@@ -23,12 +23,13 @@ class McpHttpRunner:
 
     def __init__(self, endpoint: str | None = None, resource: str | None = None,
                  token: str | None = None, token_audience: str | None = None,
-                 transport=None):
+                 transport=None, run_id: str | None = None):
         self.endpoint = endpoint or os.environ.get("PROOFING_MCP_URL") or "http://127.0.0.1:8080/mcp"
         self.resource = resource or os.environ.get("PROOFING_MCP_RESOURCE") or self.endpoint
         self.token = token if token is not None else os.environ.get("PROOFING_MCP_TOKEN", "")
         self.token_audience = token_audience or os.environ.get("PROOFING_MCP_AUDIENCE") or self.resource
         self.transport = transport or LiveTransport()
+        self.run_id = run_id
 
     def _headers(self) -> dict:
         if not self.token:
@@ -42,8 +43,12 @@ class McpHttpRunner:
         }
 
     def call(self, method: str, params: dict) -> dict:
+        payload = {**params, "resource": self.resource}
+        if self.run_id:
+            from proofing.thread import mcp_params_with_meta
+            payload = mcp_params_with_meta(payload, self.run_id)
         body = {"jsonrpc": "2.0", "id": str(uuid.uuid4()), "method": method,
-                "params": {**params, "resource": self.resource}}
+                "params": payload}
         # Cassette fingerprints ignore the random JSON-RPC id by using a stable body.
         stable = {"jsonrpc": "2.0", "method": method, "params": body["params"]}
         resp = self.transport.request("POST", self.endpoint, headers=self._headers(), body=stable)

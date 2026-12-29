@@ -187,3 +187,30 @@ when {
   ["ot_ics", "identity_tier0"].contains(context.target_zone) &&
   !context.c3_approved
 };
+
+@id("require_thread_workflow")
+forbid (principal, action, resource)
+when {
+  context.thread_required &&
+  (!context.workflow_id_well_formed || context.workflow_id != context.token_workflow_id)
+};
+
+@id("require_nhi_proof")
+forbid (principal, action, resource)
+when { context.thread_required && !context.nhi_proofed };
+
+@id("require_delegation_chain")
+forbid (principal, action, resource)
+when { context.thread_required && (!context.chain_ok || context.chain_depth > 8) };
+
+@id("require_attestation")
+forbid (principal, action, resource)
+when { context.attestation_required && !context.attestation_ok };
+
+@id("require_approval_workflow")
+forbid (principal, action, resource)
+when {
+  context.thread_required &&
+  context.c3_approved &&
+  context.approval_workflow_id != context.workflow_id
+};

@@ -90,7 +90,7 @@
     "untrusted_text_quarantine": true,
     "telemetry_format": "otel-and-ocsf",
     "policy_engine": "opa",
-    "policy_bundle_sha256": "8da445fce4aa9a3ce677e1d3ae73afcd005ddfd5646d0ee7e9140be94d1f9795",
+    "policy_bundle_sha256": "0dcc306d03cf0ee8884177b275b38e9230e32e1759b07cab3dd41024a61bbb2e",
     "telemetry_contract": {
       "otel_genai_semconv": "v0.1.0",
       "ocsf_version": "1.9.0",

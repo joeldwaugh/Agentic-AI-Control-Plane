@@ -37,6 +37,11 @@
 | **SIS** | Safety instrumented system: an engineered system that brings a process to a safe state when limits are exceeded |
 | **SOC** | Security operations center |
 | **SPIFFE** | Secure Production Identity Framework for Everyone: a standard for workload identity |
+| **THREAD** | Trusted Human-Reviewed Enforcement for Agentic Defense: the workflow-ID and delegation-chain specification. A workflow ID is not a conversation thread |
+| **Wardthread** | Codename for this Agentic AI Control Plane |
+| **Holdthread** | Codename for the umbrella Secure Agentic Architecture |
+| **Chartthread** | Codename for the Cyber Knowledge Graph |
+| **`gen_ai.run.id`** | Span attribute for the THREAD workflow ID, aligned with the CoSAI run-ID ask |
 | **Token exchange** | OAuth 2.0 mechanism (RFC 8693) for swapping one token for another with a different audience, scope or actor |
 | **Tool gateway** | The enforcement point every in-scope agent tool call passes through |
 | **Two-person rule** | A change needs two authorized people: one to make it and another to approve it (dual authorization) |

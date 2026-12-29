@@ -193,6 +193,11 @@
           "type": "string",
           "minLength": 1,
           "description": "Immutable pointer to the raw trace. The envelope does not copy raw content."
+        },
+        "gen_ai.run.id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "THREAD workflow ID. Correlation copy of the value bound into the signed token."
         }
       }
     },
