@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json",
-  "title": "atlas-tool-card",
-  "description": "Secret-free Tool Card for the Control Plane registry. Discovery emits status candidate. Only status active cards may enter agent routing.",
+  "title": "Canonical Tool Card",
+  "description": "Canonical secret-free Tool Card for the Control Plane registry, the Proofing testbed, and conversion from Cyber-Knowledge-Graph T2 cards. Discovery emits status candidate. Only status active cards may enter agent routing.",
   "type": "object",
   "required": ["card"],
   "additionalProperties": false,
@@ -25,7 +25,7 @@
         "domain": { "type": "string" },
         "tool_name": { "type": "string", "minLength": 1 },
         "name": { "type": "string", "minLength": 1 },
-        "status": { "enum": ["candidate", "active", "revoked"] },
+        "status": { "enum": ["candidate", "active", "deprecated", "revoked", "retired"] },
         "card_kind": { "enum": ["data_source", "gateway", "pipeline", "action"] },
         "coverage_state": {
           "enum": ["in_siem", "outside_siem_queryable_at_source", "not_covered"]
@@ -38,9 +38,22 @@
         "scope": { "type": "string" },
         "destination": { "type": "string" },
         "description": { "type": "string" },
+        "summary": { "type": "string" },
         "params": { "type": "array", "items": { "type": "string" } },
         "response": { "type": "string" },
         "answers": { "type": "array", "items": { "type": "string" } },
+        "call_template": { "type": "string" },
+        "requires_approval_hint": { "type": "boolean" },
+        "owner_ref": { "type": "string" },
+        "license_required": { "type": "string" },
+        "retention_native": { "type": "string" },
+        "typical_latency": { "type": "string" },
+        "normalization": { "type": "string" },
+        "ocsf_targets": { "type": "array", "items": { "type": "string" } },
+        "facts_checked_at": { "type": "string" },
+        "facts_source": { "type": "string" },
+        "valid_from": { "type": "string" },
+        "valid_to": { "type": "string" },
         "admission": {
           "type": "object",
           "additionalProperties": false,
@@ -56,13 +69,31 @@
       }
     },
     "links": {
-      "type": "object",
-      "additionalProperties": true,
-      "properties": {
-        "ocsf_classes": { "type": "array", "items": { "type": "string" } },
-        "attack_techniques": { "type": "array", "items": { "type": "string" } },
-        "d3fend_techniques": { "type": "array", "items": { "type": "string" } }
-      }
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "ocsf_classes": { "type": "array", "items": { "type": "string" } },
+            "attack_techniques": { "type": "array", "items": { "type": "string" } },
+            "d3fend_techniques": { "type": "array", "items": { "type": "string" } },
+            "atlas_techniques": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "target"],
+            "additionalProperties": true,
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "target": { "type": "string", "minLength": 1 },
+              "how": { "type": "string" }
+            }
+          }
+        }
+      ]
     }
   }
 }

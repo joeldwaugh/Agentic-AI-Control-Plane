@@ -1,0 +1,30 @@
+# Synthetic Cyber-Knowledge-Graph authoring card. Not a real tool inventory.
+card:
+  id: tool:example:signin-logs
+  domain: identity
+  tool_name: example.signins.list
+  name: Example sign-in logs
+  status: candidate
+  card_kind: data_source
+  summary: Sign-in events for user accounts in the example identity provider.
+  answers:
+    - who signed in, from where, when, and with which result
+  mcp_server: example-idp
+  call_template: '{"user": "<user id>", "since": "<ISO time>"}'
+  gateway_tool_ref: gateway:example.signins.list
+  requires_approval_hint: false
+  owner_ref: team:example-identity
+  license_required: Included with the example identity plan
+  retention_native: 30 days
+  typical_latency: minutes
+  normalization: native
+  ocsf_targets: [3002]
+  facts_checked_at: "2026-12-20"
+  facts_source: https://example.com/docs/signin-retention
+  valid_from: "2026-12-20"
+links:
+  - label: emits
+    target: ocsf@1.9.0:class:3002
+  - label: tool_detects
+    target: attack-ent@v20.0:T1078
+    how: sign-in events with unusual location or result

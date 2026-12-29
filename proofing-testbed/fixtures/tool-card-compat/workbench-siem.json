@@ -1,0 +1,26 @@
+{
+  "id": "tool:siem:core-analytics",
+  "pk": "tool:siem",
+  "label": "Tool",
+  "tier": "T2",
+  "tool_name": "Enterprise SIEM Correlation Engine",
+  "card_kind": "tool_registry_card",
+  "status": "active",
+  "coverage_state": "in_siem",
+  "gateway_tool_ref": "mcp://gateway/siem/query_alerts",
+  "secret_free": true,
+  "license_required": "SIEM Core + Analytics Tier",
+  "retention_native": "90d hot / 365d warm",
+  "typical_latency": "1.2s p95",
+  "normalization": "OCSF 1.9.0",
+  "ocsf_targets": [
+    "Detection Finding (2004)",
+    "Authentication (3002)",
+    "Network Activity (4001)"
+  ],
+  "answers": [
+    "Correlated high-severity security alerts and detections"
+  ],
+  "facts_source": "platform-secops-catalog",
+  "facts_checked_at": "2026-12-20"
+}

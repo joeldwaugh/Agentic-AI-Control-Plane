@@ -1,0 +1,43 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE DATA adapted from Cyber-Knowledge-Graph examples/synthetic/tools-example.json for converter tests. Not a real estate or tool inventory.",
+  "documents": [
+    {
+      "id": "tool:example:edr",
+      "pk": "tools:endpoint",
+      "doc_type": "vertex",
+      "label": "Tool",
+      "schema_version": "schema@3.1.0",
+      "tier": "T2",
+      "key": "example:edr",
+      "name": "edr.query",
+      "tool_name": "edr.query",
+      "status": "active",
+      "mcp_server": "example-edr",
+      "call_template": "{\"query\": \"...\"}",
+      "gateway_tool_ref": "gateway:example.edr.query",
+      "answers": ["process events"]
+    },
+    {
+      "id": "tool:example:old",
+      "pk": "tools:endpoint",
+      "doc_type": "vertex",
+      "label": "Tool",
+      "schema_version": "schema@3.1.0",
+      "tier": "T2",
+      "key": "example:old",
+      "name": "old.query",
+      "tool_name": "old.query",
+      "status": "retired",
+      "answers": ["legacy"]
+    },
+    {
+      "id": "e~tool_detects~6f33f9bc67362d4a9465308b012f9003",
+      "pk": "tools:endpoint",
+      "doc_type": "edge",
+      "label": "tool_detects",
+      "src": "tool:example:edr",
+      "dst": "attack-ent@v20.0:T1059.001",
+      "props": {"how": "process events"}
+    }
+  ]
+}

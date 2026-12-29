@@ -22,6 +22,13 @@ initdir="$(mktemp -d)"
 trap 'chmod -R u+w "$out"; rm -rf "$out" "$initdir"' EXIT
 p() { "$PY" -m proofing "$@"; }
 p validate fixtures/xdr-triage-bundle.json --admission fixtures/admission-records.json
+"$PY" - <<'PY'
+from proofing.util import load
+from proofing.validation import schema_errors
+errs = schema_errors("bundle-manifest.schema.json", load("fixtures/workbench/starter-manifest.json"))
+assert not errs, errs
+print("workbench starter manifest valid")
+PY
 for pep in opa cedar both; do
   p gate fixtures/xdr-triage-bundle.json --admission fixtures/admission-records.json --pep "$pep" --out "$out/gate-$pep"
 done

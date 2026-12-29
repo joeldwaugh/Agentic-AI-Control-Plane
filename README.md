@@ -32,6 +32,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-framework/](proofing-framework/README.md) | Proofing Framework Draft 0.3: how an adopter proves an agent meets these requirements before release |
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
+| — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
 
 ## How to read it
 
@@ -132,7 +133,7 @@ OCSF stays at 1.9.0 to match the Proofing Framework. OCSF 1.10's `ai_capability`
 
 This repository is dual-licensed. Which license applies depends on the kind of file. See [LICENSE](LICENSE).
 
-- **CC BY-NC 4.0** for prose, specifications, and documentation, including the architecture chapters, appendices, `README.md`, and Markdown specifications. Full text: [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0). https://creativecommons.org/licenses/by-nc/4.0/
+- **CC BY-NC 4.0** for prose, specifications, and documentation, including the architecture chapters, appendices, `README.md`, Markdown specifications, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Full text: [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0). https://creativecommons.org/licenses/by-nc/4.0/
 - **Apache License 2.0** for code, policies (`.rego`, `.cedar`, `.cedarschema`), JSON schemas, scripts, and tests, including `proofing-framework/` technical artifacts and `proofing-testbed/`. Full text: [LICENSE-APACHE](LICENSE-APACHE).
 
 Apache-2.0 on the code keeps this repository compatible with contributions that use or score the MIT-licensed AgentDojo and τ-bench projects. Those upstream projects are not vendored here.
