@@ -10,6 +10,8 @@
 
 This is a vendor-neutral reference architecture for running AI agents safely inside a large organization. It starts with cybersecurity operations and is built to extend to every technology team. It is written around a fictional company, Quillmarren Group, so the ideas can be read without any one organization's systems in the way.
 
+**Codenames.** Holdthread is the umbrella (*Secure Agentic Architecture*). This repository is Wardthread, the Agentic AI Control Plane. Proofthread is the proofing framework and testbed in this repository. Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification. Repository names stay as they are.
+
 The design rule that runs through every section: **the worst thing an agent could physically or financially cause sets the controls it gets.** Life safety sits at the top of that scale. If a control pattern holds up where a mistake could hurt someone, it can be relaxed with care for lower-consequence work. The reverse is not true.
 
 ## Contents
@@ -33,6 +35,8 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
+| — | [thread-spec.md](thread-spec.md) | THREAD: workflow ID, multi-hop delegation, and per-step identity proofing |
+| — | [chartthread-audit-ref-contract.md](chartthread-audit-ref-contract.md) | Signed gateway audit reference that Chartthread Admin MCP must verify |
 
 ## How to read it
 

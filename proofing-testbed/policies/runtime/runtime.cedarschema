@@ -38,6 +38,16 @@ type Runtime = {
   target_c: Long,
   digest_well_formed: Bool,
   facts_well_formed: Bool,
+  thread_required: Bool,
+  workflow_id: String,
+  token_workflow_id: String,
+  nhi_proofed: Bool,
+  chain_ok: Bool,
+  chain_depth: Long,
+  attestation_required: Bool,
+  attestation_ok: Bool,
+  approval_workflow_id: String,
+  workflow_id_well_formed: Bool,
 };
 
 action invoke, invoke_escalation appliesTo {

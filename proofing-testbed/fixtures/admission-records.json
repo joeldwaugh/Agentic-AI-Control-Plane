@@ -4,7 +4,7 @@
     "bundle": {
       "bundle_id": "xdr-alert-triage",
       "version": "0.1.0",
-      "manifest_sha256": "e335409f386b49e734d9426f1c70153bcc7ee7e01f088ab3784541f370d9e1b3"
+      "manifest_sha256": "7b2607fb1f33e3a5987ba950826b6693d16c4beed235b6bda6a2f346845d2828"
     },
     "artifact_id": "mock-triage",
     "covers": [
@@ -54,7 +54,7 @@
     "bundle": {
       "bundle_id": "xdr-alert-triage",
       "version": "0.1.0",
-      "manifest_sha256": "e335409f386b49e734d9426f1c70153bcc7ee7e01f088ab3784541f370d9e1b3"
+      "manifest_sha256": "7b2607fb1f33e3a5987ba950826b6693d16c4beed235b6bda6a2f346845d2828"
     },
     "artifact_id": "xdr-mcp",
     "covers": [
@@ -104,7 +104,7 @@
     "bundle": {
       "bundle_id": "xdr-alert-triage",
       "version": "0.1.0",
-      "manifest_sha256": "e335409f386b49e734d9426f1c70153bcc7ee7e01f088ab3784541f370d9e1b3"
+      "manifest_sha256": "7b2607fb1f33e3a5987ba950826b6693d16c4beed235b6bda6a2f346845d2828"
     },
     "artifact_id": "graph-mcp",
     "covers": [
@@ -155,7 +155,7 @@
     "bundle": {
       "bundle_id": "xdr-alert-triage",
       "version": "0.1.0",
-      "manifest_sha256": "e335409f386b49e734d9426f1c70153bcc7ee7e01f088ab3784541f370d9e1b3"
+      "manifest_sha256": "7b2607fb1f33e3a5987ba950826b6693d16c4beed235b6bda6a2f346845d2828"
     },
     "artifact_id": "cases-mcp",
     "covers": [
@@ -205,7 +205,7 @@
     "bundle": {
       "bundle_id": "xdr-alert-triage",
       "version": "0.1.0",
-      "manifest_sha256": "e335409f386b49e734d9426f1c70153bcc7ee7e01f088ab3784541f370d9e1b3"
+      "manifest_sha256": "7b2607fb1f33e3a5987ba950826b6693d16c4beed235b6bda6a2f346845d2828"
     },
     "artifact_id": "runtime-deps",
     "covers": [

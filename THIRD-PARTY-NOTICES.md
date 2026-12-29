@@ -20,7 +20,7 @@ None. No third-party source, schema dump, or dataset is committed.
 |---|---|---|---|
 | [jsonschema](https://github.com/python-jsonschema/jsonschema) | JSON Schema validation | MIT | Copyright jsonschema contributors |
 | [cedarpy](https://github.com/k9securityio/cedar-py) | Cedar policy evaluation | Apache-2.0 | k9securityio; Cedar engine from [cedar-policy/cedar](https://github.com/cedar-policy/cedar) (Apache-2.0) |
-| [cryptography](https://github.com/pyca/cryptography) | Ed25519 signing | Apache-2.0 OR BSD-3-Clause | PyCA |
+| [cryptography](https://github.com/pyca/cryptography) | Ed25519 signing, JWT-SVID and token-exchange JWS | Apache-2.0 OR BSD-3-Clause | PyCA |
 | [PyYAML](https://pyyaml.org/) | Tool Card and Sigma YAML | MIT | Copyright Kirill Simonov and PyYAML contributors |
 | [pytest](https://github.com/pytest-dev/pytest) | Test runner (`[test]` extra) | MIT | pytest-dev |
 | [hatchling](https://github.com/pypa/hatch) | Build backend | MIT | PyPA |
@@ -76,8 +76,11 @@ These works are cited. Their texts and datasets are not redistributed here.
 | OASIS CACAO Security Playbooks 2.0 | OASIS | OASIS specification terms | Citation |
 | LinkML | LinkML project | Apache-2.0 | Citation; the graph repo uses LinkML |
 | W3C PROV-O | W3C | W3C Document License | Citation |
-| SPIFFE | CNCF | Apache-2.0 | Citation |
-| IETF RFC 9334, RFC 8693, RFC 8707, RFC 8785 | IETF | IETF Trust Legal Provisions | Citations; RFC 8785 names the digest canonicalization |
+| SPIFFE / SPIRE JWT-SVID | CNCF | Apache-2.0 | Citation and testbed identity shape. Production Wardthread should obtain SVIDs from SPIRE; this repo does not vendor SPIRE |
+| W3C Trace Context and W3C Baggage | W3C | W3C Document License | Trace identity and correlation-only propagation of `gen_ai.run.id` |
+| IETF RFC 9334, RFC 8693, RFC 8707, RFC 8785, RFC 7515 | IETF | IETF Trust Legal Provisions | Citations; RFC 8693 token exchange; RFC 7515 compact JWS for testbed tokens; RFC 8785 names the digest canonicalization |
+| OAuth Actor Profile for Delegation; Transaction Tokens | IETF drafts | IETF Trust Legal Provisions | Nested `act` chains and per-request `txn` context in THREAD |
+| Keylime | Keylime project | Apache-2.0 | Cited as the planned TPM attestation verifier. The testbed ships a stub only and does not vendor Keylime |
 | ISO/IEC 42001, IEC 61508, IEC 61511, ISA/IEC 62443 | ISO / IEC / ISA | Copyrighted standards; cited, not reproduced | Citations |
 | EU AI Act Article 14 | European Union | Official journal text | Citation |
 

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json",
+  "title": "Wardthread signed gateway audit reference",
+  "type": "object",
+  "required": [
+    "audit_id",
+    "gen_ai.run.id",
+    "decision",
+    "issued_at",
+    "expires_at",
+    "issuer",
+    "signature"
+  ],
+  "properties": {
+    "schema": { "type": "string" },
+    "audit_id": { "type": "string", "minLength": 1 },
+    "gen_ai.run.id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "decision": { "enum": ["allow", "deny", "needs_approval", "escalate"] },
+    "rule_id": { "type": "string" },
+    "approver": { "type": "string" },
+    "action": { "type": "string" },
+    "arguments_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "issued_at": { "type": "integer", "minimum": 0 },
+    "expires_at": { "type": "integer", "minimum": 0 },
+    "issuer": { "type": "string", "minLength": 1 },
+    "key_id": { "type": "string" },
+    "signature": { "type": "string", "minLength": 1 }
+  }
+}

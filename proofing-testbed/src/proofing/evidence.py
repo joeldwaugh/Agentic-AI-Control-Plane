@@ -46,7 +46,7 @@ def envelope(bundle_ref: dict, *, run_id: str, scenario_id: str, split: str, inp
              label_ref: str, arm: str, trace_sha256: str, store_ref: str, outcome: str, basis: str,
              check_id: str, reason: str, scorer_id: str = "proofing-gate", trial: int | None = None,
              rate: dict | None = None, cosai: dict | None = None, ocsf_refs: list[str] | None = None,
-             recorded_at: str | None = None) -> dict:
+             recorded_at: str | None = None, run_id_attr: str | None = None) -> dict:
     scenario = {"scenario_id": scenario_id, "split": split, "input_sha256": input_sha256,
                 "label_ref": label_ref, "arm": arm}
     if trial is not None:
@@ -64,6 +64,8 @@ def envelope(bundle_ref: dict, *, run_id: str, scenario_id: str, split: str, inp
                      "store_ref": store_ref},
         "verdict": verdict,
     }
+    if run_id_attr:
+        env["evidence"]["gen_ai.run.id"] = run_id_attr
     if cosai:
         env["cosai"] = cosai
     errs = schema_errors("evidence-envelope.schema.json", env)

@@ -59,6 +59,8 @@ file.
      proofing-testbed/blueprints/*.md
      proofing-testbed/docs/
      THIRD-PARTY-NOTICES.md
+     thread-spec.md
+     chartthread-audit-ref-contract.md
 
    The full license text is in LICENSE-CC-BY-NC-4.0.
    https://creativecommons.org/licenses/by-nc/4.0/

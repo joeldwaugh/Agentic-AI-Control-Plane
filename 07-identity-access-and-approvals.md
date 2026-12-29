@@ -10,6 +10,8 @@ Every agent action involves up to three identities, and the control plane must k
 | **The principal** | On whose authority? | The signed-in user who asked, or for scheduled work, the accountable owner in the registry |
 | **The owner** | Who answers for this agent? | A named person in the registry, with a named deputy |
 
+Wardthread proofs that identity at every hop. The gateway verifies a SPIFFE-style JWT-SVID (or an equivalent signed workload credential) before the PDP sees the call. A registry flag is not proof. Optional host attestation (TPM, Keylime, RATS) can deny issuance when the verdict is failed, missing, or stale. The THREAD specification is [thread-spec.md](thread-spec.md).
+
 The NIST National Cybersecurity Center of Excellence (NCCoE) concept paper on software and AI agent identity frames the same problem and lists the standards in play: MCP, OAuth 2.0 and 2.1, OpenID Connect, SPIFFE/SPIRE, SCIM and Next Generation Access Control [S13]. The NCCoE project is still at an early stage, so this architecture uses established standards underneath and keeps record formats easy to change.
 
 Tool servers and model runtimes follow the same rule. Each has its own workload identity, and credentials reach them through the gateway or a broker so that a compromised component cannot read or mint other credentials.
@@ -41,7 +43,7 @@ Rules:
 
 1. **Scope is the intersection.** The agent gets no more than the user could do, and no more than the registry allows the agent to do. Whichever is narrower wins.
 2. **Short-lived.** Tokens last minutes, not hours, and are tied to one task.
-3. **Narrow at every hop.** When one agent hands work to another, the second token's scope must be equal to or smaller than the first. Scope never widens down a chain. This addresses "Agent Delegation Chain Opacity" and "Agentic Delegation Confused Deputy" in the CoSAI Risk Map [S2].
+3. **Narrow at every hop.** When one agent hands work to another, the second token's scope must be equal to or smaller than the first. Scope never widens down a chain. Nested `act` claims record the actor chain. The THREAD workflow ID is bound into every token and MUST stay the same across hops. Parent scopes come from the previous grant, not from a copy of the current request. This addresses "Agent Delegation Chain Opacity" and "Agentic Delegation Confused Deputy" in the CoSAI Risk Map [S2].
 4. **No standing secrets in agents.** Agents hold no long-lived API keys. ATLAS documents attackers harvesting credentials from agent configurations and tools (AML.T0083, AML.T0098) [S18].
 
 ## 7.3 Authorization at run time
@@ -81,6 +83,7 @@ An approval step is only a control if the approver can actually catch a bad acti
 | Show the exact change (the arguments that will run), the target, its consequence class and its blast radius, before the agent's explanation | The approver judges the action, not the story |
 | Bind the approval to a hash of the exact arguments; any change voids it | Stops "approve one thing, run another" |
 | Approvals expire in minutes | Stale approvals are reused approvals |
+| Record the approval against the THREAD workflow ID | An approval wait often starts a new trace; the workflow ID is the join key |
 | The requester cannot approve; for two-person approvals, the second approver is from a different role | Separation of duties, NIST SP 800-53 AC-5 [S8] |
 | Approvers authenticate with phishing-resistant multi-factor authentication at approval time | The approval is only as strong as the approver's sign-in |
 | Track approval rate and time-to-approve per approver; near-100% approval in seconds is a finding | Rubber-stamping is a control failure |

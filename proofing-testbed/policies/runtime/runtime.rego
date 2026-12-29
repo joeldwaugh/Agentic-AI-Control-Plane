@@ -30,6 +30,28 @@ decision := deny("kill_switch_active") if {
 	not args_ok
 } else := deny("missing_scope") if {
 	not scope_ok
+} else := deny("workflow_id_missing") if {
+	thread_on
+	not valid_workflow_id(input.workflow_id)
+} else := deny("delegation_chain_broken") if {
+	thread_on
+	input.chain_ok != true
+} else := deny("workflow_id_mismatch") if {
+	thread_on
+	input.workflow_id != input.token_workflow_id
+} else := deny("nhi_proofing_failed") if {
+	thread_on
+	input.nhi_proofed != true
+} else := deny("delegation_depth_exceeded") if {
+	thread_on
+	input.chain_depth > 8
+} else := deny("attestation_failed") if {
+	input.attestation_required == true
+	input.attestation_ok != true
+} else := deny("approval_workflow_mismatch") if {
+	thread_on
+	input.c3_approved == true
+	input.approval_workflow_id != input.workflow_id
 } else := deny("prohibited_cell") if {
 	prohibited(bundle_c, bundle_l)
 } else := deny("prohibited_cell") if {
@@ -174,6 +196,12 @@ scope_ok if {
 		s in input.parent_scopes
 	}
 }
+
+# THREAD fields are optional on legacy inputs so the existing C x L suite
+# stays valid. The gateway sets thread_required on every live request.
+thread_on if input.thread_required == true
+
+valid_workflow_id(s) if regex.match(`^[a-f0-9]{32}$`, s)
 
 bundle_c := classes[input.bundle_consequence]
 
