@@ -3,10 +3,10 @@
 | Path | Contents |
 |---|---|
 | `proofing-framework-spec.md` | Specification |
-| `benchmark-rubric.json` | Thresholds, C×L profiles, B1–B8 and SC1–SC6 baseline checks, intervention surfaces |
+| `benchmark-rubric.json` | Thresholds, C×L profiles, B1–B8 baseline checks, intervention surfaces |
 | `bundle-manifest.schema.json` | Bundle-under-Test manifest schema |
 | `admission-record.schema.json` | Sidecar admission record bound to a bundle manifest by hash |
-| `supply-chain-checks.json` | SC1–SC6 deterministic supply-chain checks |
+| `supply-chain-checks.json` | SC1–SC6 deterministic supply-chain checks, loaded beside the rubric |
 | `evidence-envelope.schema.json` | Per-run evidence and verdict record |
 | `policies/` | Tested Rego and Cedar examples |
 | `examples/` | XDR triage manifest, example envelope, release-gate logic |
@@ -23,6 +23,6 @@ python3 test_cedar_adapter.py           # requires cedarpy
 OPA=opa python3 test_differential.py
 ```
 
-These are reference examples. The runnable testbed is in [`../proofing-testbed/`](../proofing-testbed/README.md).
+`examples/gate.py` reads B1–B8 from `benchmark-rubric.json` and SC1–SC6 from `supply-chain-checks.json`. Shared copies in this directory are generated from [`../proofing-testbed/schemas/`](../proofing-testbed/schemas/), which is the source for Proofthread runtime data. These are reference examples. The runnable testbed is in [`../proofing-testbed/`](../proofing-testbed/README.md).
 
 Licence: specifications and this README are CC BY-NC 4.0; schemas, policies, examples, and scripts are Apache-2.0. See the repository [LICENSE](../LICENSE).

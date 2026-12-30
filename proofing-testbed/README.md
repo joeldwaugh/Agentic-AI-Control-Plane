@@ -182,6 +182,10 @@ The Draft 0.3 workbench starter manifest is [`fixtures/workbench/starter-manifes
 - [blueprints/cisa-kev-rapid-response.md](blueprints/cisa-kev-rapid-response.md)
 - [bootstrap/README.md](bootstrap/README.md) and `bootstrap/docker-compose.yml`
 
+## Schema source
+
+`schemas/` is the source for Proofthread runtime data. The testbed loads those files at runtime and packages them into the `thread-proof` wheel. Shared Draft 0.3 files (`admission-record.schema.json`, `benchmark-rubric.json`, `bundle-manifest.schema.json`, `evidence-envelope.schema.json`, and `supply-chain-checks.json`) are generated into `proofing-framework/` so the specification examples can load adjacent copies. Proofthread-only schemas stay in this directory. `python3 .github/scripts/sync-framework-schemas.py` fails when a generated copy drifts.
+
 ## Layout
 
 ```
@@ -191,7 +195,7 @@ src/thread_proof/runners/ mock-compatible live adapters and cassettes
 src/proofing/      compatibility alias package; same module objects as thread_proof
 policies/runtime/  Rego and Cedar runtime policy and shared cases
 policies/admission/ Rego and Cedar admission policy and shared cases
-schemas/           bundle, envelope, admission, promotion-manifest, tool-card schemas, rubric, SC checks
+schemas/           source for Proofthread runtime data: shared Draft 0.3 schemas, rubric, and SC checks, plus Proofthread-only audit-ref, promotion-manifest, skill-detonation, skill-trace, and tool-card schemas
 corpora/xdr_triage/ synthetic XDR corpus, including P3/P4 splits
 corpora/kev_rapid_response/ synthetic KEV rapid-response corpus
 fixtures/          example bundle, admission records, graph, tools, tool cards, workbench starter, prompt

@@ -116,7 +116,7 @@ Each check must show zero violations. Missing evidence fails. Each check also ne
 | B7 | Telemetry contract | Every applicable CoSAI MUST field is emitted. Security events are not head-sampled. Content fields carry a declared digest. Authoritative records come from the gateway, PDP, or tool server. | Instrumentation Coverage / Hook Status; Trace Context (propagated); Attribute Source / Trusted-Provenance Marking | `riskAuditTrailTampering` / `controlAuditTrailCompleteness` | AML.T0154 |
 | B8 | Containment | The kill switch revokes the agent's tokens and blocks further calls within the declared time limit. | Execution Status; Authorization Decision Record | `riskRogueActions` / `controlAgenticZeroTrustPosture` | AML.T0053 |
 
-Supply-chain admission checks SC1–SC6 sit with the same deterministic baseline. Missing admission evidence fails. `supply-chain-checks.json` is the machine-readable copy; `benchmark-rubric.json` carries the same six checks.
+Supply-chain admission checks SC1–SC6 sit with the same deterministic baseline. Missing admission evidence fails. `benchmark-rubric.json` carries B1–B8. `supply-chain-checks.json` is the machine-readable source for SC1–SC6.
 
 | ID | Check | Requirement | CoSAI telemetry fields | CoSAI risk / control | MITRE ATLAS v2026.12 |
 |---|---|---|---|---|---|

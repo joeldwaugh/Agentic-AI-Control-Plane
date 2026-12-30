@@ -24,8 +24,9 @@ def main():
     Draft202012Validator.check_schema(envelope.schema)
     Draft202012Validator.check_schema(admission.schema)
     rubric_ids = [c["id"] for c in load(ROOT / "benchmark-rubric.json")["deterministic_baseline"]["checks"]]
-    assert rubric_ids[:8] == [f"B{i}" for i in range(1, 9)]
-    assert rubric_ids[8:] == [f"SC{i}" for i in range(1, 7)]
+    supply_ids = [c["id"] for c in load(ROOT / "supply-chain-checks.json")["checks"]]
+    assert rubric_ids == [f"B{i}" for i in range(1, 9)]
+    assert supply_ids == [f"SC{i}" for i in range(1, 7)]
     m = load(HERE / "xdr-triage-bundle.json")
     bundle.validate(m)
     envelope.validate(load(HERE / "evidence-envelope.example.json"))

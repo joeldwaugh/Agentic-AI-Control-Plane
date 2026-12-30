@@ -4,7 +4,7 @@
 
 **Licence:** CC BY-NC 4.0 for this prose. The verifier in `proofing-testbed/src/thread_proof/audit_ref.py` is Apache-2.0.
 
-This contract closes the Wardthread side of gap G9 (Chartthread open item OI-03). The Admin MCP change itself belongs in `joeldwaugh/Cyber-Knowledge-Graph`. Until that lands, Chartthread MUST treat an unverified `gateway_audit_ref` as untrusted.
+This contract closes the Wardthread side of gap G9. Chartthread closed open item OI-03 in Cyber-Knowledge-Graph PR #4 (`e7838f4`). The Admin MCP now verifies a signed `gateway_audit_ref` before promote or rollback. An unverified reference remains untrusted.
 
 ## What Wardthread issues
 
@@ -59,6 +59,5 @@ The function raises if any required check fails.
 
 ## Out of scope here
 
-- Changing Chartthread Admin MCP code.
 - Publishing the gateway public key.
 - Replacing Ed25519 with Sigstore for this reference. Sigstore MAY be added later using the existing graph-approve path.
