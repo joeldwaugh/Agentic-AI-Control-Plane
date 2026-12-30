@@ -28,6 +28,26 @@ PACKAGE_RE = re.compile(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+-]+)")
 AT_PACKAGE_RE = re.compile(r"([A-Za-z0-9_.-]+)@([A-Za-z0-9_.+-]+)")
 ALIAS_RE = re.compile(r"(?:CVE|GHSA|PYSEC)-[A-Za-z0-9-]+")
 SEV_RANK = {"critical": 3, "high": 2, "medium": 1, "low": 0}
+SCORECARD_CHECKS = {
+    "BranchProtectionID": "Branch-Protection",
+    "BranchProtection": "Branch-Protection",
+    "Branch-Protection": "Branch-Protection",
+    "CodeReviewID": "Code-Review",
+    "CodeReview": "Code-Review",
+    "Code-Review": "Code-Review",
+    "MaintainedID": "Maintained",
+    "Maintained": "Maintained",
+}
+REPAIR_CANONICALS = {
+    16: [17],
+    27: [31],
+    28: [32],
+    29: [35],
+    30: [33],
+    38: [54],
+    39: [56],
+    40: [55],
+}
 
 
 def api(method: str, url: str, token: str, body: dict | None = None):
@@ -195,10 +215,19 @@ def expand_aliases(finding: dict, cache: dict[str, set[str]], fetch: bool) -> se
     return expanded
 
 
+def scorecard_check_name(value: str) -> str:
+    text = str(value or "").strip()
+    if text in SCORECARD_CHECKS:
+        return SCORECARD_CHECKS[text]
+    if text.endswith("ID") and text[:-2]:
+        return text[:-2]
+    return text or "unknown"
+
+
 def group_key(finding: dict, alias_cache: dict[str, set[str]], fetch_osv: bool) -> str:
     tool = str(finding.get("tool") or "")
     if tool == "scorecard":
-        return f"posture|scorecard|{finding.get('id')}"
+        return f"posture|scorecard|{scorecard_check_name(str(finding.get('id') or finding.get('name') or ''))}"
     package = package_version(finding)
     if package and tool in {"osv-scanner", "pip-audit", "dependency-review"}:
         ids = expand_aliases(finding, alias_cache, fetch_osv)
@@ -329,7 +358,30 @@ def fingerprint_parts(fp: str) -> tuple[str, str, str, str]:
     return parts[0], parts[1], parts[2], parts[3]
 
 
+def normalize_fingerprint(fp: str) -> str:
+    if fp.startswith("posture|scorecard|"):
+        return f"posture|scorecard|{scorecard_check_name(fp.split('|', 2)[2])}"
+    return fp
+
+
+def eligible_canonical(issue: dict) -> bool:
+    labels = issue_labels(issue)
+    if DISMISS_LABEL in labels and issue.get("state") == "closed":
+        return False
+    return issue.get("state") in {"open", "closed"}
+
+
 def match_issue_group(fp: str, groups: dict[str, dict], rows: list[dict]) -> str | None:
+    normalized = normalize_fingerprint(fp)
+    if normalized in groups:
+        return normalized
+    if fp in groups:
+        return fp
+    if fp.startswith("posture|scorecard|") or fp.startswith("scorecard|"):
+        check = scorecard_check_name(fp.split("|")[2] if fp.startswith("posture|") else fingerprint_parts(fp)[1])
+        key = f"posture|scorecard|{check}"
+        if key in groups:
+            return key
     tool, rule, path, line = fingerprint_parts(fp)
     tool_aliases = {tool, tool.replace(" ", "-"), "semgrep" if tool.startswith("semgrep") else tool}
     for key, group in groups.items():
@@ -371,6 +423,8 @@ def migration_plan(issues: list[dict], groups: dict[str, dict], rows: list[dict]
             continue
         fp = issue_fingerprint(issue)
         if not fp:
+            continue
+        if not eligible_canonical(issue):
             continue
         group = match_issue_group(fp, groups, rows)
         if group:
@@ -414,16 +468,23 @@ def migration_plan(issues: list[dict], groups: dict[str, dict], rows: list[dict]
                 }
             )
             continue
-        group = matched_group.get(number)
+        group = matched_group.get(number) or match_issue_group(fp, groups, rows)
         if group:
             canonical = canonical_for_group[group]
-            action = "keep-canonical" if number == canonical else "close-duplicate"
+            if number == canonical:
+                action = "keep-canonical"
+            elif issue.get("state") == "open":
+                action = "close-duplicate"
+            else:
+                action = "keep-closed-duplicate"
             mapping.append({"issue": number, "action": action, "canonical": canonical, "group": group, "fingerprint": fp})
             continue
-        tool, rule, path, line = fingerprint_parts(fp)
-        scorecard_ids = {str(item.get("id") or "") for item in rows if item.get("tool") == "scorecard"}
-        if tool == "scorecard" and rule not in scorecard_ids:
+        scorecard_fp = fp.startswith("posture|scorecard|") or fp.startswith("scorecard|") or tool == "scorecard"
+        if scorecard_fp:
             mapping.append({"issue": number, "action": "keep-pending-scorecard", "canonical": number, "fingerprint": fp})
+            continue
+        if normalize_fingerprint(fp) in groups or fp in groups:
+            mapping.append({"issue": number, "action": "keep-canonical", "canonical": number, "fingerprint": fp})
             continue
         mapping.append({"issue": number, "action": "close-not-gate-high", "canonical": None, "fingerprint": fp})
     mapping.sort(key=lambda row: row["issue"])
@@ -487,7 +548,7 @@ def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict
         issue = by_number[row["issue"]]
         if issue.get("state") != "open":
             continue
-        if row["action"] == "keep-canonical":
+        if row["action"] in {"keep-canonical", "keep-closed-duplicate", "keep-closed-false-positive", "keep-pending-scorecard"}:
             continue
         if row["action"] == "close-duplicate":
             canonical = canonical_numbers.get(row.get("group")) or row.get("canonical")
@@ -539,7 +600,7 @@ def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict
         if "pull_request" in issue or issue.get("state") != "open":
             continue
         fp = issue_fingerprint(issue)
-        if not fp or fp in groups:
+        if not fp or fp in groups or normalize_fingerprint(fp) in groups or match_issue_group(fp, groups, rows):
             continue
         if fp.startswith("scorecard|") and not any(row.get("tool") == "scorecard" for row in rows):
             continue
@@ -566,12 +627,87 @@ def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict
     return {"created": created, "updated": updated, "closed": closed, "reopened": reopened, "canonical": canonical_numbers}
 
 
+def repair_plan(issues: list[dict]) -> list[dict]:
+    by_number = {issue["number"]: issue for issue in issues if "pull_request" not in issue}
+    actions = []
+    for canonical, duplicates in REPAIR_CANONICALS.items():
+        issue = by_number.get(canonical)
+        if issue and issue.get("state") != "open":
+            actions.append(
+                {
+                    "issue": canonical,
+                    "action": "repair-reopen",
+                    "canonical": canonical,
+                    "reason": "Reopening: the earlier sync closed this canonical issue even though the finding is still high or critical.",
+                }
+            )
+        else:
+            actions.append({"issue": canonical, "action": "repair-keep", "canonical": canonical})
+        for duplicate in duplicates:
+            dup = by_number.get(duplicate)
+            if dup and dup.get("state") == "open":
+                actions.append(
+                    {
+                        "issue": duplicate,
+                        "action": "repair-close-duplicate",
+                        "canonical": canonical,
+                        "reason": f"Closing as a duplicate of #{canonical}.",
+                    }
+                )
+            else:
+                actions.append({"issue": duplicate, "action": "repair-keep-closed", "canonical": canonical})
+    return actions
+
+
+def apply_repair(repo: str, token: str, issues: list[dict], run_url: str) -> dict:
+    by_number = {issue["number"]: issue for issue in issues if "pull_request" not in issue}
+    reopened = closed = 0
+    for row in repair_plan(issues):
+        issue = by_number.get(row["issue"])
+        if not issue:
+            continue
+        if row["action"] == "repair-reopen":
+            api(
+                "PATCH",
+                f"https://api.github.com/repos/{repo}/issues/{row['issue']}",
+                token,
+                {"state": "open"},
+            )
+            api(
+                "POST",
+                f"https://api.github.com/repos/{repo}/issues/{row['issue']}/comments",
+                token,
+                {"body": f"{row['reason']}\n\n{run_url}"},
+            )
+            reopened += 1
+        elif row["action"] == "repair-close-duplicate":
+            api(
+                "POST",
+                f"https://api.github.com/repos/{repo}/issues/{row['issue']}/comments",
+                token,
+                {"body": f"{row['reason']}\n\n{run_url}"},
+            )
+            api(
+                "PATCH",
+                f"https://api.github.com/repos/{repo}/issues/{row['issue']}",
+                token,
+                {
+                    "state": "closed",
+                    "state_reason": "not_planned",
+                    "labels": sorted(issue_labels(issue) | {DUPLICATE_LABEL, "security"}),
+                },
+            )
+            closed += 1
+    return {"repair_reopened": reopened, "repair_closed": closed}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-dir", required=True)
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
     parser.add_argument("--run-url", default="")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--repair", action="store_true")
     parser.add_argument("--no-osv", action="store_true")
     parser.add_argument("--baseline", default="security/baseline.json")
     args = parser.parse_args()
@@ -596,11 +732,11 @@ def main() -> int:
         "groups": sorted(groups),
         "mapping": plan["mapping"],
         "canonical_for_group": plan["canonical_for_group"],
+        "repair": repair_plan(issues),
     }
     if args.dry_run:
         print(json.dumps(report, indent=2))
         return 0
-
     for name, color, desc in [
         ("security", "b60205", "Security finding tracked from CI"),
         ("severity:high", "d93f0b", "High severity security finding"),
@@ -610,6 +746,14 @@ def main() -> int:
         ("security-coverage", "fbca04", "Scanner coverage gap"),
     ]:
         ensure_label(args.repo, token, name, color, desc)
+    if args.repair:
+        repaired = apply_repair(args.repo, token, issues, args.run_url)
+        issues = paged(f"https://api.github.com/repos/{args.repo}/issues?state=all", token)
+        plan = migration_plan(issues, groups, rows)
+        report["mapping"] = plan["mapping"]
+        report["canonical_for_group"] = plan["canonical_for_group"]
+        report.update(repaired)
+
     result = apply_plan(args.repo, token, issues, groups, plan, args.run_url, rows)
     report.update(result)
     print(json.dumps(report, indent=2))

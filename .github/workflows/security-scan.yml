@@ -942,7 +942,8 @@ jobs:
             --artifacts-dir artifacts \
             --repo "$GITHUB_REPOSITORY" \
             --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            --baseline security/baseline.json
+            --baseline security/baseline.json \
+            --repair
 
       - name: Upload issue-sync results
         if: always()
