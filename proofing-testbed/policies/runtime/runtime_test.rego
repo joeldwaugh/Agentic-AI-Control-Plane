@@ -50,7 +50,8 @@ base := {
  "free_text_present": false,
  "rate_cost_spike": false,
  "active_detection": false,
- "material_change": false
+ "material_change": false,
+ "thread_profile": "legacy"
 }
 
 expect(req, want, rule) if {
@@ -347,12 +348,15 @@ test_139_empty_input_denied if expect(object.remove(base, ["kill_switch_active",
 test_140_kill_switch_alone_denied if expect(object.remove(object.union(base, {"kill_switch_active": true}), ["registered", "token_expired", "credential_type", "audience", "expected_audience", "scopes", "parent_scopes", "action", "exposed_tools", "destination", "egress_allowlist", "tenant", "target_tenant", "target_id", "alert_count", "bundle_consequence", "bundle_autonomy", "target_consequence", "live_digest", "pinned_digest", "policy_facts_sha256", "pinned_policy_facts_sha256", "untrusted_content", "typed_workflow", "free_text_present", "rate_cost_spike", "active_detection", "material_change"]), "deny", "kill_switch_active")
 
 thread_ok := {
+	"thread_profile": "production",
 	"thread_required": true,
 	"workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 	"token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+	"baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 	"nhi_proofed": true,
 	"chain_ok": true,
 	"chain_depth": 1,
+	"max_delegation_depth": 8,
 	"attestation_required": false,
 	"attestation_ok": true,
 	"approval_workflow_id": "",
@@ -377,3 +381,25 @@ test_148_thread_approval_bound_to_workflow if expect(object.union(base, object.u
 test_149_thread_approval_wrong_workflow_denied if expect(object.union(base, object.union(thread_ok, {"c3_approved": true, "approval_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})), "deny", "approval_workflow_mismatch")
 
 test_150_legacy_input_without_thread_still_allowed if expect(base, "allow", "within_scope")
+
+test_151_test_profile_without_thread_allowed if expect(object.union(base, {"thread_profile": "test"}), "allow", "within_scope")
+
+test_152_production_missing_thread_denied if expect(object.union(base, {"thread_profile": "production"}), "deny", "thread_fields_missing")
+
+test_153_default_profile_missing_thread_denied if expect(object.remove(base, ["thread_profile"]), "deny", "thread_fields_missing")
+
+test_154_dev_missing_thread_denied if expect(object.union(base, {"thread_profile": "dev"}), "deny", "thread_fields_missing")
+
+test_155_production_baggage_mismatch_denied if expect(object.union(base, object.union(thread_ok, {"baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})), "deny", "baggage_workflow_mismatch")
+
+test_156_dev_baggage_mismatch_allowed if expect(object.union(base, object.union(thread_ok, {"thread_profile": "dev", "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})), "allow", "within_scope")
+
+test_157_test_baggage_mismatch_allowed if expect(object.union(base, object.union(thread_ok, {"thread_profile": "test", "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})), "allow", "within_scope")
+
+test_158_legacy_baggage_mismatch_denied if expect(object.union(base, object.union(thread_ok, {"thread_profile": "legacy", "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})), "deny", "baggage_workflow_mismatch")
+
+test_159_thread_depth_8_allowed if expect(object.union(base, object.union(thread_ok, {"chain_depth": 8})), "allow", "within_scope")
+
+test_160_unknown_profile_denied if expect(object.union(base, {"thread_profile": "staging"}), "deny", "unknown_thread_profile")
+
+test_161_configured_depth_5_denied if expect(object.union(base, object.union(thread_ok, {"chain_depth": 5, "max_delegation_depth": 4})), "deny", "delegation_depth_exceeded")

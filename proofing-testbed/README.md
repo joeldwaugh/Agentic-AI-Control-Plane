@@ -86,7 +86,7 @@ The envelope follows the Draft 0.3 schema, whose keys follow the draft CoSAI ADR
 
 `policies/runtime/` holds the same policy in Rego and Cedar:
 
-- **THREAD identity.** When `thread_required` is set, the PDP denies a missing or mismatched workflow ID, failed NHI proofing, a broken delegation chain, excess depth, failed attestation, or an approval bound to another workflow. The gateway verifies a JWT-SVID and binds `gen_ai.run.id` from the signed token.
+- **THREAD identity.** The default profile is `production`. The PDP then denies missing THREAD fields, a missing or mismatched workflow ID, a baggage value that disagrees with the token, failed NHI proofing, a broken delegation chain, depth above the configured limit (default 8), failed attestation, or an approval bound to another workflow. A `dev` or `test` profile flags a baggage mismatch on the audit record and as a span event. A `legacy` or `test` profile still accepts the older C×L inputs that have no THREAD fields. The gateway verifies a JWT-SVID and binds `gen_ai.run.id` from the signed token. Nothing is authorized from baggage.
 - **Kill switch.** `kill_switch_active` denies every call. A missing value is also a deny.
 - **Tool digest.** The live SHA-256 of the tool definition must match the pinned one.
 - **Policy facts.** The policy-facts snapshot hash must match the one in the bundle.

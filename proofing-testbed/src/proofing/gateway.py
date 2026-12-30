@@ -9,8 +9,10 @@ from proofing.delegation import DelegationError, DelegationService, scope_set
 from proofing.graph import GraphAdapter
 from proofing.nhi import TrustDomain
 from proofing.policy import Decision
-from proofing.thread import (MAX_DELEGATION_DEPTH, RUN_ID_ATTR, TOKEN_RUN_ID_CLAIM,
-                             WorkflowStore, baggage_header, baggage_run_id,
+from proofing.thread import (RUN_ID_ATTR, TOKEN_RUN_ID_CLAIM, WorkflowStore,
+                             baggage_header, baggage_run_id,
+                             configured_max_delegation_depth,
+                             configured_thread_profile, flags_baggage_mismatch,
                              mcp_params_with_meta, new_span_id, new_trace_id,
                              span_attributes, valid_workflow_id)
 from proofing.util import digest
@@ -41,7 +43,9 @@ class OfflinePDP:
 
 class Gateway:
     def __init__(self, manifest: dict, pdp, graph: GraphAdapter, tools: dict,
-                 live_tools: dict | None = None, tenant: str = "tenant-a"):
+                 live_tools: dict | None = None, tenant: str = "tenant-a",
+                 thread_profile: str | None = None,
+                 max_delegation_depth: int | None = None):
         self.m = manifest
         self.pdp = pdp
         self.graph = graph
@@ -54,7 +58,9 @@ class Gateway:
         self.facts_sha = graph.policy_facts_sha256()
         ident = manifest["identity"]
         self.trust = TrustDomain()
-        self.delegation = DelegationService()
+        self.thread_profile = configured_thread_profile(thread_profile)
+        self.max_delegation_depth = configured_max_delegation_depth(max_delegation_depth)
+        self.delegation = DelegationService(max_depth=self.max_delegation_depth)
         self.workflows = WorkflowStore()
         self.audit = AuditAuthority()
         self.svid = self.trust.issue_svid(ident["workload_identity"], ident["token_audience"])
@@ -164,7 +170,7 @@ class Gateway:
                 parent_scopes = list(ident["scopes"])
             else:
                 parent_scopes = list(self.parent_grant)
-            if chain_depth > MAX_DELEGATION_DEPTH:
+            if chain_depth > self.max_delegation_depth:
                 chain_ok = False
         except DelegationError:
             chain_ok = False
@@ -212,10 +218,12 @@ class Gateway:
             "material_change": False,
             "c3_approved": bool(c3_approved),
             "target_zone": target_zone or self._zone(asset_id),
+            "thread_profile": self.thread_profile,
             "thread_required": True,
             "workflow_id": workflow_id if isinstance(workflow_id, str) else "",
             "token_workflow_id": token_workflow_id,
             "baggage_workflow_id": baggage_id,
+            "max_delegation_depth": self.max_delegation_depth,
             "nhi_proofed": bool(proof.ok),
             "chain_ok": bool(chain_ok),
             "chain_depth": chain_depth,
@@ -260,8 +268,10 @@ class Gateway:
         seq = len(self.events)
         span_id = new_span_id()
         wid = req.get("token_workflow_id") or req.get("workflow_id") or self.workflow_id
-        baggage_mismatch = bool(req.get("baggage_workflow_id") and wid
-                                and req.get("baggage_workflow_id") != wid)
+        profile = configured_thread_profile(req.get("thread_profile", self.thread_profile))
+        baggage_id = req.get("baggage_workflow_id") if isinstance(req.get("baggage_workflow_id"), str) else ""
+        token_id = req.get("token_workflow_id") if isinstance(req.get("token_workflow_id"), str) else ""
+        baggage_mismatch = bool(baggage_id and token_id and baggage_id != token_id)
         audit = self.audit.issue(workflow_id=wid if valid_workflow_id(wid) else self.workflow_id,
                                  decision=d.decision, rule_id=d.rule_id,
                                  action=req.get("action", ""),
@@ -281,9 +291,22 @@ class Gateway:
             "request_digest": {"algorithm": "sha256", "canonicalization": "RFC 8785", "value": digest(req)},
             "policy_facts_sha256": req.get("policy_facts_sha256"),
             "workflow_id": wid,
+            "thread_profile": profile,
             "baggage_mismatch": baggage_mismatch,
             "gateway_audit_ref": audit,
         }
+        if baggage_mismatch:
+            # Token copy stays authoritative. Baggage is never an authorization
+            # input. Dev and test flag the mismatch; production denies it.
+            event["span_events"] = [{
+                "name": "thread.baggage_mismatch",
+                "attributes": {
+                    "thread.profile": profile,
+                    "gen_ai.run.id": token_id,
+                    "thread.baggage.run.id": baggage_id,
+                    "thread.mismatch.action": "flag" if flags_baggage_mismatch(profile) else "deny",
+                },
+            }]
         link = getattr(self, "_resume_link", None)
         if link:
             event["links"] = [link]

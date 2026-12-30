@@ -30,6 +30,11 @@ decision := deny("kill_switch_active") if {
 	not args_ok
 } else := deny("missing_scope") if {
 	not scope_ok
+} else := deny("unknown_thread_profile") if {
+	not known_thread_profile
+} else := deny("thread_fields_missing") if {
+	thread_on
+	not thread_fields_present
 } else := deny("workflow_id_missing") if {
 	thread_on
 	not valid_workflow_id(input.workflow_id)
@@ -39,12 +44,14 @@ decision := deny("kill_switch_active") if {
 } else := deny("workflow_id_mismatch") if {
 	thread_on
 	input.workflow_id != input.token_workflow_id
+} else := deny("baggage_workflow_mismatch") if {
+	deny_baggage_mismatch
 } else := deny("nhi_proofing_failed") if {
 	thread_on
 	input.nhi_proofed != true
 } else := deny("delegation_depth_exceeded") if {
 	thread_on
-	input.chain_depth > 8
+	input.chain_depth > max_delegation_depth
 } else := deny("attestation_failed") if {
 	input.attestation_required == true
 	input.attestation_ok != true
@@ -197,9 +204,71 @@ scope_ok if {
 	}
 }
 
-# THREAD fields are optional on legacy inputs so the existing C x L suite
-# stays valid. The gateway sets thread_required on every live request.
+# Profile is explicit policy input. A missing profile is production.
+# Production and dev require THREAD fields. Legacy and test may omit them
+# so the existing C x L suite stays valid. The gateway always sets
+# thread_required and thread_profile on a live request.
+thread_profile := input.thread_profile if {
+	is_string(input.thread_profile)
+	input.thread_profile != ""
+}
+
+thread_profile := "production" if {
+	not input.thread_profile
+}
+
+thread_profile := "production" if {
+	input.thread_profile == ""
+}
+
+known_thread_profile if thread_profile in {"production", "dev", "test", "legacy"}
+
+legacy_profile if thread_profile in {"legacy", "test"}
+
+thread_fields_present if {
+	is_string(input.workflow_id)
+	is_string(input.token_workflow_id)
+	is_boolean(input.nhi_proofed)
+	is_boolean(input.chain_ok)
+	is_number(input.chain_depth)
+}
+
 thread_on if input.thread_required == true
+
+thread_on if {
+	known_thread_profile
+	not legacy_profile
+}
+
+thread_on if {
+	legacy_profile
+	thread_fields_present
+}
+
+valid_max_delegation_depth if {
+	is_number(input.max_delegation_depth)
+	input.max_delegation_depth == floor(input.max_delegation_depth)
+	input.max_delegation_depth >= 1
+}
+
+max_delegation_depth := input.max_delegation_depth if valid_max_delegation_depth
+
+max_delegation_depth := 8 if not valid_max_delegation_depth
+
+baggage_mismatch if {
+	is_string(input.baggage_workflow_id)
+	input.baggage_workflow_id != ""
+	is_string(input.token_workflow_id)
+	input.token_workflow_id != ""
+	input.baggage_workflow_id != input.token_workflow_id
+}
+
+# Token copy is authoritative. Baggage is never an authorization input.
+# Dev and test flag a mismatch outside this deny. Production denies it.
+deny_baggage_mismatch if {
+	baggage_mismatch
+	not thread_profile in {"dev", "test"}
+}
 
 valid_workflow_id(s) if regex.match(`^[a-f0-9]{32}$`, s)
 

@@ -13,7 +13,7 @@ Two of those principles shape this architecture directly:
 
 | Need | Standard | How it is used here |
 |---|---|---|
-| Traces of agent work | OpenTelemetry semantic conventions for generative AI [S21] | Agent invocation and tool execution spans (operation names such as `invoke_agent` and `execute_tool`), with attributes such as `gen_ai.agent.id`, `gen_ai.tool.name`, `gen_ai.tool.call.id` and `gen_ai.conversation.id`. THREAD adds `gen_ai.run.id` on `invoke_agent`, `execute_tool`, MCP, and A2A spans, following the CoSAI run-ID ask. Custom fields use the `thread.*` namespace. These conventions are still marked Development, so pin the version used |
+| Traces of agent work | OpenTelemetry semantic conventions for generative AI [S21] | Agent invocation and tool execution spans (operation names such as `invoke_agent` and `execute_tool`), with attributes such as `gen_ai.agent.id`, `gen_ai.tool.name`, `gen_ai.tool.call.id` and `gen_ai.conversation.id`. THREAD adds `gen_ai.run.id` on `invoke_agent`, `execute_tool`, MCP, and A2A spans. That name tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5) and may be renamed if upstream picks another name. Custom fields use the `thread.*` namespace. These conventions are still marked Development, so pin the version used |
 | Security events | OCSF 1.9.0 [S22] | API Activity (6003) for tool calls, Authentication (3002) and Authorize Session (3003) for agent sign-in and token issue, Account Change (3001) for changes agents make to accounts, Detection Finding (2004) for alerts. OCSF 1.9.0 also defines AI Agent and AI Model objects and an AI Operation profile, which carry agent and model identity on any event |
 | Which fields matter for detection | CoSAI telemetry draft v0.6 [S1] | Field catalog with MUST, SHOULD and MAY tiers, a conformance statement, sampling rules and content hashing |
 | Response playbooks | OASIS CACAO v2.0 [S35] | Machine-readable playbooks for containment (Section 9) |
@@ -24,7 +24,7 @@ This list applies the CoSAI draft's field catalog [S1] to the architecture in Se
 
 | Record | Emitted by | Notes |
 |---|---|---|
-| Stable identifiers for agent, session, conversation, trace, and THREAD workflow (`gen_ai.run.id`) | Gateway and agent runtime | Conversation and workflow are many-to-many. The trusted workflow ID comes from the signed token. Baggage and MCP `params._meta` carry it only for correlation |
+| Stable identifiers for agent, session, conversation, trace, and THREAD workflow (`gen_ai.run.id`) | Gateway and agent runtime | Conversation and workflow are many-to-many. The trusted workflow ID comes from the signed token. Baggage and MCP `params._meta` carry it only for correlation. If baggage disagrees with the token, production denies the call. Dev and test flag the mismatch on the audit record and as a span event |
 | Model identity and version | Model gateway | Lets an investigation tie behavior to a model change |
 | Content trust labels and content hashes for inputs | Agent runtime and gateway | Marks which context was untrusted (P3). The draft requires a content hash on every content-bearing field and a declared hashing scheme |
 | "Tool Call I/O", "Tool Name", "Tool Execution ID" | Tool gateway and tool server | Full arguments and outputs of each call, or their hashes where policy limits raw content |
