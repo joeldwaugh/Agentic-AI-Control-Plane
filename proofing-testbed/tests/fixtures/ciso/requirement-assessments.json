@@ -1,0 +1,25 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "requirement_ref_id": "ac-3",
+      "ref_id": "ac-3",
+      "name": "AC-3 Access Enforcement",
+      "result": "not_assessed",
+      "status": "to_do",
+      "compliance_assessment": "assess-1"
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "requirement_ref_id": "au-3",
+      "ref_id": "au-3",
+      "name": "AU-3 Content of Audit Records",
+      "result": "not_assessed",
+      "status": "to_do",
+      "compliance_assessment": "assess-1"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+# Proofthread OSCAL evidence mapping.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Reviewed mappings from Proofthread checks to NIST SP 800-53 Rev. 5
+# assessment objectives. Objective IDs were checked against catalog release
+# 5.2.0 in usnistgov/oscal-content (CC0) at the pin recorded in
+# proofing.oscal_export.catalog.
+#
+# Organization-defined parameter placeholders are for the adopter to fill.
+# They are not evidence.
+
+schema_version: "0.1.0"
+catalog:
+  publisher: NIST
+  title: "Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures"
+  version: "5.2.0"
+  source: "https://github.com/usnistgov/oscal-content"
+coverage: partial
+notes:
+  - "Evidence supports an assessor's judgment; it does not replace it."
+  - "A finding is emitted only for a check with a reviewed mapping."
+  - "INCONCLUSIVE and DORMANT_CODE are never treated as satisfied."
+  - "IA-9 is omitted: this repository verifies locally issued JWT-SVIDs as a testbed stand-in; production SPIRE workload identity is not implemented."
+  - "AU-10 is omitted on purpose."
+
+organization_defined_parameters:
+  sc-44_odp: "{{ adopter.sc-44.system-or-boundary }}"
+  audit_window: "{{ adopter.au.assessment-window }}"
+  privileged_functions: "{{ adopter.ac-6.9.privileged-functions }}"
+  authorized_software: "{{ adopter.cm-7.5.authorized-software }}"
+  inventory_scope: "{{ adopter.cm-8.inventory-scope }}"
+
+mappings:
+  - check_id: ac3_deny_out_of_scope
+    reviewed: true
+    control_id: ac-3
+    objective_id: ac-3_obj
+    title: Out-of-scope tool call denied
+    limit: "gateway-routed calls only"
+    evidence: "A signed gateway audit record shows a deny for a tool call that is outside the Tool Card or exposed-tool set, with THREAD workflow ID and gateway audit ID."
+
+  - check_id: ac6_tool_card_scope
+    reviewed: true
+    control_id: ac-6
+    objective_id: ac-6_obj
+    title: Tool Card scope versus granted permissions
+    limit: "compares declared Tool Card scope to the bundle identity scopes; it does not prove runtime least privilege for every call"
+    evidence: "Each active Tool Card scope is present in the granted identity scopes, or the mismatch is recorded."
+
+  - check_id: ac69_privileged_signed_audit
+    reviewed: true
+    control_id: ac-6.9
+    objective_id: ac-6.9_obj
+    title: Signed audit of privileged calls
+    limit: "covers gateway-routed privileged or denied high-consequence attempts that carry a signed gateway_audit_ref"
+    evidence: "Privileged or denied high-consequence calls have signed audit records."
+
+  - check_id: au3a_event_type
+    reviewed: true
+    control_id: au-3
+    objective_id: au-3_obj.a
+    title: Audit records contain event type
+    limit: "gateway-routed calls only"
+    evidence: "Each verified audit record names the action or decision type."
+
+  - check_id: au3b_event_time
+    reviewed: true
+    control_id: au-3
+    objective_id: au-3_obj.b
+    title: Audit records contain event time
+    limit: "gateway-routed calls only"
+    evidence: "Each verified audit record carries issued_at."
+
+  - check_id: au3e_event_outcome
+    reviewed: true
+    control_id: au-3
+    objective_id: au-3_obj.e
+    title: Audit records contain event outcome
+    limit: "gateway-routed calls only"
+    evidence: "Each verified audit record carries a decision outcome."
+
+  - check_id: au93_signature_verification
+    reviewed: true
+    control_id: au-9.3
+    objective_id: au-9.3_obj
+    title: Cryptographic integrity of audit records
+    limit: "verifies Ed25519 signatures on gateway_audit_ref records; fails closed"
+    evidence: "Every supplied audit record verifies against the gateway public key."
+
+  - check_id: cm75b_deny_unapproved_tools
+    reviewed: true
+    control_id: cm-7.5
+    objective_id: cm-7.5_obj.b
+    title: Deny tools without an approved Tool Card
+    limit: "registry admission and gateway routing only; candidate and revoked cards are not treated as approved"
+    evidence: "Only admitted active Tool Cards enter routing; unapproved tools are denied."
+
+  - check_id: cm8a1_registry_export
+    reviewed: true
+    control_id: cm-8
+    objective_id: cm-8_obj.a.1
+    title: Tool Card registry export
+    limit: "inventory of Tool Cards in this repository's registry, not a full system component inventory"
+    evidence: "The Tool Card registry can be exported with stable card IDs."
+
+  - check_id: sa11c2_ci_results
+    reviewed: true
+    control_id: sa-11
+    objective_id: sa-11_obj.c-2
+    title: Stored CI results
+    limit: "shows that this run stored CI result artifacts; it is not an independent assessment"
+    evidence: "CI result files from this run are present and hashed."
+
+  - check_id: cm42_regression_gate
+    reviewed: true
+    control_id: cm-4.2
+    objective_id: cm-4.2_obj-3
+    title: Post-change regression gate
+    limit: "this repository's CI regression suites after a change; not a full control assessment"
+    evidence: "The release-gate and pytest suites for this run completed and their outcomes are recorded."
+
+  - check_id: sc44_skill_detonation
+    reviewed: true
+    control_id: sc-44
+    objective_id: sc-44_obj
+    title: Skill detonation run with tracing
+    limit: "shows capability exists, not that a skill is safe"
+    evidence: "A skill-detonation run recorded a verdict and attached tracing."

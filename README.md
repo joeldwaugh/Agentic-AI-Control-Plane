@@ -37,6 +37,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
+| — | [docs/oscal-evidence.md](docs/oscal-evidence.md) | Optional OSCAL evidence export, mapping limits, and how to view the output |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
 | — | [thread-spec.md](thread-spec.md) | THREAD: workflow ID, multi-hop delegation, and per-step identity proofing |
 | — | [chartthread-audit-ref-contract.md](chartthread-audit-ref-contract.md) | Signed gateway audit reference that Chartthread Admin MCP must verify |
@@ -58,6 +59,15 @@ The section list follows the order a reader needs to make decisions, not the ord
 2. **Detection and response sit with the threat model (Section 9).** Threat catalogs such as MITRE ATLAS [S18] and the OWASP Top 10 for Agentic Applications [S14] describe threats together with their mitigations, and NIST SP 800-61 Rev. 3 [S34] ties response to detection. Keeping them together lets each threat point to its signal and its playbook in one place.
 
 Appendices A and B hold control mappings and the glossary. Appendix C holds the supply-chain and ingestion trust addendum, with its own evidence and `[R#]` references, so the architecture chapters can stay short. The Proofing Framework and the runnable testbed sit beside the paper as companion artifacts. Adopters can start from [`proofing init`](proofing-testbed/README.md), the [XDR Alert Triage blueprint](proofing-testbed/blueprints/xdr-alert-triage.md), and the [CISA KEV Rapid-Response blueprint](proofing-testbed/blueprints/cisa-kev-rapid-response.md).
+
+## Pattern credits
+
+The OSCAL exporter borrows published patterns and does not copy those projects' code:
+
+- [agent-flight-recorder](https://github.com/Mihirajmera/agent-flight-recorder) (MIT, verified 30 December 2026): MCP gateway logs mapped to NIST SP 800-53A.
+- [Colophon](https://github.com/joseruiz1571/colophon) (MIT, verified 30 December 2026): session ID carried in OSCAL.
+- [cloud-evidence-pack](https://github.com/heyvaldemar/cloud-evidence-pack) (MIT, verified 30 December 2026): CI run URL carried in OSCAL.
+- [DSPy Security Bench](https://github.com/immu4989/dspy-security-bench) (Apache-2.0, verified 30 December 2026): OpenTelemetry evidence exported to OSCAL.
 
 ## Testing
 

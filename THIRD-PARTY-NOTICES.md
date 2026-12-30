@@ -33,6 +33,7 @@ None. No third-party source, schema dump, or dataset is committed.
 | [τ-bench / tau2-bench](https://github.com/sierra-research/tau2-bench) | Score adapter only; v2.0.0 | MIT | Copyright (c) 2025 Sierra Research |
 | [pySigma](https://github.com/SigmaHQ/pySigma) | Optional Sigma backend | LGPL-2.1 | SigmaHQ. Used unmodified as an optional extra. Core Sigma checks in this repo are a clean structural validator. |
 | [sigstore](https://github.com/sigstore/sigstore-python) | Optional keyless signature verification | Apache-2.0 | Sigstore project |
+| [compliance-trestle](https://github.com/oscal-compass/compliance-trestle) (`compliance-trestle==5.2.2`, `[oscal]` extra) | OSCAL models and validation for `proofing export-oscal` | Apache-2.0 | The OSCAL Compass Authors. Originally contributed by IBM. Used unmodified as an optional extra. Not vendored. |
 
 ## External tools invoked by tests or bootstrap
 
@@ -72,6 +73,8 @@ These works are cited. Their texts and datasets are not redistributed here.
 | OCSF 1.9.0 | OCSF project | Apache-2.0 | Event class identifiers in Ch. 6 and Tool Cards |
 | OpenTelemetry GenAI semantic conventions v0.1.0 | OpenTelemetry | Apache-2.0 | Trace attribute names in Ch. 6 |
 | NIST AI RMF, SP 800-53 Rev. 5, SP 800-207, SP 800-61 Rev. 3, SP 800-82 Rev. 3, SP 800-218A, FIPS 199/200, IR 8596, OSCAL | NIST | US government work; OSCAL content also carries a CC0 waiver | Control mappings and citations |
+| [NIST oscal-content](https://github.com/usnistgov/oscal-content) SP 800-53 Rev. 5 catalog 5.2.0, including SP 800-53A assessment objectives | NIST | CC0-1.0 ([LICENSE.md](https://github.com/usnistgov/oscal-content/blob/main/LICENSE.md)) | Fetched at pin `f0de6d8d8c059d374f15e0ae07508d82e370fc1d` by the OSCAL exporter. Catalog files are not vendored. |
+| [CISO Assistant community](https://github.com/intuitem/ciso-assistant-community) | Called only over its REST API by the optional adapter | AGPL-3.0 ([LICENSE.md](https://github.com/intuitem/ciso-assistant-community/blob/main/LICENSE.md)) | Not vendored. Community binaries at `ghcr.io/intuitem/ciso-assistant-community/` are AGPL-3.0. |
 | CISA Zero Trust Maturity Model 2.0; joint AI-in-OT guidance | CISA and partners | US government work | Citations |
 | CoSAI telemetry RFC v0.6, Risk Map, AIMM, MCP Security | CoSAI / OASIS Open Projects | Apache-2.0 | Field names, risk/control pairs, citations |
 | OWASP Top 10 for LLM Applications 2026; Top 10 for Agentic Applications 2026 | OWASP Foundation | CC BY-SA 4.0 | Category identifiers and short quotations |
