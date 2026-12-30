@@ -8,7 +8,6 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 from thread_proof.util import data, file_sha256, load, profile, schema, sha256
-from thread_ward.util import policy_data
 
 
 @lru_cache(maxsize=None)
@@ -86,6 +85,7 @@ def bundle_errors(m: dict) -> list[str]:
 def admission_errors(bundle: Bundle, records: list[dict]) -> list[str]:
     errs: list[str] = []
     m = bundle.manifest
+    from thread_ward.util import policy_data
     policy = file_sha256(policy_data("admission", "admission.rego"))
     covered: set[str] = set()
     ids = set()
