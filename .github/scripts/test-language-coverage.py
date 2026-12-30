@@ -54,6 +54,10 @@ def assert_fixture_only_linguist_is_ignored() -> None:
     missing = check.missing_entries(found, coverage, linguist)
     if missing:
         raise SystemExit(f"fixture-only linguist Rust should not fail the guard: {missing}")
+    raw = ["Python", "Rust"]
+    ignored = [name for name in raw if name not in linguist]
+    if ignored != ["Rust"]:
+        raise SystemExit(f"fixture-only linguist Rust should be recorded as ignored: {ignored}")
 
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)

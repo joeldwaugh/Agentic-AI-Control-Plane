@@ -161,18 +161,17 @@ def main() -> int:
     root = Path(args.root).resolve()
     coverage = load_map(Path(args.map) if Path(args.map).is_absolute() else root / args.map)
     found = detect(root, coverage)
-    linguist = drop_fixture_only_linguist(
-        root,
-        coverage,
-        linguist_languages(
-            os.environ.get("GITHUB_REPOSITORY", ""),
-            os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "",
-        ),
+    raw_linguist = linguist_languages(
+        os.environ.get("GITHUB_REPOSITORY", ""),
+        os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "",
     )
+    linguist = drop_fixture_only_linguist(root, coverage, raw_linguist)
+    ignored_linguist = [name for name in raw_linguist if name not in linguist]
     missing = missing_entries(found, coverage, linguist)
     payload = {
         "detected": {key: sorted(value) for key, value in sorted(found.items())},
         "linguist": linguist,
+        "ignored_linguist": ignored_linguist,
         "missing": missing,
         "outcome": "fail" if missing else "pass",
     }
