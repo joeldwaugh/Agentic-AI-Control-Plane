@@ -33,27 +33,33 @@ run_one() {
   local out="$results/$name"
   mkdir -p "$out"
   set +e
-  "$PY" -m thread_proof skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
+  "$PY" -m thread_proof.skilldet.consume --sample "$name" --out "$out" -- \
+    "$PY" -m thread_proof skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
   local rc=$?
   set -e
-  local verdict="MISSING"
-  local attached="false"
-  if [[ -f "$out/verdict.json" ]]; then
-    verdict="$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["verdict"])' "$out/verdict.json")"
-    attached="$("$PY" -c 'import json,sys; print(str(json.load(open(sys.argv[1]))["strace_attached"]).lower())' "$out/verdict.json")"
-  fi
-  "$PY" - "$results/samples.json" "$name" "$verdict" "$expect" "$attached" "$rc" <<'PY'
+  "$PY" - "$results/samples.json" "$out/consume.json" "$name" "$expect" "$rc" <<'PY'
 import json, sys
 from pathlib import Path
 path = Path(sys.argv[1])
+consume_path = Path(sys.argv[2])
 rows = json.loads(path.read_text()) if path.exists() else []
-rows.append({
-    "sample": sys.argv[2],
-    "verdict": sys.argv[3],
-    "expected": sys.argv[4],
-    "strace_attached": sys.argv[5] == "true",
-    "exit_code": int(sys.argv[6]),
-})
+if consume_path.exists():
+    record = json.loads(consume_path.read_text())
+else:
+    record = {
+        "sample": sys.argv[3],
+        "verdict": "INCONCLUSIVE",
+        "strace_attached": False,
+        "exit_code": int(sys.argv[5]),
+        "retried": False,
+        "reason": f"sample {sys.argv[3]} produced no consume.json",
+        "stdout_tail": "",
+        "stderr_tail": "",
+        "inconclusive": True,
+    }
+record["expected"] = sys.argv[4]
+record["consume_exit_code"] = int(sys.argv[5])
+rows.append(record)
 path.write_text(json.dumps(rows, indent=2) + "\n")
 PY
 }
@@ -74,7 +80,7 @@ failed = 0
 inconclusive = 0
 passed = 0
 for row in rows:
-    if row["verdict"] == "INCONCLUSIVE" or not row["strace_attached"]:
+    if row["verdict"] == "INCONCLUSIVE" or row.get("inconclusive") or not row["strace_attached"]:
         inconclusive += 1
         failed += 1
     elif row["verdict"] != row["expected"]:
@@ -106,15 +112,21 @@ lines = [
     "",
     "A clean run lowers risk but does not prove a skill is safe.",
     "INCONCLUSIVE is never a pass. If strace did not attach, the job fails.",
+    "A missing, empty, or invalid verdict is retried once, then recorded as INCONCLUSIVE.",
     "",
-    "| Sample | Expected | Verdict | strace attached | Exit |",
-    "|---|---|---|---|---:|",
+    "| Sample | Expected | Verdict | strace attached | Exit | Retried |",
+    "|---|---|---|---|---:|---|",
 ]
 for row in rows:
     lines.append(
         f"| {row['sample']} | {row['expected']} | {row['verdict']} | "
-        f"{'yes' if row['strace_attached'] else 'NO'} | {row['exit_code']} |"
+        f"{'yes' if row['strace_attached'] else 'NO'} | {row['exit_code']} | "
+        f"{'yes' if row.get('retried') else 'no'} |"
     )
+    if row.get("reason"):
+        lines.append("")
+        lines.append(f"{row['sample']}: {row['reason']}")
+        lines.append("")
 lines.append("")
 text = "\n".join(lines) + "\n"
 (results / "summary.md").write_text(text)

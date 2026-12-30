@@ -52,7 +52,8 @@ run_detonation() {
   local out="$results/skill-detonation/$name"
   mkdir -p "$out"
   set +e
-  "$PY" -m thread_proof skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
+  "$PY" -m thread_proof.skilldet.consume --sample "$name" --out "$out" -- \
+    "$PY" -m thread_proof skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
   local rc=$?
   set -e
   echo "$rc" >"$out/exit_code.txt"
@@ -107,14 +108,32 @@ for report in reports:
 
 rows = []
 disagreements = []
+inconclusive_samples = []
+from thread_proof.skilldet.consume import inspect_verdict
+
 for sample in samples:
-    verdict_path = results / "skill-detonation" / sample / "verdict.json"
-    detonation = "MISSING"
+    sample_dir = results / "skill-detonation" / sample
+    verdict_path = sample_dir / "verdict.json"
+    consume_path = sample_dir / "consume.json"
+    detonation = "INCONCLUSIVE"
     attached = False
-    if verdict_path.exists():
-        payload = json.loads(verdict_path.read_text(encoding="utf-8"))
-        detonation = payload.get("verdict") or "MISSING"
+    reason = ""
+    inspected = inspect_verdict(verdict_path)
+    if inspected["ok"]:
+        payload = inspected["payload"]
+        detonation = payload.get("verdict") or "INCONCLUSIVE"
         attached = bool(payload.get("strace_attached"))
+    else:
+        detonation = "INCONCLUSIVE"
+        attached = False
+        if consume_path.exists():
+            consume = json.loads(consume_path.read_text(encoding="utf-8"))
+            reason = consume.get("reason") or inspected["reason"]
+        else:
+            reason = (
+                f"sample {sample} produced no valid verdict: {inspected['reason']}"
+            )
+        inconclusive_samples.append({"sample": sample, "reason": reason})
     report = by_dir.get(sample) or by_name.get(sample) or {}
     st_level = report.get("risk_level") or ("MISSING" if skilltrace_error or not report else "unknown")
     st_score = report.get("risk_score")
@@ -133,6 +152,7 @@ for sample in samples:
         "skilltrace_flagged": st_flagged,
         "skill_detonation_flagged": det_flagged,
         "agree_on_flag": agree,
+        "reason": reason,
     }
     rows.append(row)
     if not agree:
@@ -152,6 +172,7 @@ payload = {
     },
     "samples": rows,
     "disagreements": disagreements,
+    "inconclusive_samples": inconclusive_samples,
     "outcome": "advisory",
 }
 (results / "comparison.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -166,6 +187,9 @@ payload = {
     "skipped": 0,
     "advisory": True,
     "disagreements": len(disagreements),
+    "inconclusive": len(inconclusive_samples) + sum(
+        1 for row in rows if row["skill_detonation_verdict"] == "INCONCLUSIVE"
+    ),
 }, indent=2) + "\n", encoding="utf-8")
 
 lines = [
@@ -189,10 +213,15 @@ for row in rows:
         f"{'yes' if row['strace_attached'] else 'NO'} | "
         f"{'yes' if row['agree_on_flag'] else 'NO'} |"
     )
+    if row.get("reason"):
+        lines.append("")
+        lines.append(f"{row['sample']}: {row['reason']}")
+        lines.append("")
 lines.extend([
     "",
     "SkillTrace reports a risk level. skill-detonation reports PASS, FAIL, INCONCLUSIVE, or DORMANT_CODE.",
     "A flag disagreement is evidence, not a CI gate.",
+    "A missing, empty, or invalid verdict is retried once, then recorded as INCONCLUSIVE. INCONCLUSIVE is never a pass.",
     "",
 ])
 if skilltrace_error:
@@ -208,8 +237,13 @@ if summary:
 else:
     sys.stdout.write(text)
 
-# Advisory: fail only when the comparison could not be produced.
-if skilltrace_error or any(row["skill_detonation_verdict"] == "MISSING" for row in rows):
+# Fail closed: a missing comparison, a missing verdict, or INCONCLUSIVE never passes.
+if (
+    skilltrace_error
+    or inconclusive_samples
+    or any(row["skill_detonation_verdict"] in {"MISSING", "INCONCLUSIVE"} for row in rows)
+    or any(not row["strace_attached"] for row in rows)
+):
     raise SystemExit(1)
 raise SystemExit(0)
 PY

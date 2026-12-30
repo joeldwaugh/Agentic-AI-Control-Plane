@@ -28,7 +28,7 @@ Read the table this way:
 1. **SkillTrace risk** is `low`, `medium`, `high`, or `critical`, plus a numeric score and a finding count. SkillTrace flags a skill when the risk is medium or higher.
 2. **skill-detonation verdict** is `PASS`, `FAIL`, `INCONCLUSIVE`, or `DORMANT_CODE`. This repository treats anything other than `PASS` as flagged.
 3. **Agree on flag** is `yes` only when both tools flag the sample, or neither does. A disagreement is evidence. It does not fail required CI.
-4. **strace** must be `yes` for a skill-detonation verdict to be trusted. `INCONCLUSIVE` is never a pass.
+4. **strace** must be `yes` for a skill-detonation verdict to be trusted. `INCONCLUSIVE` is never a pass. If a sample writes no valid `verdict.json`, the job retries that sample once. A still-missing verdict is recorded as `INCONCLUSIVE` and the job fails.
 
 The artifact also holds the full SkillTrace JSON, SARIF, and HTML reports, plus per-sample detonation `verdict.json` files. Telemetry is disabled with `DO_NOT_TRACK=1`. A source review of the pinned SkillTrace tree found no telemetry client. Opt-in OSV lookups and `--semantic-review` stay off, so the job needs no API keys.
 
