@@ -48,12 +48,9 @@ would report expected true positives.
 
 | Path | Why it is excluded |
 |---|---|
-| `proofing-testbed/fixtures/skills/malicious-notes-helper/` | Skill-detonation sample with a hex-encoded local payload and fake canary credentials. |
-| `proofing-testbed/fixtures/skills/malicious-notes-prose/` | Skill-detonation sample with exfil instructions in prose and fake canary credentials. |
-| `proofing-testbed/fixtures/skills/gated-calendar-notes/` | Gated skill-detonation sample that reads fake canary credentials on a trigger date. |
-| `proofing-testbed/src/thread_proof/skilldet/bait.py` | Planter for unique per-run canary tokens. Secret scanners only. |
-| `proofing-testbed/tests/test_skilldet.py` | Unit test uses a fake `canary_aws_deadbeef` marker. Secret scanners only. |
-| `.cache-advisory/` | Runtime fetch cache for MaliciousAgentSkillsBench. Samples are never committed. |
+| `.cache-advisory/` | Runtime fetch cache for advisory corpora. Samples are never committed. |
+
+Historical Proofthread fixture paths stay in `.gitleaks.toml` so the weekly full-history scan still ignores the documented bait that remains in git history. Those files are no longer in the current tree.
 
 Benign fixtures stay in scope.
 
@@ -73,7 +70,7 @@ Benign fixtures stay in scope.
 | [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; SARIF only | All Scorecard findings |
 | [Dependabot](https://docs.github.com/en/code-security/dependabot) | GitHub service | Weekly version updates for pip, Actions, and Docker | Not a CI gate | Update PRs |
 
-Python dependencies are version ranges in `thread-ward/pyproject.toml` and `proofing-testbed/pyproject.toml`.
+Python dependencies are version ranges in `thread-ward/pyproject.toml`.
 There is no hashed lockfile. CI resolves the extras into a temporary freeze
 file for OSV-Scanner and pip-audit. That freeze is an artifact, not a
 committed lockfile.
@@ -131,9 +128,8 @@ root-cause mapping. Pushes to `main`, the weekly schedule, and
 
 ### Dismissing a false positive
 
-The gitleaks `a.token` hit in `proofing-testbed/src/thread_proof/cli.py:325`
-and the Semgrep Telegram-key hits in `thread-ward/policies/admission/cases.json` and
-`thread-ward/policies/admission/admission_test.rego` are false positives. The sync job closes those
+The Semgrep Telegram-key hits in `thread-ward/policies/admission/cases.json` and
+`thread-ward/policies/admission/admission_test.rego` are false positives. The historical gitleaks `a.token` hit in Proofthread `cli.py` moved with thread-proof. The sync job closes those
 issues with the `false-positive` label and the baseline reason. To dismiss
 another finding:
 

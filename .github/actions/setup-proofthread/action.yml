@@ -1,0 +1,51 @@
+name: Set up pinned Proofthread
+description: Install Wardthread from this repository and thread-proof from a pinned commit.
+
+inputs:
+  python-version:
+    description: Python version to install
+    required: false
+    default: "3.12"
+  opa-version:
+    description: OPA version to install
+    required: false
+    default: "1.23.3"
+  thread-proof-sha:
+    description: Full thread-proof commit SHA to check out
+    required: false
+    default: "92d51cb00a44a0953272302bceebf9ac8664fb8f"
+
+runs:
+  using: composite
+  steps:
+    - name: Check out pinned thread-proof
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: joeldwaugh/thread-proof
+        ref: ${{ inputs.thread-proof-sha }}
+        path: .thread-proof
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: |
+          thread-ward/pyproject.toml
+
+    - name: Install Wardthread and pinned Proofthread
+      shell: bash
+      run: |
+        python -m pip install -e "./thread-ward[test]"
+        python -m pip install "jsonschema>=4.21" "cedarpy>=4.8" "cryptography>=42" "pyyaml>=6" "pytest>=8"
+        python -m pip install --no-deps -e "./.thread-proof/proofing-testbed[test]"
+
+    - name: Install pinned OPA
+      shell: bash
+      env:
+        OPA_VERSION: ${{ inputs.opa-version }}
+      run: |
+        mkdir -p "$GITHUB_WORKSPACE/.tools"
+        .github/scripts/install-opa.sh "$GITHUB_WORKSPACE/.tools"
+        "$GITHUB_WORKSPACE/.tools/opa" version

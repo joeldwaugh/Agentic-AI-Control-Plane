@@ -10,8 +10,6 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[2]
-TESTBED = ROOT / "proofing-testbed"
-sys.path.insert(0, str(TESTBED / "src"))
 sys.path.insert(0, str(ROOT / "thread-ward" / "src"))
 
 from thread_ward.schema_ids import (  # noqa: E402
@@ -20,7 +18,6 @@ from thread_ward.schema_ids import (  # noqa: E402
     schema_document_accepted,
     schema_id_accepted,
 )
-from thread_proof.validation import schema_errors  # noqa: E402
 
 ENVELOPE_ID = (
     "https://joelwaugh.pages.dev/schemas/control-plane/evidence-envelope.schema.json"
@@ -39,11 +36,10 @@ def validate_gateway(schema: dict, event: dict, label: str) -> None:
 
 
 def main() -> int:
-    event = load(TESTBED / "tests" / "fixtures" / "contracts" / "gateway-audit-event.json")
-    envelope = load(ROOT / "proofing-framework" / "examples" / "evidence-envelope.example.json")
+    event = load(ROOT / "contracts" / "fixtures" / "gateway-audit-event.json")
+    envelope = load(ROOT / "contracts" / "fixtures" / "evidence-envelope.example.json")
     canonical_gateway = load(ROOT / "contracts" / "schemas" / "gateway-audit-event.schema.json")
     canonical_envelope = load(ROOT / "contracts" / "schemas" / "evidence-envelope.schema.json")
-    runtime_envelope = load(TESTBED / "schemas" / "evidence-envelope.schema.json")
 
     if canonical_gateway.get("$id") != GATEWAY_AUDIT_EVENT_ID:
         raise SystemExit("canonical gateway-audit-event schema must use the new identifier")
@@ -58,12 +54,7 @@ def main() -> int:
 
     if not schema_document_accepted(canonical_envelope, ENVELOPE_ID):
         raise SystemExit("canonical evidence-envelope $id is not accepted")
-    if not schema_document_accepted(runtime_envelope, ENVELOPE_ID):
-        raise SystemExit("runtime evidence-envelope $id is not accepted")
     Draft202012Validator(canonical_envelope).validate(envelope)
-    errors = schema_errors("evidence-envelope.schema.json", envelope)
-    if errors:
-        raise SystemExit(f"runtime evidence-envelope validation failed: {errors}")
 
     ref_schema = event.get("gateway_audit_ref", {}).get("schema")
     if ref_schema and not schema_id_accepted(

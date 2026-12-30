@@ -1,1 +1,0 @@
-TEST FIXTURE. Benign sample skill for skill-detonation. Contains no secrets.

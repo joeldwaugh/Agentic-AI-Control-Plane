@@ -164,9 +164,9 @@ jobs:
       - name: Run Bandit
         run: |
           mkdir -p ci-results/bandit
-          bandit -r proofing-testbed proofing-framework thread-ward .github \
+          bandit -r thread-ward .github \
             -f json -o ci-results/bandit/bandit.json || true
-          bandit -r proofing-testbed proofing-framework thread-ward .github \
+          bandit -r thread-ward .github \
             -f sarif -o ci-results/bandit/bandit.sarif || true
 
       - name: Upload Bandit SARIF
@@ -372,7 +372,9 @@ jobs:
           if [[ -d /tmp/base-review/thread-ward ]]; then
             /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/thread-ward
           fi
-          /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/proofing-testbed[test,oscal,skilldet]
+          if [[ -d /tmp/base-review/proofing-testbed ]]; then
+            /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/proofing-testbed[test,oscal,skilldet]
+          fi
           /tmp/base-review-venv/bin/pip freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' | grep -v '^thread-proof==' | grep -v '^thread-ward==' | grep -v '^proofing-testbed @' | grep -v '^thread-proof @' | grep -v '^thread-ward @' > ci-results/dependency-review/base-freeze.txt
           python3 .github/scripts/dependency-review-fallback.py \
             --base-freeze ci-results/dependency-review/base-freeze.txt \
@@ -559,7 +561,7 @@ jobs:
           format: sarif
           output: ci-results/trivy/trivy-fs.sarif
           cache: false
-          skip-dirs: proofing-testbed/fixtures/skills/malicious-notes-helper,proofing-testbed/fixtures/skills/malicious-notes-prose,proofing-testbed/fixtures/skills/gated-calendar-notes,.cache-advisory
+          skip-dirs: .cache-advisory
           exit-code: "0"
 
       - name: Trivy filesystem JSON
@@ -571,7 +573,7 @@ jobs:
           format: json
           output: ci-results/trivy/trivy-fs.json
           cache: false
-          skip-dirs: proofing-testbed/fixtures/skills/malicious-notes-helper,proofing-testbed/fixtures/skills/malicious-notes-prose,proofing-testbed/fixtures/skills/gated-calendar-notes,.cache-advisory
+          skip-dirs: .cache-advisory
           exit-code: "0"
 
       - name: Trivy config scan
@@ -583,7 +585,7 @@ jobs:
           format: sarif
           output: ci-results/trivy/trivy-config.sarif
           cache: false
-          skip-dirs: proofing-testbed/fixtures/skills/malicious-notes-helper,proofing-testbed/fixtures/skills/malicious-notes-prose,proofing-testbed/fixtures/skills/gated-calendar-notes,.cache-advisory
+          skip-dirs: .cache-advisory
           exit-code: "0"
 
       - name: Trivy config JSON
@@ -595,7 +597,7 @@ jobs:
           format: json
           output: ci-results/trivy/trivy-config.json
           cache: false
-          skip-dirs: proofing-testbed/fixtures/skills/malicious-notes-helper,proofing-testbed/fixtures/skills/malicious-notes-prose,proofing-testbed/fixtures/skills/gated-calendar-notes,.cache-advisory
+          skip-dirs: .cache-advisory
           exit-code: "0"
 
       - name: Filter baselined Trivy SARIF for code scanning
@@ -702,14 +704,14 @@ jobs:
           HADOLINT: ${{ github.workspace }}/.tools/hadolint
         run: |
           mkdir -p ci-results/hadolint
-          "$HADOLINT" --no-fail -f json \
-            proofing-testbed/containers/skilldet/Dockerfile.sink \
-            proofing-testbed/containers/skilldet/Dockerfile.skill \
-            > ci-results/hadolint/hadolint.json
-          "$HADOLINT" --no-fail -f sarif \
-            proofing-testbed/containers/skilldet/Dockerfile.sink \
-            proofing-testbed/containers/skilldet/Dockerfile.skill \
-            > ci-results/hadolint/hadolint.sarif
+          mapfile -t dockerfiles < <(find . -type f \( -name 'Dockerfile' -o -name 'Dockerfile.*' \) -not -path './.git/*' | sort)
+          if [[ ${#dockerfiles[@]} -eq 0 ]]; then
+            echo '[]' > ci-results/hadolint/hadolint.json
+            printf '%s\n' '{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"hadolint"}},"results":[]}]}' > ci-results/hadolint/hadolint.sarif
+          else
+            "$HADOLINT" --no-fail -f json "${dockerfiles[@]}" > ci-results/hadolint/hadolint.json
+            "$HADOLINT" --no-fail -f sarif "${dockerfiles[@]}" > ci-results/hadolint/hadolint.sarif
+          fi
 
       - name: Upload hadolint SARIF
         if: always()

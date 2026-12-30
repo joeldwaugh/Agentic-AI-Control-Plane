@@ -4,7 +4,7 @@ This file inventories every third-party dependency, vendored file, dataset, and 
 
 This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelemetry, NIST, CoSAI, OWASP, CISA KEV, AgentDojo, or τ-bench data or code. Technique identifiers, control names, and short citations appear in the architecture prose. The companion [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) repository fetches public framework files at load time; its `sources/` directory is not copied here.
 
-There is no `sources/` directory in this repository. Synthetic corpora under `proofing-testbed/corpora/` were generated for this project and are not third-party datasets.
+There is no `sources/` directory in this repository. Synthetic Proofthread corpora now live in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) and are not third-party datasets.
 
 Licenses below were read from the publishers' repositories or package metadata on 29 December 2026. SkillTrace and MaliciousAgentSkillsBench were re-checked on 30 December 2026. **This is a working note, not legal advice. Re-check the publisher's current terms before redistributing.**
 
@@ -14,7 +14,7 @@ The repository itself stays dual-licensed: Apache-2.0 for code, policies, and sc
 
 None. No third-party source, schema dump, or dataset is committed.
 
-## Runtime and test dependencies (`thread-ward/pyproject.toml` and `proofing-testbed/pyproject.toml`)
+## Runtime and test dependencies (`thread-ward/pyproject.toml`)
 
 | Component | Role | License | Attribution |
 |---|---|---|---|
@@ -67,8 +67,8 @@ None. No third-party source, schema dump, or dataset is committed.
 
 | Dataset | In this repo? | License | Notes |
 |---|---|---|---|
-| `proofing-testbed/corpora/xdr_triage/` | Yes, synthetic | Apache-2.0 (this repo) | Generated for the testbed. Not a third-party corpus. |
-| `proofing-testbed/corpora/kev_rapid_response/` | Yes, synthetic | Apache-2.0 (this repo) | Field names follow the public CISA KEV catalog shape. No live KEV records are copied. |
+| Proofthread `xdr_triage` corpus | No, moved to thread-proof | Apache-2.0 | Generated for the testbed. Not a third-party corpus. |
+| Proofthread `kev_rapid_response` corpus | No, moved to thread-proof | Apache-2.0 | Field names follow the public CISA KEV catalog shape. No live KEV records are copied. |
 | AgentDojo tasks and run logs | No | MIT | Adapter scores AgentDojo structure; upstream prompts load only with `.[agentdojo]`. |
 | τ-bench / tau2-bench tasks | No | MIT | Adapter requires a `tau_bench_version` tag of v2.0.0. |
 | CISA KEV catalog | No | CC0-1.0 | [cisagov/kev-data](https://github.com/cisagov/kev-data). Blueprint cites the catalog; records are not vendored. |
@@ -120,7 +120,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 
 ATT&CK®, MITRE ATLAS™, and D3FEND™ are MITRE marks. OWASP, OCSF, OpenTelemetry, CoSAI, NIST, CISA, and MCP names belong to their owners. This project is not affiliated with or endorsed by any of them.
 
-## `sources/` and `proofing-testbed/`
+## `sources/` and Proofthread
 
 - `sources/`: not present in this repository. Framework pins live in citations (`README.md` sources list) and in graph-snapshot fixture names such as MITRE ATLAS v2026.12.
-- `proofing-testbed/`: Python package, schemas, policies, synthetic corpora, and fixtures listed above. Optional extras and external tools are credited in the tables. No third-party corpus is copied into `corpora/`.
+- Proofthread: the Python package, schemas, synthetic corpora, and fixtures now live in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Optional extras and external tools used there are credited in that repository. No third-party corpus is copied into this repository.

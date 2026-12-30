@@ -2,9 +2,8 @@
 """Fail when a pinned contract copy differs from its canonical source.
 
 contracts/schemas/ is the canonical home for shared THREAD contracts.
-Proofthread still reads byte-identical copies from proofing-testbed/schemas/
-through util.schema(). This checker compares those copies, the lock hashes,
-and the identifier registry.
+Proofthread runtime copies now live in joeldwaugh/thread-proof. This checker
+compares the canonical files, the lock hashes, and the identifier registry.
 """
 from __future__ import annotations
 
@@ -71,8 +70,8 @@ def mismatches(root: Path) -> list[str]:
     lock = load_json(lock_path)
     copies = lock.get("copies")
     sources = lock.get("canonical_sources")
-    if not isinstance(copies, list) or not copies:
-        problems.append("contracts.lock.json copies must be a non-empty list")
+    if not isinstance(copies, list):
+        problems.append("contracts.lock.json copies must be a list")
         copies = []
     if not isinstance(sources, list) or not sources:
         problems.append("contracts.lock.json canonical_sources must be a non-empty list")
@@ -123,15 +122,8 @@ def mismatches(root: Path) -> list[str]:
 
     for name in RUNTIME_COPIES:
         canonical = root / "contracts" / "schemas" / name
-        runtime = root / "proofing-testbed" / "schemas" / name
         if not canonical.is_file():
             problems.append(f"missing canonical schema contracts/schemas/{name}")
-        if not runtime.is_file():
-            problems.append(f"missing runtime copy proofing-testbed/schemas/{name}")
-        elif canonical.is_file() and canonical.read_bytes() != runtime.read_bytes():
-            problems.append(
-                f"proofing-testbed/schemas/{name} drifted from contracts/schemas/{name}"
-            )
 
     gateway = root / "contracts" / "schemas" / "gateway-audit-event.schema.json"
     if gateway.is_file():
@@ -143,13 +135,6 @@ def mismatches(root: Path) -> list[str]:
             )
     else:
         problems.append("missing contracts/schemas/gateway-audit-event.schema.json")
-
-    leaked = root / "proofing-framework" / "evidence-envelope.schema.json"
-    if leaked.exists():
-        problems.append(
-            "proofing-framework/evidence-envelope.schema.json is a duplicate; "
-            "load contracts/schemas/evidence-envelope.schema.json"
-        )
 
     if registry_path.is_file():
         registry = load_json(registry_path)

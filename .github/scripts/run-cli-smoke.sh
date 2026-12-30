@@ -10,7 +10,8 @@ mkdir -p "$results"
 checks="$results/checks.json"
 rm -f "$checks"
 
-cd "$root/proofing-testbed"
+proof_root="${THREAD_PROOF_ROOT:-$root/.thread-proof/proofing-testbed}"
+cd "$proof_root"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 

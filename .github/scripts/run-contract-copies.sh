@@ -40,8 +40,6 @@ run_check() {
 }
 
 run_check "pinned copies match lock" "$PY" "$root/.github/scripts/check-contract-copies.py" --root "$root"
-run_check "framework copies match remaining sources" "$PY" "$root/.github/scripts/sync-framework-schemas.py" --root "$root"
-run_check "framework validate.py uses canonical envelope" "$PY" "$root/proofing-framework/examples/validate.py"
 run_check "fixture validation old and new identifiers" "$PY" "$root/.github/scripts/validate-contract-fixtures.py"
 
 outcome=pass

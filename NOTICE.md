@@ -2,7 +2,7 @@
 
 This product includes work credited in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Advisory skill-sandbox comparison uses these third-party works. Neither codebase is vendored in this repository. CI fetches each one at a pinned commit SHA.
+Advisory skill-sandbox comparison uses these third-party works. Neither codebase is vendored in this repository. Those advisory jobs now run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof), which fetches each one at a pinned commit SHA.
 
 ## SkillTrace
 
