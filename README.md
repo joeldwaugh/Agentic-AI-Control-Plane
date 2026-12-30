@@ -37,6 +37,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
+| — | [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md) | How to read the advisory SkillTrace and MaliciousAgentSkillsBench CI outputs |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
 | — | [thread-spec.md](thread-spec.md) | THREAD: workflow ID, multi-hop delegation, and per-step identity proofing |
 | — | [chartthread-audit-ref-contract.md](chartthread-audit-ref-contract.md) | Signed gateway audit reference that Chartthread Admin MCP must verify |
@@ -70,6 +71,26 @@ To verify a claim:
 3. Download the run's artifacts if you need the raw pytest, OPA, CLI, or zizmor result files.
 
 See [TESTING.md](TESTING.md) for the job names, artifact names, and local commands.
+
+## Third-party skill scanners and corpora
+
+The advisory CI jobs use two public projects. Neither codebase is vendored here.
+
+**SkillTrace.** JP, *SkillTrace: behavioral and static security scanner for AI agent skills*. MIT License. https://github.com/handcraftedbygod/SkillTrace. CI pins commit `8cb29ffabf6a96c33595f4bb6d927940615f433f`.
+
+**MaliciousAgentSkillsBench.** Yi Liu, Zhihao Chen, Yanjun Zhang, Gelei Deng, Yuekang Li, Jianting Ning, and Leo Yu Zhang, *"Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild*, USENIX Security 2026. Dataset and artifact: https://github.com/protectskills/MaliciousAgentSkillsBench (MIT). Paper: https://arxiv.org/abs/2602.06547. CI pins commit `f7d28b1a9de4eb33d552529cf79d1065d765f6c3`. The publishers withhold confirmed-malicious skill bodies and redact those download URLs. This repository does not commit those samples.
+
+```bibtex
+@misc{MaliciousAgentSkillsBench,
+      title={"Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild},
+      author={Yi Liu and Zhihao Chen and Yanjun Zhang and Gelei Deng and Yuekang Li and Jianting Ning and Leo Yu Zhang},
+      year={2026},
+      eprint={2602.06547},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2602.06547},
+}
+```
 
 ## Status and conventions
 

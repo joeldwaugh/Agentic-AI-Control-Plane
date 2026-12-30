@@ -264,6 +264,104 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  skilltrace-advisory:
+    name: skilltrace-advisory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    needs: skill-detonation
+    if: always()
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up testbed
+        uses: $/.github/actions/setup-testbed
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Download skill-detonation results
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: skill-detonation-results
+          path: ci-results/skill-detonation
+
+      - name: Run SkillTrace advisory comparison
+        run: .github/scripts/run-skilltrace-advisory.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/skilltrace-advisory
+          SKILL_DETONATION_DIR: ${{ github.workspace }}/ci-results/skill-detonation
+          SKILLTRACE_SHA: "8cb29ffabf6a96c33595f4bb6d927940615f433f"
+          DO_NOT_TRACK: "1"
+          SKILLTRACE_TELEMETRY: "0"
+          SKILLTRACE_DISABLE_TELEMETRY: "1"
+
+      - name: Upload SkillTrace advisory results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skilltrace-advisory-results
+          path: ci-results/skilltrace-advisory
+          retention-days: 90
+          if-no-files-found: warn
+
+  masb-corpus:
+    name: masb-corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Decide whether this change touches skill-detonation
+        id: gate
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          should="$(.github/scripts/masb-should-run.sh)"
+          echo "run=$should" >> "$GITHUB_OUTPUT"
+
+      - name: Skip when skill-detonation code did not change
+        if: steps.gate.outputs.run != 'true'
+        run: |
+          mkdir -p ci-results/masb-corpus
+          printf '%s\n' \
+            '## masb-corpus' \
+            '' \
+            'Skipped: this pull request did not touch skill-detonation code.' \
+            'This advisory job runs on workflow_dispatch and on pull requests that touch the skill-detonation harness, fixtures, or CI scripts.' \
+            > ci-results/masb-corpus/summary.md
+          cat ci-results/masb-corpus/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up testbed
+        if: steps.gate.outputs.run == 'true'
+        uses: $/.github/actions/setup-testbed
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Run MASB corpus detonation
+        if: steps.gate.outputs.run == 'true'
+        run: .github/scripts/run-masb-corpus.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/masb-corpus
+          MASB_SHA: "f7d28b1a9de4eb33d552529cf79d1065d765f6c3"
+
+      - name: Upload MASB corpus results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: masb-corpus-results
+          path: ci-results/masb-corpus
+          retention-days: 90
+          if-no-files-found: warn
+
   ci-summary:
     name: CI summary
     runs-on: ubuntu-24.04

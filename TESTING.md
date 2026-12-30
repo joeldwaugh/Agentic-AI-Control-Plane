@@ -29,7 +29,11 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
+| skilltrace-advisory | advisory SkillTrace scan of the same four fixtures, with a side-by-side table against skill-detonation | `skilltrace-advisory-results` |
+| masb-corpus | advisory skill-detonation of a bounded MaliciousAgentSkillsBench subset fetched at CI time | `masb-corpus-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
+
+`skilltrace-advisory` and `masb-corpus` are advisory. They are not required checks. SkillTrace findings and MASB sample `FAIL` verdicts do not fail those jobs. `masb-corpus` runs on `workflow_dispatch` and on pull requests that touch skill-detonation code. How to read the advisory outputs is in [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md).
 
 CI uses Python 3.12, OPA 1.23.3, and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 
@@ -40,6 +44,8 @@ Machine-readable files in the artifacts:
 - zizmor: `zizmor.json` and `zizmor.sarif`
 - other suites: `checks.json`
 - skill-detonation: per-sample `verdict.json`, `plan.json`, `trace.jsonl`, `coverage.json`, and `samples.json`
+- skilltrace-advisory: per-sample SkillTrace JSON/Markdown/HTML reports, `comparison.json`, and `comparison.md`
+- masb-corpus: `subset.json`, `fetched.json`, per-sample `verdict.json`, and `samples.json`
 - every suite: `counts.json`
 
 ## How to run the same checks locally

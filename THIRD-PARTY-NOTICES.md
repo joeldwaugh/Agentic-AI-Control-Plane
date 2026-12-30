@@ -48,6 +48,7 @@ None. No third-party source, schema dump, or dataset is committed.
 | [libfaketime / faketime](https://github.com/wolfcw/libfaketime) | Date override for gated skill variants | GPL-2.0 | Wolfgang Hommel and contributors. Called as an external program; not vendored. |
 | [coverage.py](https://github.com/nedbat/coveragepy) | Python line coverage for skill scripts | Apache-2.0 | Ned Batchelder and coverage.py contributors |
 | [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) | Optional offline static pre-filter (`cisco-ai-skill-scanner==2.3.4`); LLM, VirusTotal, and cloud analyzers stay off | Apache-2.0 | Cisco Systems, Inc. and its affiliates. Not vendored. |
+| [SkillTrace](https://github.com/handcraftedbygod/SkillTrace) | Advisory CI scan of the skill-detonation fixtures; installed at CI time from commit `8cb29ffabf6a96c33595f4bb6d927940615f433f` | MIT | Copyright (c) 2026 JP. Not vendored. |
 
 ## Datasets
 
@@ -59,6 +60,7 @@ None. No third-party source, schema dump, or dataset is committed.
 | τ-bench / tau2-bench tasks | No | MIT | Adapter requires a `tau_bench_version` tag of v2.0.0. |
 | CISA KEV catalog | No | CC0-1.0 | [cisagov/kev-data](https://github.com/cisagov/kev-data). Blueprint cites the catalog; records are not vendored. |
 | MITRE ATLAS data | No | Apache-2.0 | [mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data). This repo cites ATLAS v2026.12 identifiers. The graph repo pins and fetches the data. |
+| [MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench) | No | MIT | Yi Liu, Zhihao Chen, Yanjun Zhang, Gelei Deng, Yuekang Li, Jianting Ning, and Leo Yu Zhang. USENIX Security 2026 paper *"Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild* ([arXiv:2602.06547](https://arxiv.org/abs/2602.06547)). CI fetches commit `f7d28b1a9de4eb33d552529cf79d1065d765f6c3` at run time. Confirmed-malicious URLs are redacted by the publishers; skill bodies are not committed here. Research use only, per the dataset README. |
 
 ## Referenced frameworks and standards
 
@@ -87,6 +89,8 @@ These works are cited. Their texts and datasets are not redistributed here.
 | IETF RFC 9334, RFC 8693, RFC 8707, RFC 8785, RFC 7515 | IETF | IETF Trust Legal Provisions | Citations; RFC 8693 token exchange; RFC 7515 compact JWS for testbed tokens; RFC 8785 names the digest canonicalization |
 | OAuth Actor Profile for Delegation; Transaction Tokens | IETF drafts | IETF Trust Legal Provisions | Nested `act` chains and per-request `txn` context in THREAD |
 | Keylime | Keylime project | Apache-2.0 | Cited as the planned TPM attestation verifier. The testbed ships a stub only and does not vendor Keylime |
+| SkillTrace | JP | MIT | Advisory behavioral scanner invoked by CI; not vendored |
+| "Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild | Yi Liu et al., USENIX Security 2026 | Paper copyright remains with the authors; dataset MIT | Citation and advisory corpus fetch; skill bodies are not redistributed |
 | ISO/IEC 42001, IEC 61508, IEC 61511, ISA/IEC 62443 | ISO / IEC / ISA | Copyrighted standards; cited, not reproduced | Citations |
 | EU AI Act Article 14 | European Union | Official journal text | Citation |
 
