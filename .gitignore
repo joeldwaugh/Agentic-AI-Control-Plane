@@ -6,3 +6,4 @@ dist/
 proofing-testbed/runs/
 ci-results/
 .tools/
+.cache-advisory/

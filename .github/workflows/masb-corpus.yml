@@ -1,0 +1,72 @@
+# Advisory only. This workflow is not part of the required CI checks.
+# It fetches MaliciousAgentSkillsBench at a pinned commit and never commits
+# third-party skill samples into this repository.
+name: masb-corpus
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "proofing-testbed/src/proofing/skilldet/**"
+      - "proofing-testbed/containers/skilldet/**"
+      - "proofing-testbed/fixtures/skills/**"
+      - "proofing-testbed/docs/skill-detonation.md"
+      - "proofing-testbed/schemas/skill-detonation-verdict.schema.json"
+      - "proofing-testbed/schemas/skill-trace-event.schema.json"
+      - ".github/scripts/run-skill-detonation.sh"
+      - ".github/scripts/run-masb-corpus.sh"
+      - ".github/scripts/select-masb-subset.py"
+      - ".github/scripts/prepare-masb-skill.py"
+      - ".github/workflows/masb-corpus.yml"
+      - "docs/skill-detonation-comparison.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: masb-corpus-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  MASB_SHA: "f7d28b1a9de4eb33d552529cf79d1065d765f6c3"
+  MASB_SEED: "20260803"
+  MASB_MALICIOUS_COUNT: "24"
+  MASB_BENIGN_COUNT: "8"
+
+jobs:
+  masb-corpus:
+    name: masb-corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install testbed
+        run: python -m pip install -e "./proofing-testbed[test]"
+
+      - name: Run MASB corpus detonation
+        run: .github/scripts/run-masb-corpus.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/masb-corpus
+          MASB_CACHE: ${{ github.workspace }}/.cache-advisory/MaliciousAgentSkillsBench
+
+      - name: Upload MASB corpus results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: masb-corpus-results
+          path: ci-results/masb-corpus
+          retention-days: 90
+          if-no-files-found: warn
