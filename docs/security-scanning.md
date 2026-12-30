@@ -114,9 +114,17 @@ root-cause mapping. Pushes to `main`, the weekly schedule, and
   are not collapsed into one repo-settings issue.
 - Labels: `security`, `severity:high` or `severity:critical`, and
   `tool:<name>`.
-- Deduped by `security-finding-fingerprint:` in the issue body.
+- Deduped by the root-cause `security-finding-fingerprint:` stored in the
+  issue body. The canonical issue is the lowest-numbered match that is open
+  or was closed by the sync. A later run does not close an issue whose
+  fingerprint is still in the current high or critical set.
+- Scorecard findings are keyed by check name, such as `Branch-Protection`,
+  so a `main` run and a pull-request run use the same fingerprint.
 - The first run after this change closes duplicate issues with the
   `duplicate` label and a comment linking the surviving issue.
+- After the `c8287d7` sync closed the original canonical issues, the `main`
+  sync reopens #16, #27, #28, #29, #30, #38, #39, and #40 and closes the
+  replacement issues as duplicates. Pull requests dry-run that repair.
 - Medium and low findings stay in Code Scanning only. A finding whose gate
   severity is medium does not get an issue, even if a code-scanning alert
   labels it high.

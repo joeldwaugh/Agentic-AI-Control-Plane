@@ -49,9 +49,14 @@ class GroupingTests(unittest.TestCase):
 
     def test_scorecard_checks_stay_separate(self):
         groups = sync.group_findings(load_findings(), fetch_osv=False)
-        self.assertIn("posture|scorecard|BranchProtectionID", groups)
-        self.assertIn("posture|scorecard|CodeReviewID", groups)
-        self.assertIn("posture|scorecard|MaintainedID", groups)
+        self.assertIn("posture|scorecard|Branch-Protection", groups)
+        self.assertIn("posture|scorecard|Code-Review", groups)
+        self.assertIn("posture|scorecard|Maintained", groups)
+        self.assertEqual(sync.scorecard_check_name("BranchProtectionID"), "Branch-Protection")
+        self.assertEqual(
+            sync.normalize_fingerprint("posture|scorecard|BranchProtectionID"),
+            "posture|scorecard|Branch-Protection",
+        )
 
     def test_dockerfile_root_is_one_issue(self):
         groups = sync.group_findings(load_findings(), fetch_osv=False)
@@ -104,6 +109,80 @@ class MigrationTests(unittest.TestCase):
         plan = sync.migration_plan(issues, groups, rows)
         row = next(item for item in plan["mapping"] if item["issue"] == 99)
         self.assertEqual(row["action"], "keep-closed-false-positive")
+
+    def test_rerun_keeps_canonical_issues_and_is_idempotent(self):
+        rows = load_findings()
+        groups = sync.group_findings(rows, fetch_osv=True)
+        issues = [
+            {
+                "number": 16,
+                "state": "open",
+                "labels": [{"name": "security"}],
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+            },
+            {
+                "number": 17,
+                "state": "closed",
+                "labels": [{"name": "security"}, {"name": "duplicate"}],
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+            },
+            {
+                "number": 27,
+                "state": "open",
+                "labels": [{"name": "security"}],
+                "body": "security-finding-fingerprint: dep|orjson@3.13.0|CVE-2026-111182\n",
+            },
+            {
+                "number": 31,
+                "state": "closed",
+                "labels": [{"name": "security"}, {"name": "duplicate"}],
+                "body": "security-finding-fingerprint: osv-scanner|GHSA-8w9h-qcf8-jg86|orjson==3.13.0|0\n",
+            },
+            {
+                "number": 38,
+                "state": "open",
+                "labels": [{"name": "security"}],
+                "body": "security-finding-fingerprint: posture|scorecard|BranchProtectionID\n",
+            },
+            {
+                "number": 54,
+                "state": "closed",
+                "labels": [{"name": "security"}, {"name": "duplicate"}],
+                "body": "security-finding-fingerprint: posture|scorecard|Branch-Protection\n",
+            },
+        ]
+        first = sync.migration_plan(issues, groups, rows)
+        second = sync.migration_plan(issues, groups, rows)
+        self.assertEqual(first["mapping"], second["mapping"])
+        by_issue = {row["issue"]: row for row in first["mapping"]}
+        self.assertEqual(by_issue[16]["action"], "keep-canonical")
+        self.assertEqual(by_issue[17]["action"], "keep-closed-duplicate")
+        self.assertEqual(by_issue[17]["canonical"], 16)
+        self.assertEqual(by_issue[27]["action"], "keep-canonical")
+        self.assertEqual(by_issue[31]["action"], "keep-closed-duplicate")
+        self.assertEqual(by_issue[31]["canonical"], 27)
+        self.assertEqual(by_issue[38]["action"], "keep-canonical")
+        self.assertEqual(by_issue[54]["action"], "keep-closed-duplicate")
+        self.assertEqual(by_issue[54]["canonical"], 38)
+        mutating = {"close-duplicate", "close-not-gate-high", "close-false-positive"}
+        self.assertFalse(any(row["action"] in mutating for row in first["mapping"]))
+        self.assertEqual(first["canonical_for_group"]["code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189"], 16)
+
+    def test_rewritten_fingerprint_is_not_closed_as_not_gate_high(self):
+        rows = load_findings()
+        groups = sync.group_findings(rows, fetch_osv=False)
+        issues = [
+            {
+                "number": 16,
+                "state": "open",
+                "labels": [{"name": "security"}],
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+            }
+        ]
+        plan = sync.migration_plan(issues, groups, rows)
+        row = next(item for item in plan["mapping"] if item["issue"] == 16)
+        self.assertEqual(row["action"], "keep-canonical")
+        self.assertNotEqual(row["action"], "close-not-gate-high")
 
 
 if __name__ == "__main__":
