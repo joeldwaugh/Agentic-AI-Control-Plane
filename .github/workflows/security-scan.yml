@@ -901,7 +901,8 @@ jobs:
       - name: Run issue-sync unit tests
         run: |
           mkdir -p ci-results/issue-sync
-          python3 .github/scripts/test_sync_security_issues.py -v | tee ci-results/issue-sync/unittest.log
+          python3 .github/scripts/test_sync_security_issues.py -v > ci-results/issue-sync/unittest.log 2>&1
+          cat ci-results/issue-sync/unittest.log
           python3 - <<'PY'
           import json, re
           from pathlib import Path
