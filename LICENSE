@@ -17,6 +17,8 @@ file.
      proofing-framework/policies/
      proofing-testbed/src/
      proofing-testbed/schemas/
+     contracts/
+     contracts.lock.json
      proofing-testbed/policies/
      proofing-testbed/scripts/
      proofing-testbed/tests/

@@ -2,7 +2,7 @@
 
 **Status:** Draft 0.3, December 27, 2026. Supersedes Draft 0.2 (December 20, 2026).
 **Companion to:** Agentic AI Control Plane Reference Architecture (DOC-0031, Draft 0.3).
-**Artifacts:** `bundle-manifest.schema.json`, `admission-record.schema.json`, `benchmark-rubric.json`, `supply-chain-checks.json`, `evidence-envelope.schema.json`, `policies/`, `examples/`.
+**Artifacts:** `bundle-manifest.schema.json`, `admission-record.schema.json`, `benchmark-rubric.json`, `supply-chain-checks.json`, [`../contracts/schemas/evidence-envelope.schema.json`](../contracts/schemas/evidence-envelope.schema.json), `policies/`, `examples/`.
 **Claim tags:** `Confirmed` (checked in a primary source or executed here), `Reported` (secondary or vendor account), `Estimate` (calculated or proposed figure), `Speculation` (design proposal not yet tested).
 
 ## 1. Purpose
@@ -345,7 +345,7 @@ ADR-WS2-002 cites 36 risks, 37 controls, and 101 fields. The current sources hav
 
 ### 11.2 Evidence envelope
 
-`evidence-envelope.schema.json` defines one record per run. `examples/evidence-envelope.example.json` shows a filled one.
+[`../contracts/schemas/evidence-envelope.schema.json`](../contracts/schemas/evidence-envelope.schema.json) defines one record per run. `examples/evidence-envelope.example.json` shows a filled one.
 
 | Block | Contents |
 |---|---|

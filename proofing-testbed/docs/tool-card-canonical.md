@@ -1,7 +1,8 @@
 # Canonical Tool Card schema
 
 **Status:** Project 10 hardening note, 29 December 2026.  
-**Canonical schema:** [`../schemas/tool-card.schema.json`](../schemas/tool-card.schema.json)  
+**Canonical schema:** [`../../contracts/schemas/tool-card.schema.json`](../../contracts/schemas/tool-card.schema.json)  
+**Runtime copy:** [`../schemas/tool-card.schema.json`](../schemas/tool-card.schema.json)  
 **Converter:** [`../src/thread_proof/tool_card.py`](../src/thread_proof/tool_card.py)
 
 This repository now treats one Tool Card shape as canonical. The Cyber Knowledge Graph repository is unchanged by this note. A follow-up pull request there should adopt the same shape.
@@ -45,11 +46,11 @@ The registry calls `to_canonical` before schema validation, so a graph authoring
 
 Do this in a follow-up pull request on `joeldwaugh/Cyber-Knowledge-Graph`. Do not mix it into the Control Plane pull request.
 
-1. **OI-01, placeholder schema namespace.** `schema/atlas-schema.yaml` still sets `id: https://atlas-kg.example/schema` and prefix `atlas: https://atlas-kg.example/schema/`. Replace both with an owned or neutral URI. Recommended value, matching this repository's schema host: `https://joelwaugh.pages.dev/schemas/cyber-knowledge-graph`. Then run `tools/gen_artifacts.py` so `generated/atlas-schema.json` and the Pydantic models pick up the new `$id`. Close OI-01 when that regeneration lands.
+1. **OI-01, placeholder schema namespace.** `schema/atlas-schema.yaml` still sets `id: https://atlas-kg.example/schema` and prefix `atlas: https://atlas-kg.example/schema/`. Replace both with the THREAD Chartthread identifiers recorded in [`../../contracts/registry.json`](../../contracts/registry.json): `https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema` and prefix `https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema/`. Then run `tools/gen_artifacts.py` so `generated/atlas-schema.json` and the Pydantic models pick up the new `$id`. Close OI-01 when that regeneration lands. Until Chartthread switches, readers accept both the legacy `.example` values and the new identifiers.
 2. **Adopt the canonical Tool Card fields on class `Tool`.** Add slots `coverage_state`, `consequence_class`, and `artifact_sha256` (or treat `definition_digest` as the same digest and emit `artifact_sha256` on export). Keep `answers`, `call_template`, `mcp_server`, and `gateway_tool_ref`.
 3. **Align status values.** Either add `revoked` to `ToolStatus`, or document that Control Plane `revoked` equals graph `retired`. Prefer adding `revoked` so a containment action does not look like a planned retirement.
 4. **Keep authoring YAML, emit canonical JSON.** `atlas-tool-card compile` can keep writing graph documents for Cosmos. Add a `--canonical` export that writes `{card, links}` objects matching `tool-card.schema.json`.
-5. **Point Tool Card `$id` at the canonical schema.** Graph-side validation of exported cards should use `https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json` or a copy generated from it.
+5. **Point Tool Card `$id` at the canonical schema.** Graph-side validation of exported cards should use `https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json` or a copy generated from [`../../contracts/schemas/tool-card.schema.json`](../../contracts/schemas/tool-card.schema.json).
 6. **Update** `docs/TOOL-CARD-AUTHORING.md` so the example includes `coverage_state`, `consequence_class`, and `artifact_sha256`, and so `status` lists `revoked` if that value is added.
 7. **Do not change OI-01 by leaving the `.example` host in generated JSON Schema.** Any leftover `atlas-kg.example` URI after regeneration means OI-01 is still open.
 

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "canonical_sources": [
+    {
+      "path": "contracts/schemas/evidence-envelope.schema.json",
+      "source_path": "proofing-testbed/schemas/evidence-envelope.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "47a912e27054f2b39ef68d8dd38753289bd9ea211cde6123bd970d8ecfc67c2e"
+    },
+    {
+      "path": "contracts/schemas/audit-ref.schema.json",
+      "source_path": "proofing-testbed/schemas/audit-ref.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "bd1ef5199c6717a5dd336ca291a518121884a2d66059237cfcb86ead4bae7182"
+    },
+    {
+      "path": "contracts/schemas/tool-card.schema.json",
+      "source_path": "proofing-testbed/schemas/tool-card.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "9dc10bf0d05792b5608043ac22334bee600c7c2f77a1ab021af09a67851864a2"
+    },
+    {
+      "path": "contracts/schemas/promotion-manifest.schema.json",
+      "source_path": "proofing-testbed/schemas/promotion-manifest.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "b697912f7be230696d51eb8c1a79370f90afe6be5303bed6aeb93fb35b1c27cd"
+    },
+    {
+      "path": "contracts/schemas/gateway-audit-event.schema.json",
+      "source_repo": "joeldwaugh/Guardloom",
+      "source_path": "schemas/gateway-audit-event.schema.json",
+      "source_commit": "1227ac4c9245573ca908fe364b2815fad85d01d5",
+      "source_sha256": "1aba89c7947b41c653bcfc21bbc657afa782b444b3f96d529d205478f006dcd6",
+      "sha256": "38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e",
+      "notes": "Canonical copy rewrites only $id to the THREAD common identifier. Guardloom switches to a pinned copy in a later pull request."
+    }
+  ],
+  "copies": [
+    {
+      "path": "proofing-testbed/schemas/evidence-envelope.schema.json",
+      "source_path": "contracts/schemas/evidence-envelope.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "47a912e27054f2b39ef68d8dd38753289bd9ea211cde6123bd970d8ecfc67c2e"
+    },
+    {
+      "path": "proofing-testbed/schemas/audit-ref.schema.json",
+      "source_path": "contracts/schemas/audit-ref.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "bd1ef5199c6717a5dd336ca291a518121884a2d66059237cfcb86ead4bae7182"
+    },
+    {
+      "path": "proofing-testbed/schemas/tool-card.schema.json",
+      "source_path": "contracts/schemas/tool-card.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "9dc10bf0d05792b5608043ac22334bee600c7c2f77a1ab021af09a67851864a2"
+    },
+    {
+      "path": "proofing-testbed/schemas/promotion-manifest.schema.json",
+      "source_path": "contracts/schemas/promotion-manifest.schema.json",
+      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
+      "sha256": "b697912f7be230696d51eb8c1a79370f90afe6be5303bed6aeb93fb35b1c27cd"
+    }
+  ]
+}

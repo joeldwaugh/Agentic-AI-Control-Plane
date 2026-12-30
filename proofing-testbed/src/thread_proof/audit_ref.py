@@ -10,6 +10,7 @@ from __future__ import annotations
 import time
 import uuid
 
+from thread_proof.schema_ids import schema_id_accepted
 from thread_proof.signing import (SigningError, generate_ed25519, key_id_for, sign_ed25519,
                               verify_ed25519)
 from thread_proof.thread import valid_workflow_id
@@ -105,5 +106,8 @@ def verify_audit_ref(ref: dict | None, public_pem: bytes | str, *,
             raise AuditRefError("audit reference argument hash mismatch")
     if ref.get("decision") not in {"allow", "deny", "needs_approval", "escalate"}:
         raise AuditRefError("audit reference decision is not recognised")
+    schema_id = ref.get("schema")
+    if schema_id is not None and not schema_id_accepted(schema_id, SCHEMA_ID):
+        raise AuditRefError("audit reference schema identifier is not recognised")
     return {"verified": True, "audit_id": ref["audit_id"],
             "workflow_id": ref["gen_ai.run.id"], "approver": ref.get("approver", "")}
