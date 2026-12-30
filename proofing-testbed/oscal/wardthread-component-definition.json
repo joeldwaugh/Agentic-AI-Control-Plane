@@ -1,0 +1,87 @@
+{
+  "component-definition": {
+    "uuid": "cf0f9085-daa6-5151-8278-14c9180a9dbf",
+    "metadata": {
+      "title": "Wardthread Agentic AI Control Plane",
+      "last-modified": "2026-12-30T00:00:00Z",
+      "version": "0.3.0",
+      "oscal-version": "1.2.1",
+      "remarks": "Hand-authored component definition for Wardthread. Proofthread evidence supports an assessor's judgment; it does not replace it. Coverage of NIST SP 800-53 is partial."
+    },
+    "components": [
+      {
+        "uuid": "e01f737f-317a-5e5b-9b75-188b901e9ad4",
+        "type": "software",
+        "title": "Wardthread gateway and Proofthread testbed",
+        "description": "Reference control-plane gateway that authorizes agent tool calls, stamps THREAD workflow IDs, and emits signed gateway audit references. Proofthread is the proofing framework and testbed in this repository.",
+        "purpose": "Enforce tool-call policy, record signed audit evidence, and export OSCAL assessment results for a reviewer.",
+        "props": [
+          {
+            "name": "coverage",
+            "ns": "https://joelwaugh.pages.dev/ns/proofthread",
+            "value": "partial"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "552f8f45-9ca8-55ec-9308-93c34de8c5de",
+            "source": "https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "Partial implementation statements for controls that Proofthread can observe. These statements are not an authorization decision.",
+            "implemented-requirements": [
+              {
+                "uuid": "2d743743-337e-54de-a402-5d9f07e9c106",
+                "control-id": "ac-3",
+                "description": "The gateway denies tool calls that are outside the approved Tool Card or exposed-tool set. Limit: gateway-routed calls only."
+              },
+              {
+                "uuid": "4e9a813c-e057-5725-8f0e-597d6f9ff5dc",
+                "control-id": "ac-6",
+                "description": "Active Tool Cards declare a scope that is compared with granted identity scopes. Limit: declared scope versus granted scopes, not every runtime call."
+              },
+              {
+                "uuid": "0ad41621-7206-510c-ba73-1928829580cb",
+                "control-id": "ac-6.9",
+                "description": "Privileged or denied high-consequence gateway calls carry a signed audit reference. Limit: gateway-routed calls only."
+              },
+              {
+                "uuid": "5f0514de-ecd6-56fa-821a-57ce134fcd4f",
+                "control-id": "au-3",
+                "description": "Signed gateway audit records include action, issued_at, and decision. Limit: gateway-routed calls only."
+              },
+              {
+                "uuid": "8a6bc842-40ea-58de-bc36-28d6561f1ba8",
+                "control-id": "au-9.3",
+                "description": "Audit references are Ed25519-signed. Export verifies signatures and fails closed."
+              },
+              {
+                "uuid": "62e33875-ee1b-5924-b906-b460b822994f",
+                "control-id": "cm-7.5",
+                "description": "Only admitted active Tool Cards enter routing. Candidate and revoked cards are not approved software."
+              },
+              {
+                "uuid": "200cec1d-cadb-595c-ab85-281b0be91792",
+                "control-id": "cm-8",
+                "description": "The Tool Card registry can be exported with stable card identifiers. Limit: Tool Card inventory, not a full system inventory."
+              },
+              {
+                "uuid": "6824f810-f08d-5523-a25d-ffef4103a658",
+                "control-id": "sa-11",
+                "description": "CI stores test and gate results as artifacts for the run. Limit: stored results, not an independent assessment."
+              },
+              {
+                "uuid": "ae92708e-8c4f-534d-b9e4-051b9e290cd7",
+                "control-id": "cm-4.2",
+                "description": "Post-change CI runs the release gate and regression suites. Limit: this repository's CI, not a full control assessment."
+              },
+              {
+                "uuid": "706834b6-6aa8-5d46-8bf9-2669cc712e17",
+                "control-id": "sc-44",
+                "description": "Skill detonation runs a skill in a disposable container with tracing. Limit: shows capability exists, not that a skill is safe."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

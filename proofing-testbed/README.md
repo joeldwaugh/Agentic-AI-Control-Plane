@@ -64,6 +64,8 @@ proofing registry
 | `discover` | Read-only discovery from OpenAPI, JSON Schema, SIEM exports, or local MCP manifests. Emits `status: candidate` cards only. |
 | `registry` | Lists tool cards and the active routing set. |
 | `skilldet` | Detonates one agent skill in a disposable container and writes a plan, trace, coverage report, and verdict. See [docs/skill-detonation.md](docs/skill-detonation.md). |
+| `export-oscal` | Optional. Reads existing CI, skill-detonation, signed gateway audit, and Tool Card artifacts and writes OSCAL documents. Needs `.[oscal]`. See [docs/oscal-evidence.md](../docs/oscal-evidence.md). |
+| `ciso-push` | Optional. Pushes the internal result set to CISO Assistant over its REST API. |
 
 ### Release gate
 

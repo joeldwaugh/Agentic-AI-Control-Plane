@@ -61,6 +61,7 @@ file.
      proofing-testbed/bootstrap/README.md
      proofing-testbed/blueprints/*.md
      proofing-testbed/docs/
+     docs/oscal-evidence.md
      THIRD-PARTY-NOTICES.md
      thread-spec.md
      chartthread-audit-ref-contract.md

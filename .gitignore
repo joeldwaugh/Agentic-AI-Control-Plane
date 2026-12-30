@@ -6,4 +6,6 @@ dist/
 proofing-testbed/runs/
 ci-results/
 .tools/
+.oscal-cache/
+proofing-testbed/.oscal-cache/
 .cache-advisory/

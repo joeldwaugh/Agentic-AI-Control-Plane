@@ -246,6 +246,38 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--path")
     r.set_defaults(fn=cmd_registry)
 
+    ox = sub.add_parser("export-oscal", help="export OSCAL evidence from existing artifacts")
+    ox.add_argument("--out", required=True)
+    ox.add_argument("--ci-results", help="directory of CI result artifacts")
+    ox.add_argument("--skilldet", help="directory of skill-detonation results")
+    ox.add_argument("--audit-records", help="JSON or JSONL of gateway audit records or events")
+    ox.add_argument("--public-key", help="Ed25519 public key PEM for audit-record verification")
+    ox.add_argument("--registry", help="Tool Card registry path")
+    ox.add_argument("--mapping", help="mapping YAML; defaults to the bundled file")
+    ox.add_argument("--catalog", help="local NIST catalog JSON; otherwise fetch the pinned commit")
+    ox.add_argument("--catalog-cache", help="directory for the fetched NIST catalog")
+    ox.add_argument("--plan", help="user-supplied assessment-plan JSON")
+    ox.add_argument("--ssp-href", help="SSP link for the assessment-plan stub")
+    ox.add_argument("--ci-run-url", help="GitHub Actions run URL to place in back-matter")
+    ox.add_argument("--collected-at", help="RFC 3339 timestamp for deterministic output")
+    ox.add_argument("--inconclusive-as-not-satisfied", action="store_true",
+                    help="emit not-satisfied findings for INCONCLUSIVE and DORMANT_CODE")
+    ox.add_argument("--collect-runtime", action="store_true",
+                    help="if no audit records are supplied, collect one signed gateway window")
+    ox.add_argument("--bundle", help="bundle manifest used for Tool Card scope comparison")
+    ox.set_defaults(fn=cmd_export_oscal)
+
+    cp = sub.add_parser("ciso-push", help="push Proofthread results to CISO Assistant over REST")
+    cp.add_argument("--results", required=True, help="internal-results.json from export-oscal")
+    cp.add_argument("--url", required=True, help="CISO Assistant base URL")
+    cp.add_argument("--token", required=True, help="Personal Access Token")
+    cp.add_argument("--folder", required=True, help="CISO Assistant folder UUID")
+    cp.add_argument("--assessment", help="compliance assessment UUID")
+    cp.add_argument("--ci-run-url")
+    cp.add_argument("--insecure", action="store_true",
+                    help="skip TLS verification; only for a local compose instance with an internal CA")
+    cp.set_defaults(fn=cmd_ciso_push)
+
     sd = sub.add_parser("skilldet", help="dynamic skill-detonation test")
     sd_sub = sd.add_subparsers(dest="skilldet_cmd", required=True)
     run = sd_sub.add_parser("run", help="detonate one skill")
@@ -260,6 +292,42 @@ def build_parser() -> argparse.ArgumentParser:
     plan.add_argument("--out", required=True)
     plan.set_defaults(fn=cmd_skilldet_plan)
     return p
+
+
+def cmd_export_oscal(a):
+    from proofing.oscal_export import export_oscal
+    result = export_oscal(
+        out_dir=Path(a.out),
+        ci_results=Path(a.ci_results) if a.ci_results else None,
+        skilldet=Path(a.skilldet) if a.skilldet else None,
+        audit_records=Path(a.audit_records) if a.audit_records else None,
+        public_key=Path(a.public_key) if a.public_key else None,
+        registry=Path(a.registry) if a.registry else None,
+        mapping_file=Path(a.mapping) if a.mapping else None,
+        catalog=Path(a.catalog) if a.catalog else None,
+        catalog_cache=Path(a.catalog_cache) if a.catalog_cache else None,
+        plan=Path(a.plan) if a.plan else None,
+        ssp_href=a.ssp_href,
+        ci_run_url=a.ci_run_url,
+        collected_at=a.collected_at,
+        inconclusive_as_finding=a.inconclusive_as_not_satisfied,
+        collect_runtime=a.collect_runtime,
+        bundle=Path(a.bundle) if a.bundle else None,
+    )
+    _print(result)
+    return 0
+
+
+def cmd_ciso_push(a):
+    from proofing.ciso_assistant import CisoAssistantClient, push_internal_results
+    from proofing.util import load
+    internal = load(a.results)
+    client = CisoAssistantClient(a.url, a.token, verify_tls=not a.insecure)
+    _print(push_internal_results(
+        client, internal, folder_id=a.folder, assessment_id=a.assessment,
+        ci_run_url=a.ci_run_url,
+    ))
+    return 0
 
 
 def cmd_skilldet_run(a):

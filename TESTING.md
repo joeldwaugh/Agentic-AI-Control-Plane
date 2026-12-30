@@ -29,7 +29,10 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
+| oscal-export | optional OSCAL export of this run's artifacts, validated with trestle | `oscal-export-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
+
+`oscal-export` is not a required check and is not part of the CI summary job. The optional `CISO Assistant integration` workflow runs only when started by hand.
 
 Two extra workflows are advisory. They are not required checks, and they do not change the `skill-detonation` job.
 
@@ -49,6 +52,7 @@ Machine-readable files in the artifacts:
 - zizmor: `zizmor.json` and `zizmor.sarif`
 - other suites: `checks.json`
 - skill-detonation: per-sample `verdict.json`, `plan.json`, `trace.jsonl`, `coverage.json`, and `samples.json`
+- oscal-export: `oscal/assessment-results.json`, `oscal/assessment-plan.json`, `oscal/wardthread-component-definition.json`, and `oscal/internal-results.json`
 - every suite: `counts.json`
 
 ## How to run the same checks locally

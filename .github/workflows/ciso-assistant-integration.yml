@@ -1,0 +1,131 @@
+name: CISO Assistant integration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CISO_ASSISTANT_VERSION: "v4.5.1"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  ciso-assistant-integration:
+    name: CISO Assistant integration
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install testbed
+        run: python -m pip install -e "./proofing-testbed[oscal]"
+
+      - name: Fetch official CISO Assistant compose at the pinned tag
+        run: |
+          mkdir -p "$RUNNER_TEMP/ciso"
+          curl -fsSL -o "$RUNNER_TEMP/ciso/docker-compose.yml" \
+            "https://raw.githubusercontent.com/intuitem/ciso-assistant-community/${CISO_ASSISTANT_VERSION}/docker-compose.yml"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          path = Path(os.environ["RUNNER_TEMP"]) / "ciso" / "docker-compose.yml"
+          text = path.read_text(encoding="utf-8")
+          version = os.environ["CISO_ASSISTANT_VERSION"]
+          text = text.replace(
+              "ghcr.io/intuitem/ciso-assistant-community/backend:latest",
+              f"ghcr.io/intuitem/ciso-assistant-community/backend:{version}",
+          )
+          text = text.replace(
+              "ghcr.io/intuitem/ciso-assistant-community/frontend:latest",
+              f"ghcr.io/intuitem/ciso-assistant-community/frontend:{version}",
+          )
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Start CISO Assistant community
+        working-directory: ${{ runner.temp }}/ciso
+        run: |
+          mkdir -p db
+          sudo chown -R 1001:1001 db
+          docker compose -f docker-compose.yml pull
+          docker compose -f docker-compose.yml up -d
+          for i in $(seq 1 60); do
+            if docker compose -f docker-compose.yml exec -T backend python3 -c \
+              "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/', timeout=5)"; then
+              echo "backend ready"
+              exit 0
+            fi
+            sleep 10
+          done
+          docker compose -f docker-compose.yml logs --tail=80 backend
+          exit 1
+
+      - name: Bootstrap a local user and PAT
+        working-directory: ${{ runner.temp }}/ciso
+        run: |
+          docker compose -f docker-compose.yml exec -T backend python manage.py shell -c '
+          from datetime import timedelta
+          from django.contrib.auth import get_user_model
+          from knox.models import AuthToken
+          from iam.models import PersonalAccessToken
+          User = get_user_model()
+          user, created = User.objects.get_or_create(
+              email="proofthread-ci@example.invalid",
+              defaults={"is_superuser": True, "is_staff": True, "can_use_pat": True},
+          )
+          user.is_superuser = True
+          user.is_staff = True
+          user.can_use_pat = True
+          user.set_password("local-ci-only")
+          user.save()
+          instance, token = AuthToken.objects.create(user=user, expiry=timedelta(days=1))
+          PersonalAccessToken.objects.create(auth_token=instance, name="proofthread-ci")
+          open("/tmp/pat.txt", "w").write(token)
+          print("pat written")
+          '
+          docker compose -f docker-compose.yml exec -T backend cat /tmp/pat.txt > "$RUNNER_TEMP/ciso/pat.txt"
+
+      - name: Push a sample evidence window
+        env:
+          CISO_URL: https://localhost:8443
+          PYTHONPATH: ${{ github.workspace }}/proofing-testbed/src
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python3 -m proofing export-oscal --out /tmp/oscal --collect-runtime \
+            --ci-run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          FOLDER=$(python3 - <<'PY'
+          import json, os, ssl, urllib.request
+          token = open(os.environ["RUNNER_TEMP"] + "/ciso/pat.txt").read().strip()
+          ctx = ssl._create_unverified_context()
+          req = urllib.request.Request(
+              "https://localhost:8443/api/folders/",
+              headers={"Authorization": f"Token {token}", "Accept": "application/json"},
+          )
+          with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
+              payload = json.loads(resp.read())
+          rows = payload["results"] if isinstance(payload, dict) else payload
+          print(rows[0]["id"])
+          PY
+          )
+          python3 -m proofing ciso-push \
+            --results /tmp/oscal/internal-results.json \
+            --url "$CISO_URL" \
+            --token "$(cat "$RUNNER_TEMP/ciso/pat.txt")" \
+            --folder "$FOLDER" \
+            --insecure \
+            --ci-run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      - name: Stop CISO Assistant
+        if: always()
+        working-directory: ${{ runner.temp }}/ciso
+        run: docker compose -f docker-compose.yml down -v || true
