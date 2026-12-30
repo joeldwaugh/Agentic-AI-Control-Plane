@@ -1,8 +1,9 @@
 # Security scanning
 
 This repository scans every pull request and every push to `main`. A weekly
-schedule repeats the same ingest scans and adds a full-history secret scan
-plus OpenSSF Scorecard.
+schedule repeats the same ingest scans and adds a full-history secret scan.
+OpenSSF Scorecard runs on pull requests, pushes to `main`, the weekly
+schedule, and `workflow_dispatch`.
 
 The aggregating check is **security-scan summary**. It is not a required
 check yet. Ruleset 30851550 is unchanged.
@@ -23,6 +24,14 @@ when the tool can emit SARIF. Each tool also stores its raw report as a
 
 A baseline entry is allowed only after triage, and each entry has a one-line
 justification. Rules are never disabled globally.
+
+GitHub code scanning ignores SARIF `suppressions`, so a baselined Trivy
+result left in the uploaded SARIF can still fail the GitHub Advanced
+Security check. Dependabot PR #14 failed that way on `DS-0002` while the
+repository Trivy job passed. The Trivy job therefore uploads a filtered
+SARIF copy with baseline matches removed. The unfiltered SARIF stays in the
+`trivy-results` artifact. The same baseline file remains the source of
+truth for both gates.
 
 ## Path exclusions
 
@@ -54,7 +63,7 @@ Benign fixtures stay in scope.
 | [gitleaks](https://github.com/gitleaks/gitleaks) | MIT | Secrets in the PR diff or current tree; weekly full history | Any remaining secret hit | None |
 | [Trivy](https://github.com/aquasecurity/trivy) via `aquasecurity/trivy-action` | Apache-2.0 | Filesystem vulns/secrets and Dockerfile/compose/IaC misconfig | New high/critical and secrets | Medium and low |
 | [hadolint](https://github.com/hadolint/hadolint) | GPL-3.0 | Dockerfile best-practice issues | New high/critical | Warnings and info |
-| [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; weekly SARIF only | All Scorecard findings |
+| [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; SARIF only | All Scorecard findings |
 | [Dependabot](https://docs.github.com/en/code-security/dependabot) | GitHub service | Weekly version updates for pip, Actions, and Docker | Not a CI gate | Update PRs |
 
 Python dependencies are version ranges in `proofing-testbed/pyproject.toml`.
@@ -75,6 +84,54 @@ module. The optional OSCAL exporter calls trestle `oscal_serialize_json()`,
 and trestle uses `orjson.dumps()` for that output. Do not pin around the
 advisory without an upstream fix or a trestle change.
 
+## GitHub Issues for high and critical findings
+
+The repository owner tracks work in GitHub Issues. The `findings-to-issues`
+job reads the security-scan artifacts and, when the API allows it, open
+code-scanning alerts. Pull requests dry-run the fingerprint list. Pushes to
+`main`, the weekly schedule, and `workflow_dispatch` create, update, close,
+or reopen issues.
+
+- One issue per HIGH or CRITICAL finding, including baseline items such as
+  the `orjson==3.13.0` advisories, the skilldet `0o777` chmod, and
+  `Dockerfile.sink` running as root.
+- Labels: `security`, `severity:high` or `severity:critical`, and
+  `tool:<name>`.
+- Deduped by `security-finding-fingerprint:` in the issue body.
+- If the finding disappears from a main-branch scan, the job comments and
+  closes the issue.
+- If the finding returns, the job reopens the issue.
+- Medium and low findings stay in Code Scanning only.
+
+### Dismissing a false positive
+
+The gitleaks `a.token` hit in `proofing-testbed/src/proofing/cli.py:325` is
+a false positive. To dismiss a finding:
+
+1. Add the `false-positive` label to the issue.
+2. Close the issue with a comment that states the reason.
+
+The sync job will not reopen an issue that is closed and labeled
+`false-positive`. Do not disable the scanner rule.
+
+## Language coverage guard
+
+The `language-coverage` job detects languages and package manifests from
+file extensions, well-known manifest names, and the GitHub linguist
+`repos/languages` API. It compares that set to
+[`security/language-coverage.yml`](../security/language-coverage.yml).
+
+If a new language or manifest appears without an entry, the job fails and
+says which scanners to add. It also opens or updates one
+`security-coverage` issue.
+
+Today the map covers Python, GitHub Actions, Dockerfiles, Docker Compose,
+Open Policy Agent, Cedar, Shell, and Makefile. Rego and Cedar are noted as
+out of CodeQL scope. A fixture under
+`security/fixtures/language-coverage/uncovered-rust/` proves that adding a
+`Cargo.toml` and `.rs` file trips the guard. That fixture is ignored by the
+live repository scan.
+
 ## How to triage
 
 1. Open the **security-scan summary** job for the commit and download the
@@ -90,7 +147,8 @@ advisory without an upstream fix or a trestle change.
 ## Repo-specific notes for copying this pattern
 
 - Languages in this repo are Python, GitHub Actions YAML, Dockerfile,
-  Compose, Rego, and Cedar. CodeQL covers Python and Actions only.
+  Compose, Rego, Cedar, Shell, and Makefile. CodeQL covers Python and
+  Actions only. The coverage map records the rest.
 - There is no `requirements.txt` or lockfile. Dependency scans must resolve
   extras first.
 - The `[oscal]` extra is optional and is installed by the `oscal-export` CI
@@ -105,7 +163,9 @@ advisory without an upstream fix or a trestle change.
 # After installing the pinned tools:
 .github/scripts/install-gitleaks.sh .tools
 .tools/gitleaks detect --source . --config .gitleaks.toml --redact
-python3 -m pip install 'bandit[sarif]==1.9.4' 'semgrep==1.190.0' 'pip-audit==2.10.1'
+python3 -m pip install 'bandit[sarif]==1.9.4' 'semgrep==1.190.0' 'pip-audit==2.10.1' 'pyyaml==6.0.3'
+python3 .github/scripts/check-language-coverage.py --root . --map security/language-coverage.yml
+python3 .github/scripts/test-language-coverage.py
 ```
 
 Local runs help you debug. They do not replace a CI run when you publish a
