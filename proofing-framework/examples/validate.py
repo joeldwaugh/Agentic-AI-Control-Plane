@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
+REPO = ROOT.parent
 
 
 def load(p):
@@ -18,7 +19,9 @@ def load(p):
 
 def main():
     bundle = Draft202012Validator(load(ROOT / "bundle-manifest.schema.json"))
-    envelope = Draft202012Validator(load(ROOT / "evidence-envelope.schema.json"))
+    envelope = Draft202012Validator(
+        load(REPO / "contracts" / "schemas" / "evidence-envelope.schema.json")
+    )
     admission = Draft202012Validator(load(ROOT / "admission-record.schema.json"))
     Draft202012Validator.check_schema(bundle.schema)
     Draft202012Validator.check_schema(envelope.schema)

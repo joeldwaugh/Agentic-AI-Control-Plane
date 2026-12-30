@@ -1,0 +1,51 @@
+{
+  "baggage_mismatch": false,
+  "destination": "inventory.internal.lab",
+  "gateway_audit_ref": {
+    "action": "inventory.read",
+    "approver": "",
+    "arguments_sha256": "9377943a10a444e427c017e37b199bc086fca6b0768418c4883a2ae1c0e3b8bc",
+    "audit_id": "aud-allow-inventory",
+    "decision": "allow",
+    "expires_at": 1801490701,
+    "gen_ai.run.id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "issued_at": 1801490401,
+    "issuer": "wardthread-gateway",
+    "key_id": "ed25519:ebcba7fc9861c567",
+    "rule_id": "within_scope",
+    "schema": "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json",
+    "signature": "pJ+NVCdVcx6WGaANEm5bQ9kzDGu3Laf2ve4Jv+3ffWd0FqRTIGCPUYQt7z2qjjHtos25mqTqDPOjj0th2kS8Bg=="
+  },
+  "kind": "authorization",
+  "ocsf": {
+    "ai_agent": {
+      "uid": "agent:inventory"
+    },
+    "class_uid": 3003,
+    "decision": "allow",
+    "metadata": {
+      "version": "1.9.0"
+    },
+    "rule_id": "within_scope",
+    "unmapped": {
+      "gen_ai.run.id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "otel": {
+    "gen_ai.agent.id": "agent:inventory",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.run.id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "gen_ai.tool.call.id": "call-inventory-1",
+    "gen_ai.tool.name": "inventory.read",
+    "thread.correlation.quality": "bound"
+  },
+  "sampled": false,
+  "seq": 0,
+  "source": "gateway",
+  "span_id": "bbbbbbbbbbbbbbbb",
+  "span_name": "execute_tool",
+  "src_host": "agent-host-01",
+  "thread_profile": "production",
+  "trace_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

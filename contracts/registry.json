@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "compatibility_period": true,
+  "notes": "Every current and legacy schema identifier maps to one owner component and file. Readers accept both old and new values during the compatibility period. New output uses the canonical identifier. Signed records are never rewritten.",
+  "identifiers": [
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/admission-record.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/admission-record.schema.json",
+      "owner": "thread-architecture",
+      "file": "proofing-testbed/schemas/admission-record.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json",
+      "owner": "thread-architecture",
+      "file": "contracts/schemas/audit-ref.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/bundle-manifest.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/bundle-manifest.schema.json",
+      "owner": "thread-architecture",
+      "file": "proofing-testbed/schemas/bundle-manifest.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/evidence-envelope.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/evidence-envelope.schema.json",
+      "owner": "thread-architecture",
+      "file": "contracts/schemas/evidence-envelope.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/promotion-manifest.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/promotion-manifest.schema.json",
+      "owner": "thread-architecture",
+      "file": "contracts/schemas/promotion-manifest.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-detonation-verdict.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-detonation-verdict.schema.json",
+      "owner": "thread-architecture",
+      "file": "proofing-testbed/schemas/skill-detonation-verdict.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-trace-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-trace-event.schema.json",
+      "owner": "thread-architecture",
+      "file": "proofing-testbed/schemas/skill-trace-event.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json",
+      "owner": "thread-architecture",
+      "file": "contracts/schemas/tool-card.schema.json",
+      "legacy": false,
+      "pending_in_consumers": false
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json",
+      "owner": "thread-architecture",
+      "file": "contracts/schemas/gateway-audit-event.schema.json",
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://github.com/joeldwaugh/Guardloom/schemas/gateway-audit-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json",
+      "owner": "thread-architecture",
+      "file": "contracts/schemas/gateway-audit-event.schema.json",
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://github.com/joeldwaugh/Guardloom/schemas/engagement-manifest.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/engagement-manifest.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/engagement-manifest.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/engagement-manifest.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://github.com/joeldwaugh/Guardloom/schemas/host-network-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/host-network-event.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/host-network-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/host-network-event.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://github.com/joeldwaugh/Guardloom/schemas/otel-span.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/otel-span.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/otel-span.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/otel-span.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://github.com/joeldwaugh/Guardloom/schemas/bypass-finding.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/bypass-finding.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/bypass-finding.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/bypass-finding.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://github.com/joeldwaugh/Guardloom/schemas/decoy-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/decoy-event.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/decoy-event.schema.json",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/decoy-event.schema.json",
+      "owner": "thread-loom",
+      "file": null,
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Guardloom"]
+    },
+    {
+      "id": "https://atlas-kg.example/schema",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema",
+      "owner": "thread-chart",
+      "file": null,
+      "legacy": true,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Cyber-Knowledge-Graph"]
+    },
+    {
+      "id": "https://atlas-kg.example/schema/",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema/",
+      "owner": "thread-chart",
+      "file": null,
+      "legacy": true,
+      "kind": "prefix",
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Cyber-Knowledge-Graph"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema",
+      "owner": "thread-chart",
+      "file": null,
+      "legacy": false,
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Cyber-Knowledge-Graph"]
+    },
+    {
+      "id": "https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema/",
+      "canonical_id": "https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema/",
+      "owner": "thread-chart",
+      "file": null,
+      "legacy": false,
+      "kind": "prefix",
+      "pending_in_consumers": true,
+      "pending_repos": ["joeldwaugh/Cyber-Knowledge-Graph"]
+    }
+  ]
+}

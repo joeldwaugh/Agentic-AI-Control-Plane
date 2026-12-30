@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/promotion-manifest.schema.json",
+  "title": "Policy-consumed graph promotion manifest",
+  "description": "Human-approval record for a policy-consumed graph change. graph-approve verifies an Ed25519 or Sigstore signature and binds the approver identity. The proposer cannot approve.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "lane",
+    "status",
+    "requires_human_approval",
+    "applied",
+    "base_snapshot_id",
+    "base_snapshot_sha256",
+    "rollback_snapshot_sha256",
+    "base_policy_facts_sha256",
+    "candidate_policy_facts_sha256",
+    "provenance",
+    "diff",
+    "holdout_regression_report",
+    "poisoning_checks",
+    "manifest_sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": { "type": "string", "minLength": 1 },
+    "lane": { "const": "policy_consumed" },
+    "status": { "type": "string", "minLength": 1 },
+    "requires_human_approval": { "const": true },
+    "applied": { "type": "boolean" },
+    "base_snapshot_id": { "type": "string", "minLength": 1 },
+    "base_snapshot_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "rollback_snapshot_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "base_policy_facts_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "candidate_policy_facts_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "provenance": { "type": "object" },
+    "diff": { "type": "array" },
+    "holdout_regression_report": { "type": "object" },
+    "poisoning_checks": { "type": "object" },
+    "manifest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "signature": {
+      "description": "Cryptographic signature over the manifest hash. status pending until graph-approve verifies it.",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "status": { "type": "string" },
+        "algorithm": { "type": ["string", "null"] },
+        "key_id": { "type": ["string", "null"] },
+        "value": { "type": ["string", "null"] },
+        "identity": { "type": "object" },
+        "bundle": {},
+        "note": { "type": "string" }
+      }
+    },
+    "approver_identity": {
+      "description": "Authenticated approver identity. subject must match the named human approver.",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "status": { "type": "string" },
+        "subject": { "type": ["string", "null"] },
+        "issuer": { "type": ["string", "null"] },
+        "authenticated": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

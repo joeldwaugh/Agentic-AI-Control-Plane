@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Keep proofing-framework copies aligned with proofing-testbed/schemas.
 
-proofing-testbed/schemas/ is the source for Proofthread runtime data. Shared
-Draft 0.3 files are generated into proofing-framework/ so the specification
-examples can still load adjacent copies. This script fails when those copies
-drift.
+Shared Draft 0.3 files that still live beside the framework examples are
+generated into proofing-framework/. The evidence envelope is loaded from
+contracts/schemas/. This script fails when a generated copy drifts or when
+the framework still holds a duplicate envelope schema.
 """
 from __future__ import annotations
 
@@ -17,7 +17,6 @@ SHARED_FILES = (
     "admission-record.schema.json",
     "benchmark-rubric.json",
     "bundle-manifest.schema.json",
-    "evidence-envelope.schema.json",
     "supply-chain-checks.json",
 )
 
@@ -27,6 +26,10 @@ PROOFTHREAD_ONLY = (
     "skill-detonation-verdict.schema.json",
     "skill-trace-event.schema.json",
     "tool-card.schema.json",
+)
+
+CANONICAL_CONTRACTS = (
+    "evidence-envelope.schema.json",
 )
 
 
@@ -68,6 +71,19 @@ def mismatches(root: Path) -> list[str]:
             problems.append(
                 f"{leaked.relative_to(root)} is Proofthread-only runtime data and "
                 "must stay in proofing-testbed/schemas/"
+            )
+    for name in CANONICAL_CONTRACTS:
+        canonical = root / "contracts" / "schemas" / name
+        runtime = src / name
+        if not canonical.is_file():
+            problems.append(f"missing canonical contract {canonical.relative_to(root)}")
+        if not runtime.is_file():
+            problems.append(f"missing runtime copy {runtime.relative_to(root)}")
+        leaked = dst / name
+        if leaked.exists():
+            problems.append(
+                f"{leaked.relative_to(root)} is a duplicate of the canonical "
+                f"contract contracts/schemas/{name}"
             )
     return problems
 

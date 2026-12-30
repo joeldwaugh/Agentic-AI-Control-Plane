@@ -47,8 +47,12 @@ def test_drift_check_catches_deliberate_mismatch(tmp_path):
     dst = root / "proofing-framework"
     shutil.copytree(REPO / "proofing-testbed" / "schemas", src)
     dst.mkdir(parents=True)
+    contracts = root / "contracts" / "schemas"
+    contracts.mkdir(parents=True)
     for name in sync.SHARED_FILES:
         shutil.copyfile(src / name, dst / name)
+    for name in sync.CANONICAL_CONTRACTS:
+        shutil.copyfile(src / name, contracts / name)
 
     assert sync.mismatches(root) == []
 

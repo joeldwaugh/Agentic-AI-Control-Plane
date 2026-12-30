@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json",
+  "title": "Wardthread gateway audit event (Guardloom ingest fixture)",
+  "description": "Shape follows Wardthread proofing-testbed gateway events at Agentic-AI-Control-Plane bdb4739: authorization kind, OTel attributes with gen_ai.run.id, OCSF unmapped run ID, and a signed gateway_audit_ref. Current Control Plane code lives at proofing-testbed/src/thread_proof/, with proofing aliases.",
+  "type": "object",
+  "required": ["kind", "source", "trace_id", "span_id", "gateway_audit_ref"],
+  "properties": {
+    "kind": { "type": "string" },
+    "seq": { "type": "integer" },
+    "source": { "type": "string" },
+    "sampled": { "type": "boolean" },
+    "trace_id": { "type": "string" },
+    "span_id": { "type": "string" },
+    "span_name": { "type": "string" },
+    "workflow_id": { "type": ["string", "null"] },
+    "thread_profile": { "type": "string" },
+    "baggage_mismatch": { "type": "boolean" },
+    "src_host": { "type": ["string", "null"] },
+    "destination": { "type": ["string", "null"] },
+    "otel": { "type": "object" },
+    "ocsf": { "type": "object" },
+    "gateway_audit_ref": {
+      "type": "object",
+      "required": [
+        "audit_id",
+        "gen_ai.run.id",
+        "decision",
+        "issued_at",
+        "expires_at",
+        "issuer",
+        "signature"
+      ],
+      "properties": {
+        "schema": { "type": "string" },
+        "audit_id": { "type": "string", "minLength": 1 },
+        "gen_ai.run.id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+        "decision": { "enum": ["allow", "deny", "needs_approval", "escalate"] },
+        "rule_id": { "type": "string" },
+        "approver": { "type": "string" },
+        "action": { "type": "string" },
+        "arguments_sha256": { "type": "string" },
+        "issued_at": { "type": "integer", "minimum": 0 },
+        "expires_at": { "type": "integer", "minimum": 0 },
+        "issuer": { "type": "string", "minLength": 1 },
+        "key_id": { "type": "string" },
+        "signature": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "additionalProperties": true
+}

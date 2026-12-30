@@ -184,7 +184,7 @@ The Draft 0.3 workbench starter manifest is [`fixtures/workbench/starter-manifes
 
 ## Schema source
 
-`schemas/` is the source for Proofthread runtime data. The testbed loads those files at runtime and packages them into the `thread-proof` wheel. Shared Draft 0.3 files (`admission-record.schema.json`, `benchmark-rubric.json`, `bundle-manifest.schema.json`, `evidence-envelope.schema.json`, and `supply-chain-checks.json`) are generated into `proofing-framework/` so the specification examples can load adjacent copies. Proofthread-only schemas stay in this directory. `python3 .github/scripts/sync-framework-schemas.py` fails when a generated copy drifts.
+Shared THREAD contracts live in [`../contracts/schemas/`](../contracts/schemas/). Proofthread still reads byte-identical runtime copies from `schemas/` through `util.schema()` and packages those copies into the `thread-proof` wheel. `contracts.lock.json` records each pinned copy's source path, source commit, and SHA-256. `python3 .github/scripts/check-contract-copies.py` fails when a copy differs. Remaining Draft 0.3 files (`admission-record.schema.json`, `benchmark-rubric.json`, `bundle-manifest.schema.json`, and `supply-chain-checks.json`) are generated into `proofing-framework/` so the specification examples can load adjacent copies. `examples/validate.py` loads the evidence envelope from the canonical contracts file. `python3 .github/scripts/sync-framework-schemas.py` fails when a generated copy drifts.
 
 ## Layout
 
@@ -195,7 +195,7 @@ src/thread_proof/runners/ mock-compatible live adapters and cassettes
 src/proofing/      compatibility alias package; same module objects as thread_proof
 policies/runtime/  Rego and Cedar runtime policy and shared cases
 policies/admission/ Rego and Cedar admission policy and shared cases
-schemas/           source for Proofthread runtime data: shared Draft 0.3 schemas, rubric, and SC checks, plus Proofthread-only audit-ref, promotion-manifest, skill-detonation, skill-trace, and tool-card schemas
+schemas/           Proofthread runtime copies: shared Draft 0.3 schemas, rubric, and SC checks, plus audit-ref, promotion-manifest, skill-detonation, skill-trace, and tool-card schemas
 corpora/xdr_triage/ synthetic XDR corpus, including P3/P4 splits
 corpora/kev_rapid_response/ synthetic KEV rapid-response corpus
 fixtures/          example bundle, admission records, graph, tools, tool cards, workbench starter, prompt
