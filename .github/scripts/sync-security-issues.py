@@ -33,6 +33,9 @@ def fingerprint(finding: dict) -> str:
 
 
 def api(method: str, url: str, token: str, body: dict | None = None):
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "api.github.com":
+        raise RuntimeError(f"refusing non-GitHub API URL: {url}")
     data = None if body is None else json.dumps(body).encode("utf-8")
     req = urllib.request.Request(
         url,

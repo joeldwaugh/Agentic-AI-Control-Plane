@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -68,8 +69,12 @@ def detect(root: Path, coverage: dict) -> dict[str, set[str]]:
 def linguist_languages(repo: str, token: str) -> list[str]:
     if not repo or not token:
         return []
+    url = f"https://api.github.com/repos/{repo}/languages"
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "api.github.com":
+        return []
     req = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/languages",
+        url,
         headers={
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
