@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Unit tests for root-cause issue grouping and migration."""
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+import importlib.util
+
+SPEC = importlib.util.spec_from_file_location(
+    "sync_security_issues",
+    Path(__file__).resolve().parent / "sync-security-issues.py",
+)
+sync = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(sync)
+
+FIXTURE = Path(__file__).resolve().parents[2] / "security/fixtures/issue-sync"
+
+
+def load_findings() -> list[dict]:
+    return json.loads((FIXTURE / "findings.json").read_text(encoding="utf-8"))
+
+
+def load_issues() -> list[dict]:
+    return json.loads((FIXTURE / "issues.json").read_text(encoding="utf-8"))
+
+
+class GroupingTests(unittest.TestCase):
+    def test_orjson_aliases_collapse_to_four_advisories(self):
+        groups = sync.group_findings(load_findings(), fetch_osv=True)
+        dep = [key for key in groups if key.startswith("dep|orjson@3.13.0|")]
+        self.assertEqual(len(dep), 4)
+        self.assertIn("dep|orjson@3.13.0|CVE-2026-120506", groups)
+        self.assertEqual(groups["dep|orjson@3.13.0|CVE-2026-120506"]["severity"], "critical")
+
+    def test_chmod_lines_and_tools_become_one_issue(self):
+        groups = sync.group_findings(load_findings(), fetch_osv=False)
+        key = "code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189"
+        self.assertIn(key, groups)
+        self.assertEqual(len(groups[key]["members"]), 10)
+        self.assertEqual(groups[key]["tools"], ["bandit", "codeql"])
+
+    def test_medium_semgrep_and_false_positives_are_not_issues(self):
+        groups = sync.group_findings(load_findings(), fetch_osv=False)
+        joined = " ".join(groups)
+        self.assertNotIn("telegram", joined)
+        self.assertNotIn("generic-api-key", joined)
+        self.assertNotIn("use-defused-xml-parse", joined)
+
+    def test_scorecard_checks_stay_separate(self):
+        groups = sync.group_findings(load_findings(), fetch_osv=False)
+        self.assertIn("posture|scorecard|BranchProtectionID", groups)
+        self.assertIn("posture|scorecard|CodeReviewID", groups)
+        self.assertIn("posture|scorecard|MaintainedID", groups)
+
+    def test_dockerfile_root_is_one_issue(self):
+        groups = sync.group_findings(load_findings(), fetch_osv=False)
+        keys = [key for key in groups if "Dockerfile.sink" in key]
+        self.assertEqual(len(keys), 1)
+
+
+class MigrationTests(unittest.TestCase):
+    def test_mapping_keeps_canonical_and_closes_duplicates_and_false_positives(self):
+        rows = load_findings()
+        groups = sync.group_findings(rows, fetch_osv=True)
+        plan = sync.migration_plan(load_issues(), groups, rows)
+        by_issue = {row["issue"]: row for row in plan["mapping"]}
+        self.assertEqual(plan["expected_canonical_count"], 9)
+        self.assertEqual(by_issue[16]["action"], "keep-canonical")
+        self.assertEqual(by_issue[21]["action"], "close-duplicate")
+        self.assertEqual(by_issue[21]["canonical"], 16)
+        self.assertEqual(by_issue[26]["action"], "close-false-positive")
+        absent = [row for row in rows if row.get("tool") != "gitleaks"]
+        absent.append(
+            {
+                "tool": "gitleaks",
+                "id": "generic-api-key",
+                "path": "proofing-testbed/src/proofing/cli.py",
+                "line": 325,
+                "severity": "high",
+                "justification": "False positive: a.token is a CLI argument passed to the optional CISO adapter, not a committed credential.",
+            }
+        )
+        plan_absent = sync.migration_plan(load_issues(), sync.group_findings(absent, fetch_osv=False), absent)
+        absent_row = next(item for item in plan_absent["mapping"] if item["issue"] == 26)
+        self.assertEqual(absent_row["action"], "close-false-positive")
+        self.assertEqual(by_issue[46]["action"], "close-false-positive")
+        self.assertEqual(by_issue[50]["action"], "close-not-gate-high")
+        self.assertEqual(by_issue[42]["action"], "close-duplicate")
+        self.assertEqual(by_issue[33]["canonical"], by_issue[42]["canonical"])
+
+    def test_false_positive_label_is_not_reopened(self):
+        rows = load_findings()
+        groups = sync.group_findings(rows, fetch_osv=False)
+        issues = load_issues()
+        issues.append(
+            {
+                "number": 99,
+                "state": "closed",
+                "labels": [{"name": "false-positive"}],
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+            }
+        )
+        plan = sync.migration_plan(issues, groups, rows)
+        row = next(item for item in plan["mapping"] if item["issue"] == 99)
+        self.assertEqual(row["action"], "keep-closed-false-positive")
+
+
+if __name__ == "__main__":
+    unittest.main()
