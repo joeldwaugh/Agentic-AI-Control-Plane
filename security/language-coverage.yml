@@ -4,7 +4,8 @@
 #
 # GitHub linguist currently reports: Python, Open Policy Agent, Cedar, Shell,
 # Makefile. File detection also finds GitHub Actions, Dockerfiles, Compose,
-# and pyproject.toml.
+# and pyproject.toml. The Rust fixture under security/fixtures/ is marked
+# linguist-vendored so it does not appear as a repository language.
 
 languages:
   Python:

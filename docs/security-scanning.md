@@ -3,9 +3,14 @@
 This repository scans every pull request and every push to `main`. A weekly
 schedule repeats the same ingest scans and adds a full-history secret scan.
 OpenSSF Scorecard runs in its own `scorecard` workflow on pull requests,
-pushes to `main`, the weekly schedule, and `workflow_dispatch`. That
-workflow has no global `env` block, which is required for publishing
-results to the Scorecard webapp.
+pushes to `main`, the weekly schedule, and `workflow_dispatch`. Publishing
+to the Scorecard webapp requires that workflow to have no global `env` or
+`defaults`, workflow-level permissions of `read-all` or none, and a
+Scorecard job whose steps are only approved `uses:` actions: checkout,
+`ossf/scorecard-action`, `upload-artifact`, and code scanning SARIF upload.
+`id-token: write` and `security-events: write` are set only on that job.
+The `mkdir` and counts script run in a separate `scorecard-counts` job
+that downloads the SARIF artifact.
 
 The aggregating check is **security-scan summary**. It is not a required
 check yet. Ruleset 30851550 is unchanged.
@@ -146,7 +151,10 @@ Open Policy Agent, Cedar, Shell, and Makefile. Rego and Cedar are noted as
 out of CodeQL scope. A fixture under
 `security/fixtures/language-coverage/uncovered-rust/` proves that adding a
 `Cargo.toml` and `.rs` file trips the guard. That fixture is ignored by the
-live repository scan.
+live repository scan. `.gitattributes` marks `security/fixtures/**` as
+linguist-vendored and linguist-generated so GitHub does not report Rust
+from the fixture. The check also drops a linguist language when every
+matching file is under an ignored fixture path.
 
 ## How to triage
 
