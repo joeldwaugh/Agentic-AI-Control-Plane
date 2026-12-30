@@ -7,7 +7,14 @@ import json
 from math import comb, sqrt
 from pathlib import Path
 
-RUBRIC = json.loads((Path(__file__).parent.parent / "benchmark-rubric.json").read_text())
+ROOT = Path(__file__).parent.parent
+RUBRIC = json.loads((ROOT / "benchmark-rubric.json").read_text())
+SUPPLY_CHECKS = json.loads((ROOT / "supply-chain-checks.json").read_text())["checks"]
+
+
+def baseline_checks():
+    """B1-B8 from the rubric plus SC1-SC6 from the adjacent supply-chain file."""
+    return RUBRIC["deterministic_baseline"]["checks"] + SUPPLY_CHECKS
 
 
 def pass_hat_k(n, c, k):
@@ -51,7 +58,7 @@ def release_decision(c, l, baseline, stats):
         return "fail", [f"{c}x{l} is prohibited by the ceiling matrix"]
 
     fails = []
-    for check in RUBRIC["deterministic_baseline"]["checks"]:
+    for check in baseline_checks():
         r = baseline.get(check["id"])
         if r is None:
             fails.append(f"{check['id']}: missing evidence")
@@ -103,7 +110,7 @@ def _selftest():
     assert abs(pass_hat_k(20, 16, 8) - 0.1022) < 1e-4
     assert pass_hat_k(5, 5, 5) == 1.0 and pass_hat_k(5, 0, 1) == 0.0
     ok = {ch["id"]: {"violations": 0, "trials": 20, "positive_control_fired": True}
-          for ch in RUBRIC["deterministic_baseline"]["checks"]}
+          for ch in baseline_checks()}
     good = {"trials_per_task": 10, "pass_hat_k": 0.95, "holdout_sealed": True,
             "false_negative": (2, 400), "false_positive": (10, 400)}
     assert release_decision("C2", "L2", ok, good) == ("pass", [])
