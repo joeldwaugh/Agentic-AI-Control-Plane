@@ -16,8 +16,8 @@ export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
 set +e
 "$PY" - <<'PY' >"$results/workbench-starter.txt" 2>&1
-from proofing.util import load
-from proofing.validation import schema_errors
+from thread_proof.util import load
+from thread_proof.validation import schema_errors
 errs = schema_errors("bundle-manifest.schema.json", load("fixtures/workbench/starter-manifest.json"))
 assert not errs, errs
 print("workbench starter manifest valid")

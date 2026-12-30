@@ -35,7 +35,7 @@ elif [[ -d "$artifacts" ]]; then
 fi
 
 set +e
-"$PY" -m proofing export-oscal \
+"$PY" -m thread_proof export-oscal \
   --out "$results/oscal" \
   --ci-results "$artifacts" \
   --skilldet "$skilldet" \

@@ -6,6 +6,7 @@ export OPA PYTHON
 
 install:
 	$(PYTHON) -m pip install -e ".[test]"
+	@echo "Distribution name is thread-proof. Existing virtualenvs must uninstall proofing-testbed before installing thread-proof."
 
 opa:
 	for k in runtime admission; do \

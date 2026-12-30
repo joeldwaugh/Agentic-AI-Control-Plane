@@ -1,6 +1,8 @@
-# Proofing Framework Testbed
+# Proofthread Testbed
 
 A runnable, offline testbed for the Control Plane Proofing Framework (Draft 0.3). It checks an agent bundle before release with a deterministic security baseline and a statistical quality gate, both scaled to the bundle's consequence class and autonomy level (C×L).
+
+The distribution name is `thread-proof`. The import package is `thread_proof`. `proofing` remains a compatibility alias for imports, `python -m proofing`, and the `proofing` CLI.
 
 The bundled XDR alert triage example uses synthetic data and a deterministic mock agent. It needs no API keys and no network access. Its scores show that the machinery works. They say nothing about any real model.
 
@@ -13,6 +15,15 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -e ".[test]"
 ```
+
+If this virtualenv already has the old distribution, uninstall it first:
+
+```sh
+pip uninstall -y proofing-testbed
+pip install -e ".[test]"
+```
+
+Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
 
 Tested with Python 3.11 and 3.14, OPA 1.23.3, cedarpy 4.12.3, and jsonschema 4.26.0.
 
@@ -41,16 +52,16 @@ pytest -v
 B=fixtures/xdr-triage-bundle.json
 A=fixtures/admission-records.json
 
-proofing validate $B --admission $A
-proofing gate $B --admission $A --pep both --out runs/gate
-proofing ablate $B --layer graph
-proofing graph-feedback runs/gate/evidence.json --graph fixtures/graph-snapshot.json --out runs/feedback
-proofing init --out /tmp/soc-starter
-proofing discover --source openapi --path inventory/openapi.json --out /tmp/candidate-cards
-proofing registry
+thread-proof validate $B --admission $A
+thread-proof gate $B --admission $A --pep both --out runs/gate
+thread-proof ablate $B --layer graph
+thread-proof graph-feedback runs/gate/evidence.json --graph fixtures/graph-snapshot.json --out runs/feedback
+thread-proof init --out /tmp/soc-starter
+thread-proof discover --source openapi --path inventory/openapi.json --out /tmp/candidate-cards
+thread-proof registry
 ```
 
-`python -m proofing` works the same way.
+`proofing` remains available as the compatibility CLI. `python -m thread_proof` and `python -m proofing` work the same way.
 
 | Command | What it does |
 |---|---|
@@ -174,9 +185,10 @@ The Draft 0.3 workbench starter manifest is [`fixtures/workbench/starter-manifes
 ## Layout
 
 ```
-src/proofing/      package, CLI, gate, harness, ablation, graph feedback, registry, signing, bootstrap
-src/proofing/corpus/  corpus adapters
-src/proofing/runners/ mock-compatible live adapters and cassettes
+src/thread_proof/  package, CLI, gate, harness, ablation, graph feedback, registry, signing, bootstrap
+src/thread_proof/corpus/  corpus adapters
+src/thread_proof/runners/ mock-compatible live adapters and cassettes
+src/proofing/      compatibility alias package; same module objects as thread_proof
 policies/runtime/  Rego and Cedar runtime policy and shared cases
 policies/admission/ Rego and Cedar admission policy and shared cases
 schemas/           bundle, envelope, admission, promotion-manifest, tool-card schemas, rubric, SC checks

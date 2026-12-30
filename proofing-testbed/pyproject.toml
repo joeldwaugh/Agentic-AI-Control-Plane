@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "proofing-testbed"
+name = "thread-proof"
 version = "0.2.0"
 description = "Runnable testbed for the Control Plane Proofing Framework"
 readme = "README.md"
@@ -21,19 +21,20 @@ oscal = ["compliance-trestle==5.2.2"]
 
 [project.scripts]
 proofing = "proofing.cli:main"
+thread-proof = "thread_proof.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/proofing"]
+packages = ["src/thread_proof", "src/proofing"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"schemas" = "proofing/_data/schemas"
-"policies" = "proofing/_data/policies"
-"corpora" = "proofing/_data/corpora"
-"fixtures" = "proofing/_data/fixtures"
-"bootstrap" = "proofing/_data/bootstrap"
-"blueprints" = "proofing/_data/blueprints"
-"containers" = "proofing/_data/containers"
-"oscal" = "proofing/_data/oscal"
+"schemas" = "thread_proof/_data/schemas"
+"policies" = "thread_proof/_data/policies"
+"corpora" = "thread_proof/_data/corpora"
+"fixtures" = "thread_proof/_data/fixtures"
+"bootstrap" = "thread_proof/_data/bootstrap"
+"blueprints" = "thread_proof/_data/blueprints"
+"containers" = "thread_proof/_data/containers"
+"oscal" = "thread_proof/_data/oscal"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "containers", "oscal", "docs", "tests", "scripts", "README.md", "Makefile"]

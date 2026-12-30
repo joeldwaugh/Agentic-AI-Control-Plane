@@ -163,7 +163,7 @@ for sample in subset["samples"]:
         out.mkdir(parents=True, exist_ok=True)
         run = subprocess.run(
             [
-                py, "-m", "proofing", "skilldet", "run", str(stage),
+                py, "-m", "thread_proof", "skilldet", "run", str(stage),
                 "--card", str(stage / "tool-card.json"),
                 "--mode", "scripted",
                 "--out", str(out),

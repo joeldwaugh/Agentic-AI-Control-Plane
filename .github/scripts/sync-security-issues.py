@@ -48,6 +48,45 @@ REPAIR_CANONICALS = {
     39: [56],
     40: [55],
 }
+PATH_MIGRATION_FILE = Path(__file__).resolve().parents[2] / "security" / "path-migration.json"
+
+
+def load_path_migrations(path: Path | None = None) -> list[tuple[str, str]]:
+    target = path or PATH_MIGRATION_FILE
+    if not target.exists():
+        return []
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    rows = payload.get("prefixes") or payload.get("paths") or []
+    migrations = []
+    for row in rows:
+        src = str(row.get("from") or "")
+        dst = str(row.get("to") or "")
+        if src and dst:
+            migrations.append((src, dst))
+    return migrations
+
+
+PATH_MIGRATIONS = load_path_migrations()
+
+
+def migrate_path(path: str) -> str:
+    text = str(path or "")
+    for src, dst in PATH_MIGRATIONS:
+        if text == src.rstrip("/"):
+            return dst.rstrip("/")
+        if text.startswith(src):
+            return dst + text[len(src) :]
+    return text
+
+
+def migrate_fingerprint(fp: str) -> str:
+    if not fp:
+        return fp
+    parts = fp.split("|")
+    if len(parts) >= 4:
+        parts[2] = migrate_path(parts[2])
+        return "|".join(parts)
+    return fp
 
 
 def api(method: str, url: str, token: str, body: dict | None = None):
@@ -372,6 +411,7 @@ def eligible_canonical(issue: dict) -> bool:
 
 
 def match_issue_group(fp: str, groups: dict[str, dict], rows: list[dict]) -> str | None:
+    fp = migrate_fingerprint(fp)
     normalized = normalize_fingerprint(fp)
     if normalized in groups:
         return normalized
@@ -445,8 +485,9 @@ def migration_plan(issues: list[dict], groups: dict[str, dict], rows: list[dict]
             mapping.append({"issue": number, "action": "keep-closed-false-positive", "canonical": None, "fingerprint": fp})
             continue
         tool, rule, path, line = fingerprint_parts(fp)
+        migrated_path = migrate_path(path)
         fp_hit = any(
-            str(row.get("id") or "") == rule and str(row.get("path") or "") == path
+            str(row.get("id") or "") == rule and migrate_path(str(row.get("path") or "")) == migrated_path
             for row in false_positive_rows
         )
         if fp_hit:
@@ -454,7 +495,7 @@ def migration_plan(issues: list[dict], groups: dict[str, dict], rows: list[dict]
                 (
                     row.get("justification")
                     for row in false_positive_rows
-                    if str(row.get("id") or "") == rule and str(row.get("path") or "") == path
+                    if str(row.get("id") or "") == rule and migrate_path(str(row.get("path") or "")) == migrated_path
                 ),
                 "False positive",
             )
@@ -600,7 +641,8 @@ def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict
         if "pull_request" in issue or issue.get("state") != "open":
             continue
         fp = issue_fingerprint(issue)
-        if not fp or fp in groups or normalize_fingerprint(fp) in groups or match_issue_group(fp, groups, rows):
+        migrated = migrate_fingerprint(fp) if fp else ""
+        if not fp or fp in groups or migrated in groups or normalize_fingerprint(fp) in groups or normalize_fingerprint(migrated) in groups or match_issue_group(fp, groups, rows):
             continue
         if fp.startswith("scorecard|") and not any(row.get("tool") == "scorecard" for row in rows):
             continue
@@ -625,6 +667,30 @@ def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict
         closed += 1
 
     return {"created": created, "updated": updated, "closed": closed, "reopened": reopened, "canonical": canonical_numbers}
+
+
+def dry_run_summary(issues: list[dict], groups: dict[str, dict], plan: dict) -> dict:
+    """Count the issue actions a non-dry run would take."""
+    by_number = {issue["number"]: issue for issue in issues if "pull_request" not in issue}
+    created = len([key for key in groups if key not in plan["canonical_for_group"]])
+    closed = 0
+    reopened = 0
+    updated = 0
+    close_actions = {"close-duplicate", "close-false-positive", "close-not-gate-high"}
+    for row in plan["mapping"]:
+        issue = by_number.get(row["issue"])
+        if issue and row["action"] in close_actions and issue.get("state") == "open":
+            closed += 1
+    for key, number in plan["canonical_for_group"].items():
+        issue = by_number.get(number)
+        if not issue:
+            continue
+        if issue.get("state") == "closed" and DISMISS_LABEL not in issue_labels(issue):
+            reopened += 1
+            continue
+        if issue.get("state") == "open":
+            updated += 1
+    return {"created": created, "updated": updated, "closed": closed, "reopened": reopened}
 
 
 def repair_plan(issues: list[dict]) -> list[dict]:
@@ -733,6 +799,8 @@ def main() -> int:
         "mapping": plan["mapping"],
         "canonical_for_group": plan["canonical_for_group"],
         "repair": repair_plan(issues),
+        "path_migration": [{"from": src, "to": dst} for src, dst in PATH_MIGRATIONS],
+        **dry_run_summary(issues, groups, plan),
     }
     if args.dry_run:
         print(json.dumps(report, indent=2))

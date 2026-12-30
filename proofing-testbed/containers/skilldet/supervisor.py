@@ -22,7 +22,7 @@ def main() -> None:
             )
             raise SystemExit(2)
         time.sleep(0.05)
-    os.execv(sys.executable, [sys.executable, "-m", "proofing.skilldet.inccontainer"])
+    os.execv(sys.executable, [sys.executable, "-m", "thread_proof.skilldet.inccontainer"])
 
 
 if __name__ == "__main__":

@@ -370,7 +370,7 @@ jobs:
           python3 -m venv /tmp/base-review-venv
           /tmp/base-review-venv/bin/pip install -q --upgrade pip
           /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/proofing-testbed[test,oscal,skilldet]
-          /tmp/base-review-venv/bin/pip freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' > ci-results/dependency-review/base-freeze.txt
+          /tmp/base-review-venv/bin/pip freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' | grep -v '^thread-proof==' | grep -v '^proofing-testbed @' | grep -v '^thread-proof @' > ci-results/dependency-review/base-freeze.txt
           python3 .github/scripts/dependency-review-fallback.py \
             --base-freeze ci-results/dependency-review/base-freeze.txt \
             --head-freeze ci-results/dependency-review/head-freeze.txt \

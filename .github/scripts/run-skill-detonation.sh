@@ -24,7 +24,7 @@ if "$PY" -m pip install -q "cisco-ai-skill-scanner==2.3.4"; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-"$PY" -m proofing.skilldet.runner --help >/dev/null 2>&1 || true
+"$PY" -m thread_proof.skilldet.runner --help >/dev/null 2>&1 || true
 
 run_one() {
   local name="$1"
@@ -33,7 +33,7 @@ run_one() {
   local out="$results/$name"
   mkdir -p "$out"
   set +e
-  "$PY" -m proofing skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
+  "$PY" -m thread_proof skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
   local rc=$?
   set -e
   local verdict="MISSING"

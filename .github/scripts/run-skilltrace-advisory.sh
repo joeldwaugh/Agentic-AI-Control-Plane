@@ -52,7 +52,7 @@ run_detonation() {
   local out="$results/skill-detonation/$name"
   mkdir -p "$out"
   set +e
-  "$PY" -m proofing skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
+  "$PY" -m thread_proof skilldet run "$skill" --card "$skill/tool-card.json" --mode scripted --out "$out"
   local rc=$?
   set -e
   echo "$rc" >"$out/exit_code.txt"

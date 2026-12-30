@@ -31,6 +31,7 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
+| package | build the `thread-proof` wheel and sdist, install the wheel in a clean virtualenv, and run old and new imports plus both CLIs | `package-results` |
 | oscal-export | optional OSCAL export of this run's artifacts, validated with trestle | `oscal-export-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 
