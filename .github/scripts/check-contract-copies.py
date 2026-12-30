@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -37,6 +38,12 @@ RUNTIME_COPIES = (
     "audit-ref.schema.json",
     "tool-card.schema.json",
     "promotion-manifest.schema.json",
+)
+
+COMMIT_SHA = re.compile(r"^[0-9a-f]{40}$")
+SWITCHED_STATUSES = frozenset({"switched", "current"})
+GATEWAY_PIN_SHA256 = (
+    "38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e"
 )
 
 
@@ -179,7 +186,115 @@ def mismatches(root: Path) -> list[str]:
             problems.append(
                 "legacy gateway-audit-event id must map to the THREAD common identifier"
             )
+        problems.extend(registry_consistency_problems(registry, root))
 
+    return problems
+
+
+def registry_consistency_problems(registry: dict, root: Path) -> list[str]:
+    """Check pending and switched identifier mappings."""
+    problems: list[str] = []
+    identifiers = registry.get("identifiers")
+    if not isinstance(identifiers, list):
+        return ["registry identifiers must be a list"]
+
+    by_id = {
+        item.get("id"): item
+        for item in identifiers
+        if isinstance(item, dict) and item.get("id")
+    }
+
+    for item in identifiers:
+        if not isinstance(item, dict):
+            problems.append(f"registry identifier entry is not an object: {item}")
+            continue
+        schema_id = item.get("id")
+        if not schema_id:
+            problems.append(f"registry identifier missing id: {item}")
+            continue
+
+        pending = bool(item.get("pending_in_consumers"))
+        status = item.get("status")
+        if pending:
+            if not item.get("pending_repos"):
+                problems.append(
+                    f"pending mapping {schema_id} must list pending_repos"
+                )
+            if status in SWITCHED_STATUSES:
+                problems.append(
+                    f"pending mapping {schema_id} cannot also be marked {status}"
+                )
+            continue
+
+        if status == "switched":
+            repo = item.get("consumer_repo")
+            commit = item.get("consumer_commit")
+            if not repo:
+                problems.append(
+                    f"switched mapping {schema_id} must carry a consumer repo"
+                )
+            if not isinstance(commit, str) or not COMMIT_SHA.fullmatch(commit):
+                problems.append(
+                    f"switched mapping {schema_id} must carry a consumer commit"
+                )
+
+        if item.get("legacy"):
+            canonical = item.get("canonical_id")
+            target = by_id.get(canonical)
+            if target is None:
+                problems.append(
+                    f"legacy mapping {schema_id} is missing canonical identifier {canonical}"
+                )
+            elif target.get("legacy"):
+                problems.append(
+                    f"legacy mapping {schema_id} must point at a current identifier"
+                )
+
+        pin = item.get("consumer_pin")
+        if pin is not None:
+            problems.extend(consumer_pin_problems(schema_id, pin, root))
+
+    current_gateway = by_id.get(GATEWAY_AUDIT_EVENT_ID)
+    if current_gateway is not None and current_gateway.get("status") == "switched":
+        pin = current_gateway.get("consumer_pin")
+        if not isinstance(pin, dict):
+            problems.append(
+                "switched gateway-audit-event mapping must record the Guardloom consumer pin"
+            )
+
+    return problems
+
+
+def consumer_pin_problems(schema_id: str, pin: object, root: Path) -> list[str]:
+    problems: list[str] = []
+    if not isinstance(pin, dict):
+        return [f"consumer pin for {schema_id} must be an object"]
+    sha256 = pin.get("sha256")
+    source_path = pin.get("source_path")
+    consumer_commit = pin.get("consumer_commit")
+    if not pin.get("repo") or not pin.get("path") or not source_path or not sha256:
+        problems.append(
+            f"consumer pin for {schema_id} missing repo, path, source_path, or sha256"
+        )
+        return problems
+    if not isinstance(consumer_commit, str) or not COMMIT_SHA.fullmatch(consumer_commit):
+        problems.append(
+            f"consumer pin for {schema_id} must carry a consumer commit"
+        )
+    source = root / source_path
+    if source.is_file():
+        actual = sha256_file(source)
+        if actual != sha256:
+            problems.append(
+                f"consumer pin for {schema_id} sha256 {sha256} differs from {source_path} {actual}"
+            )
+        if schema_id in {GATEWAY_AUDIT_EVENT_ID, GATEWAY_AUDIT_EVENT_LEGACY_ID}:
+            if sha256 != GATEWAY_PIN_SHA256:
+                problems.append(
+                    f"gateway-audit-event consumer pin sha256 must be {GATEWAY_PIN_SHA256}"
+                )
+    else:
+        problems.append(f"consumer pin for {schema_id} missing source file {source_path}")
     return problems
 
 

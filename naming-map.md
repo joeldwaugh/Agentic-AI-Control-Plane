@@ -35,3 +35,18 @@ Schema `$id` values stay unchanged:
 - `https://joelwaugh.pages.dev/schemas/control-plane/skill-detonation-verdict.schema.json`
 - `https://joelwaugh.pages.dev/schemas/control-plane/skill-trace-event.schema.json`
 - `https://joelwaugh.pages.dev/schemas/control-plane/tool-card.schema.json`
+
+## Schema identifier registry
+
+[`contracts/registry.json`](contracts/registry.json) maps every current and legacy schema identifier to its owner. Readers accept both values during the compatibility period. New output uses the canonical identifier. Signed records are never rewritten.
+
+Chartthread (`joeldwaugh/Cyber-Knowledge-Graph` at `63af0b0116326a92652502c704a4b46a25d089e7`) and Guardloom (`joeldwaugh/Guardloom` at `e61bb6ae61b456ce6bbe0e9e413962d43c343536`) have switched to the THREAD identifiers. Those mappings are marked switched. Legacy identifiers remain accepted aliases:
+
+| Consumer | Legacy identifier | Canonical identifier |
+|---|---|---|
+| Chartthread | `https://atlas-kg.example/schema` | `https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema` |
+| Chartthread prefix | `https://atlas-kg.example/schema/` | `https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema/` |
+| Guardloom | `https://github.com/joeldwaugh/Guardloom/schemas/<name>.schema.json` | `https://joelwaugh.pages.dev/schemas/thread/v1/loom/<name>.schema.json` |
+| Guardloom gateway audit | `https://github.com/joeldwaugh/Guardloom/schemas/gateway-audit-event.schema.json` | `https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json` |
+
+Guardloom holds a byte-identical pinned copy of `contracts/schemas/gateway-audit-event.schema.json` from Control Plane `a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9` (SHA-256 `38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e`). The two outpace lab schemas stay on their Guardloom GitHub identifiers and are not in this registry.
