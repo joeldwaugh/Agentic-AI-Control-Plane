@@ -84,7 +84,7 @@ The adapter:
 
 PRO-only features such as custom document PDF layouts and some portal options are not used. Personal Access Tokens are a community feature. Creating a token still requires a user who is allowed to use PATs.
 
-An optional `workflow_dispatch` job, `CISO Assistant integration`, starts the official compose file at tag `v4.5.1`. It needs no repository secrets. It is not a required check.
+An optional `workflow_dispatch` job, `CISO Assistant integration`, starts the official compose file at tag `v4.5.1`. It creates the local admin with that release's `createsuperuser --noinput` path (`DJANGO_SUPERUSER_EMAIL` / `DJANGO_SUPERUSER_PASSWORD`), then signs in through the headless login API and creates a PAT. It needs no repository secrets. It is not a required check.
 
 ## Licence
 

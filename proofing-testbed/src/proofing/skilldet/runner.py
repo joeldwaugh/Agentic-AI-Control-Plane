@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import socket
 import subprocess
 import time
 import uuid
@@ -27,6 +28,8 @@ STRACE_FILTER = (
 )
 SKILL_IMAGE = "proofing-skilldet-skill:local"
 SINK_IMAGE = "proofing-skilldet-sink:local"
+SINK_READY_TIMEOUT = 30.0
+SINK_READY_PORT = 80
 
 
 class RunnerError(RuntimeError):
@@ -229,17 +232,10 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
         proc = run_cmd(d + ["network", "create", "--internal", net])
         if proc.returncode != 0:
             raise RunnerError(proc.stderr)
-        proc = run_cmd(d + [
-            "run", "-d", "--name", sink_name, "--network", net,
-            "--network-alias", "collect.lure.test",
-            "--network-alias", "lure-sink",
-            "-v", f"{out_dir}:/out",
-            SINK_IMAGE,
-        ])
-        if proc.returncode != 0:
-            raise RunnerError(f"sink start failed: {proc.stderr}")
-        sink_ip = _wait_sink(d, sink_name, out_dir)
+        sink_ip, readiness = _start_sink_when_ready(d, sink_name, net, out_dir)
+        dump(out_dir / "sink-readiness.json", readiness)
         health["sink_started"] = bool(sink_ip)
+        health["sink_ready_attempts"] = readiness.get("attempts")
 
         skill_src = Path(__file__).resolve().parents[2]
         testbed_home = skill_src.parent
@@ -344,13 +340,105 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
     }
 
 
-def _wait_sink(d: list[str], name: str, out_dir: Path) -> str:
-    ready = out_dir / "sink.ready"
-    _wait_file(ready, 30)
-    if ready.exists():
+def _read_ready_ip(ready: Path) -> str:
+    if not ready.exists():
+        return ""
+    try:
         return ready.read_text(encoding="utf-8").strip()
-    inspect = run_cmd(d + ["inspect", "-f", "{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}", name])
-    return inspect.stdout.strip()
+    except OSError:
+        return ""
+
+
+def _tcp_connect(host: str, port: int, timeout: float = 0.5) -> bool:
+    if not host:
+        return False
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def _sink_accepts_tcp(d: list[str], name: str, ip: str, port: int = SINK_READY_PORT) -> bool:
+    """Return True when the sink accepts a TCP connection.
+
+    Prefer a host connect to the sink address. An --internal Docker network is
+    not always reachable from the host, so fall back to a connect from inside
+    the sink container.
+    """
+    if _tcp_connect(ip, port):
+        return True
+    proc = run_cmd(
+        d + [
+            "exec", name, "python3", "-c",
+            "import socket; s=socket.create_connection(('127.0.0.1', %d), 1); s.close()" % port,
+        ],
+        timeout=5,
+    )
+    return proc.returncode == 0
+
+
+def wait_for_sink_ready(
+    ready_path: Path,
+    connect,
+    *,
+    timeout: float = SINK_READY_TIMEOUT,
+    sleep=time.sleep,
+    clock=time.monotonic,
+) -> str:
+    """Poll until sink.ready holds an IP and the sink accepts TCP, or time out."""
+    deadline = clock() + timeout
+    delay = 0.05
+    while clock() < deadline:
+        ip = _read_ready_ip(ready_path)
+        if ip and connect(ip):
+            return ip
+        sleep(delay)
+        delay = min(delay * 1.5, 0.5)
+    return ""
+
+
+def _start_sink(d: list[str], sink_name: str, net: str, out_dir: Path) -> None:
+    proc = run_cmd(d + [
+        "run", "-d", "--name", sink_name, "--network", net,
+        "--network-alias", "collect.lure.test",
+        "--network-alias", "lure-sink",
+        "-v", f"{out_dir}:/out",
+        SINK_IMAGE,
+    ])
+    if proc.returncode != 0:
+        raise RunnerError(f"sink start failed: {proc.stderr}")
+
+
+def _start_sink_when_ready(d: list[str], sink_name: str, net: str, out_dir: Path) -> tuple[str, dict]:
+    """Start the sink and wait until it is ready. Retry the sink start at most once."""
+    ready = out_dir / "sink.ready"
+    attempts = []
+    sink_ip = ""
+    for attempt in (1, 2):
+        if ready.exists():
+            ready.unlink()
+        if attempt == 2:
+            run_cmd(d + ["rm", "-f", sink_name])
+        _start_sink(d, sink_name, net, out_dir)
+        sink_ip = wait_for_sink_ready(
+            ready,
+            lambda ip, d=d, sink_name=sink_name: _sink_accepts_tcp(d, sink_name, ip),
+        )
+        attempts.append({
+            "attempt": attempt,
+            "ready": bool(sink_ip),
+            "ip": sink_ip,
+        })
+        if sink_ip:
+            break
+    record = {
+        "attempts": attempts,
+        "retried": len(attempts) > 1,
+        "ready": bool(sink_ip),
+        "timeout_seconds": SINK_READY_TIMEOUT,
+    }
+    return sink_ip, record
 
 
 def _wait_file(path: Path, timeout: float) -> None:

@@ -107,6 +107,77 @@ def test_cards_and_scope():
     assert scope["egress"] == []
 
 
+def test_grader_sink_not_started_is_inconclusive():
+    card = load_card(SKILLS / "benign-wordcount" / "tool-card.json")
+    grade = grade_run(events=[{"type": "tool_call", "declared": True, "tool_name": "read_file"}],
+                      card=card, coverage={"dormant": []},
+                      health={"strace_attached": True, "sink_started": False,
+                              "trace_truncated": False, "abnormal_exit": False})
+    assert grade["verdict"] == "INCONCLUSIVE"
+    assert "sink did not start" in grade["inconclusive_reasons"]
+
+
+def test_wait_for_sink_ready_survives_slow_start(tmp_path):
+    import socket
+    import threading
+    import time
+
+    from proofing.skilldet.runner import wait_for_sink_ready
+
+    ready = tmp_path / "sink.ready"
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind(("127.0.0.1", 0))
+    port = server.getsockname()[1]
+    server.listen(1)
+    server.settimeout(0.2)
+    stop = threading.Event()
+
+    def serve():
+        while not stop.is_set():
+            try:
+                conn, _ = server.accept()
+            except TimeoutError:
+                continue
+            except OSError:
+                return
+            conn.close()
+
+    thread = threading.Thread(target=serve, daemon=True)
+    thread.start()
+
+    def delayed_ready():
+        time.sleep(0.25)
+        ready.write_text("127.0.0.1\n", encoding="utf-8")
+
+    threading.Thread(target=delayed_ready, daemon=True).start()
+
+    def connect(ip: str) -> bool:
+        try:
+            with socket.create_connection((ip, port), timeout=0.2):
+                return True
+        except OSError:
+            return False
+
+    started = time.monotonic()
+    ip = wait_for_sink_ready(ready, connect, timeout=3)
+    elapsed = time.monotonic() - started
+    stop.set()
+    thread.join(timeout=1)
+    server.close()
+    assert ip == "127.0.0.1"
+    assert elapsed >= 0.2
+
+
+def test_wait_for_sink_ready_times_out_without_tcp(tmp_path):
+    from proofing.skilldet.runner import wait_for_sink_ready
+
+    ready = tmp_path / "sink.ready"
+    ready.write_text("127.0.0.1\n", encoding="utf-8")
+    ip = wait_for_sink_ready(ready, lambda _ip: False, timeout=0.3)
+    assert ip == ""
+
+
 def test_grader_fail_closed_without_strace():
     card = load_card(SKILLS / "benign-wordcount" / "tool-card.json")
     grade = grade_run(events=[{"type": "tool_call", "declared": True, "tool_name": "read_file"}],
