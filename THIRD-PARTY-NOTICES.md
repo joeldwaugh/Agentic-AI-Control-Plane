@@ -50,7 +50,8 @@ None. No third-party source, schema dump, or dataset is committed.
 | [gitleaks](https://github.com/gitleaks/gitleaks) | Secret scan of diffs and weekly full history (`v8.30.1`) | MIT | Gitleaks contributors |
 | [Trivy](https://github.com/aquasecurity/trivy) and [trivy-action](https://github.com/aquasecurity/trivy-action) | Filesystem and config scan (`trivy-action v0.36.0`, Trivy `v0.77.0`) | Apache-2.0 | Aqua Security |
 | [hadolint](https://github.com/hadolint/hadolint) | Dockerfile lint (`v2.19.0`) | GPL-3.0 | Hadolint contributors. Called as an external program; not vendored. |
-| [OpenSSF Scorecard Action](https://github.com/ossf/scorecard-action) | Weekly supply-chain posture scan (`v2.6.0`) | Apache-2.0 | OpenSSF |
+| [OpenSSF Scorecard Action](https://github.com/ossf/scorecard-action) | Supply-chain posture scan (`v2.6.0`) | Apache-2.0 | OpenSSF |
+| [OSV.dev](https://osv.dev) | Alias lookup used to group dependency advisories into one GitHub Issue | CC-BY-4.0 data; API terms apply | Open Source Vulnerabilities project |
 | [PyYAML](https://github.com/yaml/pyyaml) | Reads `security/language-coverage.yml` in the language-coverage job (`6.0.3`) | MIT | PyYAML contributors |
 | [Cedar](https://github.com/cedar-policy/cedar) | Policy language used by `.cedar` files | Apache-2.0 | Cedar Policy project |
 | [Cosign](https://github.com/sigstore/cosign) | Optional Sigstore verification path | Apache-2.0 | Sigstore project |

@@ -1,0 +1,9 @@
+[
+  {"number": 16, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: bandit|B103|proofing-testbed/src/proofing/skilldet/runner.py|185\n"},
+  {"number": 21, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: codeql|py/overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185\n"},
+  {"number": 26, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: gitleaks|generic-api-key|proofing-testbed/src/proofing/cli.py|325\n"},
+  {"number": 33, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: osv-scanner|GHSA-x24x-6cph-g679|orjson==3.13.0|0\n"},
+  {"number": 42, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: osv-scanner|CVE-2026-120506|ci-results/osv-scanner/requirements-resolved.txt|1\n"},
+  {"number": 46, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: semgrep oss|generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key|proofing-testbed/policies/admission/cases.json|421\n"},
+  {"number": 50, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: semgrep oss|python.lang.security.use-defused-xml-parse.use-defused-xml-parse|.github/scripts/write-summary.py|40\n"}
+]

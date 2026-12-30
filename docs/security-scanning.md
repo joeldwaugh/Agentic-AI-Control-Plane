@@ -2,8 +2,10 @@
 
 This repository scans every pull request and every push to `main`. A weekly
 schedule repeats the same ingest scans and adds a full-history secret scan.
-OpenSSF Scorecard runs on pull requests, pushes to `main`, the weekly
-schedule, and `workflow_dispatch`.
+OpenSSF Scorecard runs in its own `scorecard` workflow on pull requests,
+pushes to `main`, the weekly schedule, and `workflow_dispatch`. That
+workflow has no global `env` block, which is required for publishing
+results to the Scorecard webapp.
 
 The aggregating check is **security-scan summary**. It is not a required
 check yet. Ruleset 30851550 is unchanged.
@@ -87,26 +89,40 @@ advisory without an upstream fix or a trestle change.
 ## GitHub Issues for high and critical findings
 
 The repository owner tracks work in GitHub Issues. The `findings-to-issues`
-job reads the security-scan artifacts and, when the API allows it, open
-code-scanning alerts. Pull requests dry-run the fingerprint list. Pushes to
-`main`, the weekly schedule, and `workflow_dispatch` create, update, close,
-or reopen issues.
+job reads the security-scan artifacts and the Scorecard workflow artifact.
+Severity comes from the repository gate and `security/baseline.json`, not
+from GitHub code-scanning alert severity. Pull requests dry-run the
+root-cause mapping. Pushes to `main`, the weekly schedule, and
+`workflow_dispatch` create, update, close, or reopen issues.
 
-- One issue per HIGH or CRITICAL finding, including baseline items such as
-  the `orjson==3.13.0` advisories, the skilldet `0o777` chmod, and
-  `Dockerfile.sink` running as root.
+- One issue per root cause, including baseline HIGH or CRITICAL items.
+- Dependency advisories are grouped by `package@version` plus one advisory.
+  CVE, GHSA, and PYSEC aliases are normalized with the OSV aliases API.
+  `orjson==3.13.0` therefore becomes four issues, one per advisory, rather
+  than one issue per tool or alias.
+- Code findings are grouped by rule family and file. Nearby lines, within
+  five lines, are merged. Bandit `B103` and CodeQL
+  `py/overly-permissive-file` are the same family, so `runner.py:185-189`
+  is one issue.
+- Scorecard posture checks stay one issue per check: Branch Protection,
+  Code Review, and Maintained. They have different remediations, so they
+  are not collapsed into one repo-settings issue.
 - Labels: `security`, `severity:high` or `severity:critical`, and
   `tool:<name>`.
 - Deduped by `security-finding-fingerprint:` in the issue body.
-- If the finding disappears from a main-branch scan, the job comments and
-  closes the issue.
-- If the finding returns, the job reopens the issue.
-- Medium and low findings stay in Code Scanning only.
+- The first run after this change closes duplicate issues with the
+  `duplicate` label and a comment linking the surviving issue.
+- Medium and low findings stay in Code Scanning only. A finding whose gate
+  severity is medium does not get an issue, even if a code-scanning alert
+  labels it high.
 
 ### Dismissing a false positive
 
-The gitleaks `a.token` hit in `proofing-testbed/src/proofing/cli.py:325` is
-a false positive. To dismiss a finding:
+The gitleaks `a.token` hit in `proofing-testbed/src/proofing/cli.py:325`
+and the Semgrep Telegram-key hits in `cases.json` and
+`admission_test.rego` are false positives. The sync job closes those
+issues with the `false-positive` label and the baseline reason. To dismiss
+another finding:
 
 1. Add the `false-positive` label to the issue.
 2. Close the issue with a comment that states the reason.
