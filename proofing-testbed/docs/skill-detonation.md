@@ -21,6 +21,7 @@ The `skill-detonation` GitHub Actions job detonates the sample skills and upload
 - the full action trace JSONL
 - the coverage report
 - the verdict (`PASS`, `FAIL`, `INCONCLUSIVE`, or `DORMANT_CODE`)
+- per-variant `sink-readiness.json`, including whether the sink start was retried
 
 The job summary lists the per-sample verdict and whether host-side `strace` attached. Published counts must cite that CI run URL.
 
