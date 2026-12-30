@@ -136,7 +136,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/proofing-testbed/src
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
-          python3 -m proofing export-oscal --out /tmp/oscal --collect-runtime \
+          python3 -m thread_proof export-oscal --out /tmp/oscal --collect-runtime \
             --ci-run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           FOLDER=$(python3 - <<'PY'
           import json, os, ssl, urllib.request
@@ -152,7 +152,7 @@ jobs:
           print(rows[0]["id"])
           PY
           )
-          python3 -m proofing ciso-push \
+          python3 -m thread_proof ciso-push \
             --results /tmp/oscal/internal-results.json \
             --url "$CISO_URL" \
             --token "$(cat "$RUNNER_TEMP/ciso/pat.txt")" \

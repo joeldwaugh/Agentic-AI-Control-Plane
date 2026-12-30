@@ -35,7 +35,7 @@ class GroupingTests(unittest.TestCase):
 
     def test_chmod_lines_and_tools_become_one_issue(self):
         groups = sync.group_findings(load_findings(), fetch_osv=False)
-        key = "code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189"
+        key = "code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189"
         self.assertIn(key, groups)
         self.assertEqual(len(groups[key]["members"]), 10)
         self.assertEqual(groups[key]["tools"], ["bandit", "codeql"])
@@ -80,7 +80,7 @@ class MigrationTests(unittest.TestCase):
             {
                 "tool": "gitleaks",
                 "id": "generic-api-key",
-                "path": "proofing-testbed/src/proofing/cli.py",
+                "path": "proofing-testbed/src/thread_proof/cli.py",
                 "line": 325,
                 "severity": "high",
                 "justification": "False positive: a.token is a CLI argument passed to the optional CISO adapter, not a committed credential.",
@@ -103,7 +103,7 @@ class MigrationTests(unittest.TestCase):
                 "number": 99,
                 "state": "closed",
                 "labels": [{"name": "false-positive"}],
-                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189\n",
             }
         )
         plan = sync.migration_plan(issues, groups, rows)
@@ -118,13 +118,13 @@ class MigrationTests(unittest.TestCase):
                 "number": 16,
                 "state": "open",
                 "labels": [{"name": "security"}],
-                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189\n",
             },
             {
                 "number": 17,
                 "state": "closed",
                 "labels": [{"name": "security"}, {"name": "duplicate"}],
-                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189\n",
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189\n",
             },
             {
                 "number": 27,
@@ -166,9 +166,25 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(by_issue[54]["canonical"], 38)
         mutating = {"close-duplicate", "close-not-gate-high", "close-false-positive"}
         self.assertFalse(any(row["action"] in mutating for row in first["mapping"]))
-        self.assertEqual(first["canonical_for_group"]["code|overly-permissive-file|proofing-testbed/src/proofing/skilldet/runner.py|185-189"], 16)
+        self.assertEqual(first["canonical_for_group"]["code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189"], 16)
 
     def test_rewritten_fingerprint_is_not_closed_as_not_gate_high(self):
+        rows = load_findings()
+        groups = sync.group_findings(rows, fetch_osv=False)
+        issues = [
+            {
+                "number": 16,
+                "state": "open",
+                "labels": [{"name": "security"}],
+                "body": "security-finding-fingerprint: code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189\n",
+            }
+        ]
+        plan = sync.migration_plan(issues, groups, rows)
+        row = next(item for item in plan["mapping"] if item["issue"] == 16)
+        self.assertEqual(row["action"], "keep-canonical")
+        self.assertNotEqual(row["action"], "close-not-gate-high")
+
+    def test_path_migration_keeps_moved_runner_issue(self):
         rows = load_findings()
         groups = sync.group_findings(rows, fetch_osv=False)
         issues = [
@@ -182,7 +198,15 @@ class MigrationTests(unittest.TestCase):
         plan = sync.migration_plan(issues, groups, rows)
         row = next(item for item in plan["mapping"] if item["issue"] == 16)
         self.assertEqual(row["action"], "keep-canonical")
-        self.assertNotEqual(row["action"], "close-not-gate-high")
+        self.assertEqual(
+            plan["canonical_for_group"]["code|overly-permissive-file|proofing-testbed/src/thread_proof/skilldet/runner.py|185-189"],
+            16,
+        )
+        summary = sync.dry_run_summary(issues, groups, plan)
+        self.assertEqual(summary["created"], len(groups) - 1)
+        self.assertEqual(summary["updated"], 1)
+        self.assertEqual(summary["closed"], 0)
+        self.assertEqual(summary["reopened"], 0)
 
 
 if __name__ == "__main__":

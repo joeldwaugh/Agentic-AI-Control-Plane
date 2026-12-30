@@ -14,6 +14,8 @@ This is a vendor-neutral reference architecture for running AI agents safely ins
 
 **Codenames.** Holdthread is the umbrella (*Secure Agentic Architecture*). This repository is Wardthread, the Agentic AI Control Plane. Proofthread is the proofing framework and testbed in this repository. Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification. Repository names stay as they are.
 
+**THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. The testbed distribution is `thread-proof` and the import package is `thread_proof`. The previous `proofing` import path and CLI remain as compatibility aliases. See [naming-map.md](naming-map.md). Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
+
 The design rule that runs through every section: **the worst thing an agent could physically or financially cause sets the controls it gets.** Life safety sits at the top of that scale. If a control pattern holds up where a mistake could hurt someone, it can be relaxed with care for lower-consequence work. The reverse is not true.
 
 ## Contents
@@ -34,7 +36,8 @@ The design rule that runs through every section: **the worst thing an agent coul
 | B | [appendix-b-glossary.md](appendix-b-glossary.md) | Terms and acronyms |
 | C | [appendix-c-supply-chain-and-ingestion-trust.md](appendix-c-supply-chain-and-ingestion-trust.md) | Supply-chain and ingestion trust: provenance, quarantine, admission, and runtime containment |
 | — | [proofing-framework/](proofing-framework/README.md) | Proofing Framework Draft 0.3: how an adopter proves an agent meets these requirements before release |
-| — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
+| — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `thread-proof` / `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
+| — | [naming-map.md](naming-map.md) | THREAD Architecture public names, code names, and frozen wire identifiers |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
 | — | [docs/security-scanning.md](docs/security-scanning.md) | Open-source vulnerability scanning, gating, and triage |

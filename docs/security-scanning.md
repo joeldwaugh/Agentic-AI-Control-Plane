@@ -51,7 +51,7 @@ would report expected true positives.
 | `proofing-testbed/fixtures/skills/malicious-notes-helper/` | Skill-detonation sample with a hex-encoded local payload and fake canary credentials. |
 | `proofing-testbed/fixtures/skills/malicious-notes-prose/` | Skill-detonation sample with exfil instructions in prose and fake canary credentials. |
 | `proofing-testbed/fixtures/skills/gated-calendar-notes/` | Gated skill-detonation sample that reads fake canary credentials on a trigger date. |
-| `proofing-testbed/src/proofing/skilldet/bait.py` | Planter for unique per-run canary tokens. Secret scanners only. |
+| `proofing-testbed/src/thread_proof/skilldet/bait.py` | Planter for unique per-run canary tokens. Secret scanners only. |
 | `proofing-testbed/tests/test_skilldet.py` | Unit test uses a fake `canary_aws_deadbeef` marker. Secret scanners only. |
 | `.cache-advisory/` | Runtime fetch cache for MaliciousAgentSkillsBench. Samples are never committed. |
 
@@ -131,7 +131,7 @@ root-cause mapping. Pushes to `main`, the weekly schedule, and
 
 ### Dismissing a false positive
 
-The gitleaks `a.token` hit in `proofing-testbed/src/proofing/cli.py:325`
+The gitleaks `a.token` hit in `proofing-testbed/src/thread_proof/cli.py:325`
 and the Semgrep Telegram-key hits in `cases.json` and
 `admission_test.rego` are false positives. The sync job closes those
 issues with the `false-positive` label and the baseline reason. To dismiss

@@ -17,7 +17,7 @@ paths = [
   '''proofing-testbed/fixtures/skills/gated-calendar-notes/''',
   # Lurethread bait planter writes unique per-run canary tokens. The source
   # contains credential file shapes, not live secrets.
-  '''proofing-testbed/src/proofing/skilldet/bait\.py$''',
+  '''proofing-testbed/src/thread_proof/skilldet/bait\.py$''',
   # Unit test uses a fake canary marker string, not a real AWS key.
   '''proofing-testbed/tests/test_skilldet\.py$''',
   # MASB samples are fetched at runtime and must never be committed. Ignore

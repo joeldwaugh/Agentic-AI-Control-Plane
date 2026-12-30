@@ -1,4 +1,4 @@
-from proofing.cli import main
+from thread_proof.cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

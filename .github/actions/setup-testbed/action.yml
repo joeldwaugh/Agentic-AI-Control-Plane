@@ -1,5 +1,5 @@
-name: Set up proofing testbed
-description: Install Python, the pinned OPA binary, and the testbed package.
+name: Set up Proofthread testbed
+description: Install Python, the pinned OPA binary, and the thread-proof testbed package.
 
 inputs:
   python-version:

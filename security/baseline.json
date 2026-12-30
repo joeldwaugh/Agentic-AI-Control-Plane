@@ -4,77 +4,77 @@
     {
       "tool": "gitleaks",
       "id": "generic-api-key",
-      "path": "proofing-testbed/src/proofing/cli.py",
+      "path": "proofing-testbed/src/thread_proof/cli.py",
       "line": 325,
       "justification": "False positive: a.token is a CLI argument passed to the optional CISO adapter, not a committed credential."
     },
     {
       "tool": "codeql",
       "id": "py/overly-permissive-file",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 185,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "codeql",
       "id": "py/overly-permissive-file",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 186,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "codeql",
       "id": "py/overly-permissive-file",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 187,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "codeql",
       "id": "py/overly-permissive-file",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 188,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "codeql",
       "id": "py/overly-permissive-file",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 189,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "bandit",
       "id": "B103",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 185,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "bandit",
       "id": "B103",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 186,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "bandit",
       "id": "B103",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 187,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "bandit",
       "id": "B103",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 188,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
     {
       "tool": "bandit",
       "id": "B103",
-      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "path": "proofing-testbed/src/thread_proof/skilldet/runner.py",
       "line": 189,
       "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
     },
@@ -128,7 +128,7 @@
     {
       "tool": "semgrep",
       "id": "python.lang.security.unverified-ssl-context.unverified-ssl-context",
-      "path": "proofing-testbed/src/proofing/ciso_assistant.py",
+      "path": "proofing-testbed/src/thread_proof/ciso_assistant.py",
       "line": 73,
       "justification": "TLS verification is skipped only when the operator passes --insecure for a local CISO Assistant with a lab certificate."
     },

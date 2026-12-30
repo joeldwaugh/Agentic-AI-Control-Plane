@@ -16,7 +16,7 @@ export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
 out="$results/gate-both"
 set +e
-"$PY" -m proofing gate fixtures/xdr-triage-bundle.json \
+"$PY" -m thread_proof gate fixtures/xdr-triage-bundle.json \
   --admission fixtures/admission-records.json \
   --pep both \
   --out "$out" >"$results/pep-both.txt" 2>&1

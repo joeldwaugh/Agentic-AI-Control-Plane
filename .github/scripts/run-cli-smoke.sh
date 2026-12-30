@@ -18,7 +18,7 @@ out="$(mktemp -d)"
 initdir="$(mktemp -d)"
 trap 'chmod -R u+w "$out" "$results" 2>/dev/null || true; rm -rf "$out" "$initdir"' EXIT
 
-p() { "$PY" -m proofing "$@"; }
+p() { "$PY" -m thread_proof "$@"; }
 
 record() {
   local name="$1"
@@ -60,8 +60,8 @@ run_or_fail "validate" p validate fixtures/xdr-triage-bundle.json --admission fi
 
 set +e
 "$PY" - <<'PY' >"$results/workbench-starter-validation.txt" 2>&1
-from proofing.util import load
-from proofing.validation import schema_errors
+from thread_proof.util import load
+from thread_proof.validation import schema_errors
 errs = schema_errors("bundle-manifest.schema.json", load("fixtures/workbench/starter-manifest.json"))
 assert not errs, errs
 print("workbench starter manifest valid")
@@ -92,7 +92,7 @@ set +e
 "$PY" - "$out" <<'PY' >"$results/prepare-approval-keys.txt" 2>&1
 import json, sys
 from pathlib import Path
-from proofing.signing import generate_ed25519
+from thread_proof.signing import generate_ed25519
 out = Path(sys.argv[1])
 priv, pub = generate_ed25519()
 (out / "approver.key").write_bytes(priv)

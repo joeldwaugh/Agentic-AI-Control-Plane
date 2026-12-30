@@ -1,0 +1,9 @@
+{
+  "comment": "Map finding paths after the Proofthread package move so issue sync updates existing Issues instead of opening duplicates.",
+  "prefixes": [
+    {
+      "from": "proofing-testbed/src/proofing/",
+      "to": "proofing-testbed/src/thread_proof/"
+    }
+  ]
+}

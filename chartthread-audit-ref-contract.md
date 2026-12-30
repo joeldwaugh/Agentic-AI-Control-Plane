@@ -2,7 +2,7 @@
 
 **Draft 0.1.** 29 December 2026.
 
-**Licence:** CC BY-NC 4.0 for this prose. The verifier in `proofing-testbed/src/proofing/audit_ref.py` is Apache-2.0.
+**Licence:** CC BY-NC 4.0 for this prose. The verifier in `proofing-testbed/src/thread_proof/audit_ref.py` is Apache-2.0.
 
 This contract closes the Wardthread side of gap G9 (Chartthread open item OI-03). The Admin MCP change itself belongs in `joeldwaugh/Cyber-Knowledge-Graph`. Until that lands, Chartthread MUST treat an unverified `gateway_audit_ref` as untrusted.
 

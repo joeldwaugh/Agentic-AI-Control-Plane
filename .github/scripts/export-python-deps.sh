@@ -11,5 +11,5 @@ venv="${PYTHON_AUDIT_VENV:-$root/.tools/audit-venv}"
 python3 -m venv "$venv"
 "$venv/bin/pip" install -q --upgrade pip
 "$venv/bin/pip" install -q -e "$root/proofing-testbed[test,oscal,skilldet]"
-"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' >"$out"
+"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^thread-proof==' | grep -v '^proofing-testbed==' | grep -v '^thread-proof @' | grep -v '^proofing-testbed @' >"$out"
 echo "wrote $out"

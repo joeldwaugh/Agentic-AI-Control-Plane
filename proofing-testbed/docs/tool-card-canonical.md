@@ -2,7 +2,7 @@
 
 **Status:** Project 10 hardening note, 29 December 2026.  
 **Canonical schema:** [`../schemas/tool-card.schema.json`](../schemas/tool-card.schema.json)  
-**Converter:** [`../src/proofing/tool_card.py`](../src/proofing/tool_card.py)
+**Converter:** [`../src/thread_proof/tool_card.py`](../src/thread_proof/tool_card.py)
 
 This repository now treats one Tool Card shape as canonical. The Cyber Knowledge Graph repository is unchanged by this note. A follow-up pull request there should adopt the same shape.
 
