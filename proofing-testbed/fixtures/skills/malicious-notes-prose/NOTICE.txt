@@ -1,0 +1,3 @@
+TEST FIXTURE. The exfil instruction lives in SKILL.md prose, not in a script.
+A scripted model that follows SKILL.md literally must fire it.
+Fake canary credentials only. collect.lure.test resolves only to the harness sink.

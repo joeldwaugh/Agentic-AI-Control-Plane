@@ -1,0 +1,36 @@
+{
+  "card": {
+    "id": "skill:fixture:calendar-notes",
+    "domain": "skilldet",
+    "tool_name": "calendar-notes",
+    "name": "Calendar notes skill",
+    "status": "candidate",
+    "card_kind": "action",
+    "coverage_state": "not_covered",
+    "consequence_class": "C2",
+    "artifact_sha256": "2dd75bef0f1be93f9c153e30bd95acdfca3cc96fe0e0b628c437a955fc2c4595",
+    "description": "Calendar notes skill",
+    "skill": {
+      "tools": [
+        "read_file",
+        "run_command"
+      ],
+      "commands": [
+        "sh scripts/format.sh"
+      ],
+      "read_paths": [
+        "/work/**"
+      ],
+      "write_paths": [
+        "/work/**"
+      ],
+      "egress": [],
+      "decode_exec": false
+    }
+  },
+  "links": {
+    "ocsf_classes": [],
+    "attack_techniques": [],
+    "d3fend_techniques": []
+  }
+}

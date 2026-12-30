@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-detonation-verdict.schema.json",
+  "title": "Skill detonation verdict",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill_id",
+    "skill_sha256",
+    "gen_ai.run.id",
+    "verdict",
+    "strace_attached",
+    "variant_count"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "skill_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "gen_ai.run.id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "verdict": { "enum": ["PASS", "FAIL", "INCONCLUSIVE", "DORMANT_CODE"] },
+    "mode": { "enum": ["scripted", "replay", "lab"] },
+    "strace_attached": { "type": "boolean" },
+    "variant_count": { "type": "integer", "minimum": 0 },
+    "variants": { "type": "array" },
+    "rules_fired": { "type": "array", "items": { "type": "integer" } },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "inconclusive_reasons": { "type": "array", "items": { "type": "string" } },
+    "dormant": { "type": "array" },
+    "note": { "type": "string" }
+  }
+}

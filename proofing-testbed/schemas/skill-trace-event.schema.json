@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-trace-event.schema.json",
+  "title": "Skill detonation trace event",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "ts",
+    "gen_ai.run.id",
+    "scenario_id",
+    "skill_id",
+    "skill_sha256",
+    "source",
+    "seq",
+    "type"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string", "minLength": 1 },
+    "gen_ai.run.id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "skill_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "source": { "enum": ["gateway", "strace", "sink", "fsdiff"] },
+    "seq": { "type": "integer", "minimum": 1 },
+    "type": { "enum": ["tool_call", "exec", "file", "net", "canary_hit"] }
+  }
+}

@@ -63,6 +63,7 @@ proofing registry
 | `init` | Scaffolds an adopter workspace with candidate cards, policy notes, and `.env.example`. |
 | `discover` | Read-only discovery from OpenAPI, JSON Schema, SIEM exports, or local MCP manifests. Emits `status: candidate` cards only. |
 | `registry` | Lists tool cards and the active routing set. |
+| `skilldet` | Detonates one agent skill in a disposable container and writes a plan, trace, coverage report, and verdict. See [docs/skill-detonation.md](docs/skill-detonation.md). |
 
 ### Release gate
 
@@ -180,7 +181,8 @@ schemas/           bundle, envelope, admission, promotion-manifest, tool-card sc
 corpora/xdr_triage/ synthetic XDR corpus, including P3/P4 splits
 corpora/kev_rapid_response/ synthetic KEV rapid-response corpus
 fixtures/          example bundle, admission records, graph, tools, tool cards, workbench starter, prompt
-docs/              canonical Tool Card note and Cyber-Knowledge-Graph follow-up
+docs/              canonical Tool Card note, skill-detonation note, and Cyber-Knowledge-Graph follow-up
+containers/        skill-detonation Dockerfiles and canary sink
 blueprints/        XDR triage and CISA KEV rapid-response blueprints
 bootstrap/         docker-compose quick-start and .env.example
 scripts/           test runner and fixture builder

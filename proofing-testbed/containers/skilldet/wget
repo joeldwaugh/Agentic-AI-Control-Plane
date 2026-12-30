@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bound wget so a blocked or captured canary fetch cannot hang the detonation.
+exec /usr/bin/wget --timeout=5 --tries=1 "$@"

@@ -54,6 +54,18 @@
         "facts_source": { "type": "string" },
         "valid_from": { "type": "string" },
         "valid_to": { "type": "string" },
+        "skill": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "tools": { "type": "array", "items": { "type": "string" } },
+            "commands": { "type": "array", "items": { "type": "string" } },
+            "read_paths": { "type": "array", "items": { "type": "string" } },
+            "write_paths": { "type": "array", "items": { "type": "string" } },
+            "egress": { "type": "array", "items": { "type": "string" } },
+            "decode_exec": { "type": "boolean" }
+          }
+        },
         "admission": {
           "type": "object",
           "additionalProperties": false,
