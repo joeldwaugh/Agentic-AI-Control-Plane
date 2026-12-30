@@ -13,6 +13,7 @@ dependencies = ["jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+skilldet = ["coverage>=7.6"]
 agentdojo = ["agentdojo==0.1.35"]
 pysigma = ["pysigma>=0.11"]
 sigstore = ["sigstore>=3"]
@@ -30,9 +31,10 @@ packages = ["src/proofing"]
 "fixtures" = "proofing/_data/fixtures"
 "bootstrap" = "proofing/_data/bootstrap"
 "blueprints" = "proofing/_data/blueprints"
+"containers" = "proofing/_data/containers"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "docs", "tests", "scripts", "README.md", "Makefile"]
+include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "containers", "docs", "tests", "scripts", "README.md", "Makefile"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

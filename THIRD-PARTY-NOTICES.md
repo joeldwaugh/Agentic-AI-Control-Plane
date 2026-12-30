@@ -43,6 +43,11 @@ None. No third-party source, schema dump, or dataset is committed.
 | [Cedar](https://github.com/cedar-policy/cedar) | Policy language used by `.cedar` files | Apache-2.0 | Cedar Policy project |
 | [Cosign](https://github.com/sigstore/cosign) | Optional Sigstore verification path | Apache-2.0 | Sigstore project |
 | Python 3.11+ and image `python:3.12-slim` | Runtime and bootstrap | PSF License | Python Software Foundation; Debian base image keeps its own licenses |
+| [Docker Engine](https://github.com/moby/moby) | Disposable skill-detonation containers and `--internal` networks | Apache-2.0 | Moby / Docker project. Called as an external program; not vendored. |
+| [strace](https://github.com/strace/strace) | Host-side syscall trace of the skill process tree | LGPL-2.1-or-later | strace contributors. Called as an external program; not vendored. |
+| [libfaketime / faketime](https://github.com/wolfcw/libfaketime) | Date override for gated skill variants | GPL-2.0 | Wolfgang Hommel and contributors. Called as an external program; not vendored. |
+| [coverage.py](https://github.com/nedbat/coveragepy) | Python line coverage for skill scripts | Apache-2.0 | Ned Batchelder and coverage.py contributors |
+| [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) | Optional offline static pre-filter (`cisco-ai-skill-scanner==2.3.4`); LLM, VirusTotal, and cloud analyzers stay off | Apache-2.0 | Cisco Systems, Inc. and its affiliates. Not vendored. |
 
 ## Datasets
 

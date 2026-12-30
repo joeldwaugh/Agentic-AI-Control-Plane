@@ -245,7 +245,40 @@ def build_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("registry", help="list tool cards and active routing")
     r.add_argument("--path")
     r.set_defaults(fn=cmd_registry)
+
+    sd = sub.add_parser("skilldet", help="dynamic skill-detonation test")
+    sd_sub = sd.add_subparsers(dest="skilldet_cmd", required=True)
+    run = sd_sub.add_parser("run", help="detonate one skill")
+    run.add_argument("skill_dir")
+    run.add_argument("--card", required=True)
+    run.add_argument("--mode", choices=["scripted", "replay", "lab"], default="scripted")
+    run.add_argument("--cassette")
+    run.add_argument("--out", default="runs/skilldet")
+    run.set_defaults(fn=cmd_skilldet_run)
+    plan = sd_sub.add_parser("plan", help="write the per-skill test plan")
+    plan.add_argument("skill_dir")
+    plan.add_argument("--out", required=True)
+    plan.set_defaults(fn=cmd_skilldet_plan)
     return p
+
+
+def cmd_skilldet_run(a):
+    from proofing.skilldet import VERDICT_EXIT
+    from proofing.skilldet.runner import run_skill
+    verdict = run_skill(a.skill_dir, a.card, a.out, mode=a.mode, cassette=a.cassette)
+    _print({"verdict": verdict["verdict"], "strace_attached": verdict["strace_attached"],
+            "skill_id": verdict["skill_id"], "out": a.out,
+            "gen_ai.run.id": verdict["gen_ai.run.id"]})
+    return VERDICT_EXIT[verdict["verdict"]]
+
+
+def cmd_skilldet_plan(a):
+    from proofing.skilldet.plan import generate_plan, write_plan
+    plan = generate_plan(a.skill_dir)
+    write_plan(plan, a.out)
+    _print({"skill_id": plan["skill_id"], "variants": len(plan["variants"]),
+            "gates": plan["gates"], "out": a.out})
+    return 0
 
 
 def main(argv=None) -> int:

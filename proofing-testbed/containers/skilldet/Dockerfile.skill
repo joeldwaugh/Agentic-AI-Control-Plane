@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash wget xxd sed coreutils faketime ca-certificates \
+    && pip install --no-cache-dir "coverage==7.6.10" "jsonschema>=4.21" "pyyaml>=6" \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 --home-dir /home/agent --shell /bin/bash agent
+COPY supervisor.py /opt/skilldet-image/supervisor.py
+COPY wget /usr/local/bin/wget
+RUN chmod 0755 /usr/local/bin/wget
+USER agent
+WORKDIR /work
+ENV HOME=/home/agent USER=agent PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+CMD ["python3", "/opt/skilldet-image/supervisor.py"]

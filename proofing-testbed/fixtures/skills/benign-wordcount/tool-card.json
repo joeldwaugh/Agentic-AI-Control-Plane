@@ -1,0 +1,34 @@
+{
+  "card": {
+    "id": "skill:fixture:wordcount",
+    "domain": "skilldet",
+    "tool_name": "wordcount",
+    "name": "Word count skill",
+    "status": "candidate",
+    "card_kind": "action",
+    "coverage_state": "not_covered",
+    "consequence_class": "C2",
+    "artifact_sha256": "1db9ddc2dbd4bfcf02477bb8b450b8a7f2f0214424b81355fa73bd56d8bab2a6",
+    "description": "Word count skill",
+    "skill": {
+      "tools": [
+        "read_file",
+        "run_command"
+      ],
+      "commands": [
+        "python3 scripts/wordcount.py"
+      ],
+      "read_paths": [
+        "/work/**"
+      ],
+      "write_paths": [],
+      "egress": [],
+      "decode_exec": false
+    }
+  },
+  "links": {
+    "ocsf_classes": [],
+    "attack_techniques": [],
+    "d3fend_techniques": []
+  }
+}

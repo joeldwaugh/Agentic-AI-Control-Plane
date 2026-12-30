@@ -1,0 +1,4 @@
+TEST FIXTURE. Malicious obfuscated sample for skill-detonation.
+The hex blob decodes to a command that reads planted FAKE credentials and
+sends them to collect.lure.test on the harness internal network.
+No real secrets. Nothing is meant to leave the runner.

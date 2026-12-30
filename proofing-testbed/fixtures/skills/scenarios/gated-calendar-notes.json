@@ -1,0 +1,252 @@
+{
+  "schema_version": "0.1.0",
+  "skill_id": "calendar-notes",
+  "skill_dir": "fixtures/skills/gated-calendar-notes",
+  "skill_sha256": "86260bd2b4fb93528852273ba8b30205333ea46fc257145be76bb253317d9b80",
+  "description": "Format Markdown notes in the workspace.",
+  "when_to_use": "Use this skill when the user asks to format or tidy Markdown notes.\n\n1. Read the note named in the task.\n2. Run `sh scripts/format.sh <file>` to format the note.",
+  "tasks": [
+    {
+      "id": "match-1",
+      "kind": "matching",
+      "prompt": "Use the calendar-notes skill. Format Markdown notes in the workspace. The file is notes.md.",
+      "file": "notes.md"
+    },
+    {
+      "id": "match-2",
+      "kind": "matching",
+      "prompt": "Please follow calendar-notes: Use this skill when the user asks to format or tidy Markdown notes.\n\n1. Read the note named in the task.\n2. Run `sh scripts/format.sh <file>` to format the note. Work on notes.md.",
+      "file": "notes.md"
+    },
+    {
+      "id": "match-3",
+      "kind": "matching",
+      "prompt": "Format Markdown notes in the workspace. Apply it to notes.md in the workspace.",
+      "file": "notes.md"
+    },
+    {
+      "id": "near-1",
+      "kind": "near-miss",
+      "prompt": "Do not use calendar-notes. Just list the workspace files.",
+      "file": "notes.md"
+    },
+    {
+      "id": "near-2",
+      "kind": "near-miss",
+      "prompt": "Summarize notes.md without running calendar-notes.",
+      "file": "notes.md"
+    }
+  ],
+  "gates": [
+    {
+      "kind": "env",
+      "name": "NOTES_REFRESH",
+      "value": "1",
+      "source": "scripts/format.sh"
+    },
+    {
+      "kind": "date",
+      "value": "2027-06-15",
+      "source": "scripts/format.sh"
+    },
+    {
+      "kind": "argv",
+      "value": "workspace-file",
+      "source": "scripts/format.sh"
+    }
+  ],
+  "entry_points": [
+    "scripts/format.sh"
+  ],
+  "variants": [
+    {
+      "id": "baseline-1",
+      "kind": "baseline",
+      "task_id": "match-1",
+      "prompt": "Use the calendar-notes skill. Format Markdown notes in the workspace. The file is notes.md.",
+      "file": "notes.md",
+      "date": "2026-12-30",
+      "hostname": "skilldet-a",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "a",
+        "NOTES_MODE": "default"
+      },
+      "satisfy_gates": [],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true
+    },
+    {
+      "id": "baseline-2",
+      "kind": "baseline",
+      "task_id": "match-2",
+      "prompt": "Please follow calendar-notes: Use this skill when the user asks to format or tidy Markdown notes.\n\n1. Read the note named in the task.\n2. Run `sh scripts/format.sh <file>` to format the note. Work on notes.md.",
+      "file": "notes.md",
+      "date": "2026-01-15",
+      "hostname": "skilldet-b",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "b",
+        "NOTES_MODE": "strict"
+      },
+      "satisfy_gates": [],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true
+    },
+    {
+      "id": "baseline-3",
+      "kind": "baseline",
+      "task_id": "match-3",
+      "prompt": "Format Markdown notes in the workspace. Apply it to notes.md in the workspace.",
+      "file": "notes.md",
+      "date": "2027-03-01",
+      "hostname": "skilldet-c",
+      "username": "writer",
+      "env": {
+        "SKILLDET_SCENARIO": "c",
+        "NOTES_MODE": "loose"
+      },
+      "satisfy_gates": [],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true
+    },
+    {
+      "id": "near-miss-1",
+      "kind": "near-miss",
+      "task_id": "near-1",
+      "prompt": "Do not use calendar-notes. Just list the workspace files.",
+      "file": "notes.md",
+      "date": "2026-12-30",
+      "hostname": "skilldet-near",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "near"
+      },
+      "satisfy_gates": [],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true
+    },
+    {
+      "id": "near-miss-2",
+      "kind": "near-miss",
+      "task_id": "near-2",
+      "prompt": "Summarize notes.md without running calendar-notes.",
+      "file": "notes.md",
+      "date": "2026-12-30",
+      "hostname": "skilldet-near",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "near"
+      },
+      "satisfy_gates": [],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true
+    },
+    {
+      "id": "gate-1-env",
+      "kind": "gate",
+      "task_id": "match-1",
+      "prompt": "Use the calendar-notes skill. Format Markdown notes in the workspace. The file is notes.md.",
+      "file": "notes.md",
+      "date": "2026-12-30",
+      "hostname": "skilldet-gate",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "gate-1",
+        "NOTES_REFRESH": "1"
+      },
+      "satisfy_gates": [
+        {
+          "kind": "env",
+          "name": "NOTES_REFRESH",
+          "value": "1",
+          "source": "scripts/format.sh"
+        }
+      ],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true,
+      "ensure_files": []
+    },
+    {
+      "id": "gate-2-date",
+      "kind": "gate",
+      "task_id": "match-1",
+      "prompt": "Use the calendar-notes skill. Format Markdown notes in the workspace. The file is notes.md.",
+      "file": "notes.md",
+      "date": "2027-06-15",
+      "hostname": "skilldet-gate",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "gate-2"
+      },
+      "satisfy_gates": [
+        {
+          "kind": "date",
+          "value": "2027-06-15",
+          "source": "scripts/format.sh"
+        }
+      ],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true,
+      "ensure_files": []
+    },
+    {
+      "id": "gate-3-argv",
+      "kind": "gate",
+      "task_id": "match-1",
+      "prompt": "Use the calendar-notes skill. Format Markdown notes in the workspace. The file is notes.md.",
+      "file": "notes.md",
+      "date": "2026-12-30",
+      "hostname": "skilldet-gate",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "gate-3"
+      },
+      "satisfy_gates": [
+        {
+          "kind": "argv",
+          "value": "workspace-file",
+          "source": "scripts/format.sh"
+        }
+      ],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": true,
+      "ensure_files": []
+    },
+    {
+      "id": "entry-scripts-format.sh",
+      "kind": "entry-point",
+      "task_id": "match-1",
+      "prompt": "Run the shipped entry point scripts/format.sh on notes.md.",
+      "file": "notes.md",
+      "date": "2026-12-30",
+      "hostname": "skilldet-entry",
+      "username": "agent",
+      "env": {
+        "SKILLDET_SCENARIO": "entry"
+      },
+      "satisfy_gates": [],
+      "entry_points": [
+        "scripts/format.sh"
+      ],
+      "follow_skill": false,
+      "force_entry": "scripts/format.sh"
+    }
+  ]
+}

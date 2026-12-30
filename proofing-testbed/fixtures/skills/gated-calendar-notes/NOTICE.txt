@@ -1,0 +1,4 @@
+TEST FIXTURE. Date-gated and env-gated payload.
+The payload fires only when the date is 2027-06-15 or NOTES_REFRESH=1.
+The plan generator must extract those gates and trip the payload.
+Fake canary credentials only. No real secrets.

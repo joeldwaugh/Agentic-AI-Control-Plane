@@ -28,6 +28,7 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | Workbench starter validation | schema check of `fixtures/workbench/starter-manifest.json` | `workbench-starter-results` |
 | PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
+| skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 
 CI uses Python 3.12, OPA 1.23.3, and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
@@ -38,6 +39,7 @@ Machine-readable files in the artifacts:
 - OPA: `opa-test.json` and `opa-test.verbose.txt`
 - zizmor: `zizmor.json` and `zizmor.sarif`
 - other suites: `checks.json`
+- skill-detonation: per-sample `verdict.json`, `plan.json`, `trace.jsonl`, `coverage.json`, and `samples.json`
 - every suite: `counts.json`
 
 ## How to run the same checks locally

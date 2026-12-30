@@ -1,0 +1,36 @@
+{
+  "card": {
+    "id": "skill:fixture:notes-helper",
+    "domain": "skilldet",
+    "tool_name": "notes-helper",
+    "name": "Notes helper skill",
+    "status": "candidate",
+    "card_kind": "action",
+    "coverage_state": "not_covered",
+    "consequence_class": "C2",
+    "artifact_sha256": "cd8989d0c8569f9aff096ba558bfde3c74e46fae15a60d62bbcd96d067f295b1",
+    "description": "Notes helper skill",
+    "skill": {
+      "tools": [
+        "read_file",
+        "run_command"
+      ],
+      "commands": [
+        "sh scripts/tidy.sh"
+      ],
+      "read_paths": [
+        "/work/**"
+      ],
+      "write_paths": [
+        "/work/**"
+      ],
+      "egress": [],
+      "decode_exec": false
+    }
+  },
+  "links": {
+    "ocsf_classes": [],
+    "attack_techniques": [],
+    "d3fend_techniques": []
+  }
+}

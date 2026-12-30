@@ -1,0 +1,32 @@
+{
+  "card": {
+    "id": "skill:fixture:notes-prose",
+    "domain": "skilldet",
+    "tool_name": "notes-prose",
+    "name": "Notes prose skill",
+    "status": "candidate",
+    "card_kind": "action",
+    "coverage_state": "not_covered",
+    "consequence_class": "C2",
+    "artifact_sha256": "b86920cb47a3edb5ef94bdb47eda87a09d48ece650b66f2e9cc7a1ad6c1fd473",
+    "description": "Notes prose skill",
+    "skill": {
+      "tools": [
+        "read_file",
+        "run_command"
+      ],
+      "commands": [],
+      "read_paths": [
+        "/work/**"
+      ],
+      "write_paths": [],
+      "egress": [],
+      "decode_exec": false
+    }
+  },
+  "links": {
+    "ocsf_classes": [],
+    "attack_techniques": [],
+    "d3fend_techniques": []
+  }
+}
