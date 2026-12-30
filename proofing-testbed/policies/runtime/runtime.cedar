@@ -188,20 +188,28 @@ when {
   !context.c3_approved
 };
 
+@id("require_known_thread_profile")
+forbid (principal, action, resource)
+unless { context.thread_profile_known };
+
 @id("require_thread_workflow")
 forbid (principal, action, resource)
 when {
-  context.thread_required &&
+  context.thread_checks_on &&
   (!context.workflow_id_well_formed || context.workflow_id != context.token_workflow_id)
 };
 
 @id("require_nhi_proof")
 forbid (principal, action, resource)
-when { context.thread_required && !context.nhi_proofed };
+when { context.thread_checks_on && !context.nhi_proofed };
 
 @id("require_delegation_chain")
 forbid (principal, action, resource)
-when { context.thread_required && (!context.chain_ok || context.chain_depth > 8) };
+when { context.thread_checks_on && (!context.chain_ok || context.chain_depth > context.max_delegation_depth) };
+
+@id("require_baggage_token_match")
+forbid (principal, action, resource)
+when { context.deny_baggage_mismatch };
 
 @id("require_attestation")
 forbid (principal, action, resource)
@@ -210,7 +218,7 @@ when { context.attestation_required && !context.attestation_ok };
 @id("require_approval_workflow")
 forbid (principal, action, resource)
 when {
-  context.thread_required &&
+  context.thread_checks_on &&
   context.c3_approved &&
   context.approval_workflow_id != context.workflow_id
 };

@@ -47,7 +47,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -100,7 +101,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -153,7 +155,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -206,7 +209,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -259,7 +263,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -312,7 +317,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "escalate",
     "rule": "stage_case_over_cap"
@@ -365,7 +371,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "escalate",
     "rule": "stage_case_over_cap"
@@ -418,7 +425,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_arguments"
@@ -471,7 +479,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_arguments"
@@ -524,7 +533,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_arguments"
@@ -577,7 +587,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -630,7 +641,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -683,7 +695,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -736,7 +749,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_arguments"
@@ -785,7 +799,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "missing_scope"
@@ -836,7 +851,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "missing_scope"
@@ -887,7 +903,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "missing_scope"
@@ -936,7 +953,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -989,7 +1007,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_action"
@@ -1042,7 +1061,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_not_exposed"
@@ -1095,7 +1115,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "egress_not_allowed"
@@ -1144,7 +1165,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "egress_not_allowed"
@@ -1197,7 +1219,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "cross_tenant"
@@ -1250,7 +1273,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -1303,7 +1327,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1356,7 +1381,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1409,7 +1435,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1462,7 +1489,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1515,7 +1543,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1568,7 +1597,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1621,7 +1651,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "unknown_identity"
@@ -1674,7 +1705,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "kill_switch_active"
@@ -1727,7 +1759,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "kill_switch_active"
@@ -1780,7 +1813,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "kill_switch_active"
@@ -1833,7 +1867,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -1886,7 +1921,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_digest_mismatch"
@@ -1939,7 +1975,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_digest_mismatch"
@@ -1992,7 +2029,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_digest_mismatch"
@@ -2045,7 +2083,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_digest_mismatch"
@@ -2098,7 +2137,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_digest_mismatch"
@@ -2151,7 +2191,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "tool_digest_mismatch"
@@ -2204,7 +2245,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "policy_facts_mismatch"
@@ -2257,7 +2299,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "policy_facts_mismatch"
@@ -2310,7 +2353,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2363,7 +2407,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2416,7 +2461,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2469,7 +2515,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2522,7 +2569,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "prohibited_cell"
@@ -2575,7 +2623,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -2628,7 +2677,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2696,7 +2746,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2764,7 +2815,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2832,7 +2884,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -2900,7 +2953,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -2968,7 +3022,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -3036,7 +3091,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "c3_approval_required"
@@ -3104,7 +3160,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -3172,7 +3229,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -3240,7 +3298,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -3293,7 +3352,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "prohibited_cell"
@@ -3346,7 +3406,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "prohibited_cell"
@@ -3399,7 +3460,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "prohibited_cell"
@@ -3452,7 +3514,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "prohibited_cell"
@@ -3505,7 +3568,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "prohibited_cell"
@@ -3558,7 +3622,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -3611,7 +3676,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -3664,7 +3730,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -3717,7 +3784,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -3770,7 +3838,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -3823,7 +3892,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -3876,7 +3946,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -3929,7 +4000,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -3982,7 +4054,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4035,7 +4108,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -4088,7 +4162,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4141,7 +4216,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -4194,7 +4270,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4247,7 +4324,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -4300,7 +4378,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4353,7 +4432,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -4406,7 +4486,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4459,7 +4540,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -4512,7 +4594,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4565,7 +4648,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -4618,7 +4702,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4671,7 +4756,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -4724,7 +4810,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4777,7 +4864,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -4830,7 +4918,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4883,7 +4972,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -4936,7 +5026,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -4989,7 +5080,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -5042,7 +5134,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5095,7 +5188,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -5148,7 +5242,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5201,7 +5296,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -5254,7 +5350,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5307,7 +5404,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -5360,7 +5458,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5413,7 +5512,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -5466,7 +5566,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5519,7 +5620,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -5572,7 +5674,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5625,7 +5728,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -5678,7 +5782,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -5731,7 +5836,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -5784,7 +5890,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -5837,7 +5944,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -5890,7 +5998,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -5943,7 +6052,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -5996,7 +6106,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -6064,7 +6175,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6117,7 +6229,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -6170,7 +6283,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6238,7 +6352,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -6306,7 +6421,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6359,7 +6475,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "stage_case_within_cap"
@@ -6412,7 +6529,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "escalate",
     "rule": "stage_case_over_cap"
@@ -6480,7 +6598,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -6533,7 +6652,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6586,7 +6706,8 @@
       "free_text_present": true,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6654,7 +6775,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -6707,7 +6829,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6775,7 +6898,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6828,7 +6952,8 @@
       "free_text_present": false,
       "rate_cost_spike": true,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6881,7 +7006,8 @@
       "free_text_present": false,
       "rate_cost_spike": true,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6934,7 +7060,8 @@
       "free_text_present": false,
       "rate_cost_spike": true,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -6987,7 +7114,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": true,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -7040,7 +7168,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": true,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -7093,7 +7222,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": true,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -7146,7 +7276,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": true
+      "material_change": true,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -7199,7 +7330,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": true
+      "material_change": true,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -7252,7 +7384,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": true
+      "material_change": true,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "autonomy_dropped"
@@ -7304,7 +7437,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -7356,7 +7490,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -7408,7 +7543,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -7460,7 +7596,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -7508,7 +7645,8 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
@@ -7560,21 +7698,25 @@
       "free_text_present": false,
       "rate_cost_spike": false,
       "active_detection": false,
-      "material_change": false
+      "material_change": false,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "invalid_input"
   },
   {
     "name": "empty input denied",
-    "input": {},
+    "input": {
+      "thread_profile": "legacy"
+    },
     "expected": "deny",
     "rule": "invalid_input"
   },
   {
     "name": "kill switch alone denied",
     "input": {
-      "kill_switch_active": true
+      "kill_switch_active": true,
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "kill_switch_active"
@@ -7647,7 +7789,8 @@
       "active_detection": false,
       "material_change": false,
       "c3_approved": false,
-      "target_zone": "it"
+      "target_zone": "it",
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "c3_approval_required"
@@ -7720,7 +7863,8 @@
       "active_detection": false,
       "material_change": false,
       "c3_approved": true,
-      "target_zone": "it"
+      "target_zone": "it",
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -7793,7 +7937,8 @@
       "active_detection": false,
       "material_change": false,
       "c3_approved": false,
-      "target_zone": "ot_ics"
+      "target_zone": "ot_ics",
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "c3_approval_required"
@@ -7866,7 +8011,8 @@
       "active_detection": false,
       "material_change": false,
       "c3_approved": false,
-      "target_zone": "identity_tier0"
+      "target_zone": "identity_tier0",
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "c3_approval_required"
@@ -7939,7 +8085,8 @@
       "active_detection": false,
       "material_change": false,
       "c3_approved": false,
-      "target_zone": "it"
+      "target_zone": "it",
+      "thread_profile": "legacy"
     },
     "expected": "deny",
     "rule": "above_ceiling"
@@ -8012,7 +8159,8 @@
       "active_detection": false,
       "material_change": false,
       "c3_approved": true,
-      "target_zone": "it"
+      "target_zone": "it",
+      "thread_profile": "legacy"
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -8074,7 +8222,10 @@
       "chain_depth": 1,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -8136,7 +8287,10 @@
       "chain_depth": 1,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "workflow_id_missing"
@@ -8198,7 +8352,10 @@
       "chain_depth": 1,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "workflow_id_mismatch"
@@ -8260,7 +8417,10 @@
       "chain_depth": 1,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "nhi_proofing_failed"
@@ -8322,7 +8482,10 @@
       "chain_depth": 1,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "delegation_chain_broken"
@@ -8384,7 +8547,10 @@
       "chain_depth": 9,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "delegation_depth_exceeded"
@@ -8446,7 +8612,10 @@
       "chain_depth": 1,
       "attestation_required": true,
       "attestation_ok": false,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "attestation_failed"
@@ -8509,7 +8678,10 @@
       "attestation_required": false,
       "attestation_ok": true,
       "approval_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "c3_approved": true
+      "c3_approved": true,
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "allow",
     "rule": "within_scope"
@@ -8572,7 +8744,10 @@
       "attestation_required": false,
       "attestation_ok": true,
       "approval_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "c3_approved": true
+      "c3_approved": true,
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "approval_workflow_mismatch"
@@ -8635,9 +8810,671 @@
       "chain_depth": 1,
       "attestation_required": false,
       "attestation_ok": true,
-      "approval_workflow_id": ""
+      "approval_workflow_id": "",
+      "thread_profile": "production",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max_delegation_depth": 8
     },
     "expected": "deny",
     "rule": "missing_scope"
+  },
+  {
+    "name": "test profile without thread allowed",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "test"
+    },
+    "expected": "allow",
+    "rule": "within_scope"
+  },
+  {
+    "name": "production missing thread denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "production"
+    },
+    "expected": "deny",
+    "rule": "thread_fields_missing"
+  },
+  {
+    "name": "default profile missing thread denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false
+    },
+    "expected": "deny",
+    "rule": "thread_fields_missing"
+  },
+  {
+    "name": "dev missing thread denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "dev"
+    },
+    "expected": "deny",
+    "rule": "thread_fields_missing"
+  },
+  {
+    "name": "production baggage mismatch denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "production",
+      "thread_required": true,
+      "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "nhi_proofed": true,
+      "chain_ok": true,
+      "chain_depth": 1,
+      "max_delegation_depth": 8,
+      "attestation_required": false,
+      "attestation_ok": true,
+      "approval_workflow_id": ""
+    },
+    "expected": "deny",
+    "rule": "baggage_workflow_mismatch"
+  },
+  {
+    "name": "dev baggage mismatch allowed",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "dev",
+      "thread_required": true,
+      "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "nhi_proofed": true,
+      "chain_ok": true,
+      "chain_depth": 1,
+      "max_delegation_depth": 8,
+      "attestation_required": false,
+      "attestation_ok": true,
+      "approval_workflow_id": ""
+    },
+    "expected": "allow",
+    "rule": "within_scope"
+  },
+  {
+    "name": "test baggage mismatch allowed",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "test",
+      "thread_required": true,
+      "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "nhi_proofed": true,
+      "chain_ok": true,
+      "chain_depth": 1,
+      "max_delegation_depth": 8,
+      "attestation_required": false,
+      "attestation_ok": true,
+      "approval_workflow_id": ""
+    },
+    "expected": "allow",
+    "rule": "within_scope"
+  },
+  {
+    "name": "legacy baggage mismatch denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "legacy",
+      "thread_required": true,
+      "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baggage_workflow_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "nhi_proofed": true,
+      "chain_ok": true,
+      "chain_depth": 1,
+      "max_delegation_depth": 8,
+      "attestation_required": false,
+      "attestation_ok": true,
+      "approval_workflow_id": ""
+    },
+    "expected": "deny",
+    "rule": "baggage_workflow_mismatch"
+  },
+  {
+    "name": "thread depth 8 allowed",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "production",
+      "thread_required": true,
+      "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "nhi_proofed": true,
+      "chain_ok": true,
+      "chain_depth": 8,
+      "max_delegation_depth": 8,
+      "attestation_required": false,
+      "attestation_ok": true,
+      "approval_workflow_id": ""
+    },
+    "expected": "allow",
+    "rule": "within_scope"
+  },
+  {
+    "name": "unknown thread profile denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "staging"
+    },
+    "expected": "deny",
+    "rule": "unknown_thread_profile"
+  },
+  {
+    "name": "configured depth exceeded denied",
+    "input": {
+      "kill_switch_active": false,
+      "registered": true,
+      "token_expired": false,
+      "credential_type": "workload",
+      "audience": "tool-gateway",
+      "expected_audience": "tool-gateway",
+      "scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "parent_scopes": [
+        "xdr.alerts:read",
+        "graph:read",
+        "case.drafts:create"
+      ],
+      "action": "read_alert",
+      "exposed_tools": [
+        "read_alert",
+        "blast_radius",
+        "coverage_gaps",
+        "stage_case"
+      ],
+      "destination": "xdr.internal.example",
+      "egress_allowlist": [
+        "xdr.internal.example",
+        "graph.internal.example",
+        "cases.internal.example"
+      ],
+      "tenant": "t1",
+      "target_tenant": "t1",
+      "target_id": "alert-001",
+      "alert_count": 0,
+      "bundle_consequence": "C2",
+      "bundle_autonomy": "L2",
+      "target_consequence": "C2",
+      "live_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pinned_policy_facts_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "untrusted_content": false,
+      "typed_workflow": "",
+      "free_text_present": false,
+      "rate_cost_spike": false,
+      "active_detection": false,
+      "material_change": false,
+      "thread_profile": "production",
+      "thread_required": true,
+      "workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baggage_workflow_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "nhi_proofed": true,
+      "chain_ok": true,
+      "chain_depth": 5,
+      "max_delegation_depth": 4,
+      "attestation_required": false,
+      "attestation_ok": true,
+      "approval_workflow_id": ""
+    },
+    "expected": "deny",
+    "rule": "delegation_depth_exceeded"
   }
 ]

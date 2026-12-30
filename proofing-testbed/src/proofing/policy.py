@@ -13,6 +13,9 @@ import time
 from dataclasses import dataclass
 from functools import lru_cache
 
+from proofing.thread import (DEFAULT_THREAD_PROFILE, MAX_DELEGATION_DEPTH,
+                             THREAD_PROFILES, configured_max_delegation_depth,
+                             configured_thread_profile)
 from proofing.util import data, digest, file_sha256
 
 
@@ -202,21 +205,45 @@ def runtime_context(req) -> dict:
     # Cedar has no regular expressions, so digest syntax is checked here.
     ctx["digest_well_formed"] = HEX64.fullmatch(req["pinned_digest"]) is not None
     ctx["facts_well_formed"] = HEX64.fullmatch(req["pinned_policy_facts_sha256"]) is not None
-    # THREAD fields default off so the existing C x L cases stay valid.
-    ctx["thread_required"] = bool(req.get("thread_required", False))
+    raw_profile = req.get("thread_profile", DEFAULT_THREAD_PROFILE)
+    profile = raw_profile.strip().lower() if isinstance(raw_profile, str) and raw_profile.strip() else DEFAULT_THREAD_PROFILE
+    ctx["thread_profile"] = profile
+    ctx["thread_profile_known"] = profile in THREAD_PROFILES
     wid = req.get("workflow_id", "")
     ctx["workflow_id"] = wid if isinstance(wid, str) else ""
     twid = req.get("token_workflow_id", "")
     ctx["token_workflow_id"] = twid if isinstance(twid, str) else ""
+    bwid = req.get("baggage_workflow_id", "")
+    ctx["baggage_workflow_id"] = bwid if isinstance(bwid, str) else ""
     ctx["nhi_proofed"] = bool(req.get("nhi_proofed", True))
     ctx["chain_ok"] = bool(req.get("chain_ok", True))
     depth = req.get("chain_depth", 1)
     ctx["chain_depth"] = depth if isinstance(depth, int) and not isinstance(depth, bool) else 1
+    if "max_delegation_depth" in req:
+        ctx["max_delegation_depth"] = configured_max_delegation_depth(req.get("max_delegation_depth"))
+    else:
+        ctx["max_delegation_depth"] = MAX_DELEGATION_DEPTH
     ctx["attestation_required"] = bool(req.get("attestation_required", False))
     ctx["attestation_ok"] = bool(req.get("attestation_ok", True))
     awid = req.get("approval_workflow_id", "")
     ctx["approval_workflow_id"] = awid if isinstance(awid, str) else ""
     ctx["workflow_id_well_formed"] = bool(re.fullmatch(r"[a-f0-9]{32}", ctx["workflow_id"]))
+    thread_fields_present = (
+        "workflow_id" in req or "token_workflow_id" in req or "thread_required" in req
+        or "nhi_proofed" in req or "chain_ok" in req or "chain_depth" in req
+    )
+    legacy_optional = (
+        configured_thread_profile(profile) in {"legacy", "test"}
+        and req.get("thread_required") is not True
+        and not thread_fields_present
+    )
+    ctx["thread_required"] = bool(req.get("thread_required", False))
+    ctx["thread_checks_on"] = (not legacy_optional) and ctx["thread_profile_known"]
+    ctx["baggage_mismatch"] = bool(
+        ctx["baggage_workflow_id"] and ctx["token_workflow_id"]
+        and ctx["baggage_workflow_id"] != ctx["token_workflow_id"]
+    )
+    ctx["deny_baggage_mismatch"] = ctx["baggage_mismatch"] and profile not in {"dev", "test"}
     return ctx
 
 

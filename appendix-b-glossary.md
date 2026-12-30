@@ -41,7 +41,9 @@
 | **Wardthread** | Codename for this Agentic AI Control Plane |
 | **Holdthread** | Codename for the umbrella Secure Agentic Architecture |
 | **Chartthread** | Codename for the Cyber Knowledge Graph |
-| **`gen_ai.run.id`** | Span attribute for the THREAD workflow ID, aligned with the CoSAI run-ID ask |
+| **`gen_ai.run.id`** | Span attribute for the THREAD workflow ID. It tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5) and may be renamed if upstream picks another name |
+| **`thread.run_id`** | Provisional token claim that holds the trusted THREAD workflow ID. Revisit the name if production needs a registered claim URI |
+| **THREAD profile** | Runtime mode named in policy input and config. `production` is the default and denies missing THREAD fields and baggage/token mismatches. `dev` and `test` flag a mismatch. `legacy` and `test` may accept PDP inputs that have no THREAD fields |
 | **Token exchange** | OAuth 2.0 mechanism (RFC 8693) for swapping one token for another with a different audience, scope or actor |
 | **Tool gateway** | The enforcement point every in-scope agent tool call passes through |
 | **Two-person rule** | A change needs two authorized people: one to make it and another to approve it (dual authorization) |

@@ -43,12 +43,12 @@ Rules:
 
 1. **Scope is the intersection.** The agent gets no more than the user could do, and no more than the registry allows the agent to do. Whichever is narrower wins.
 2. **Short-lived.** Tokens last minutes, not hours, and are tied to one task.
-3. **Narrow at every hop.** When one agent hands work to another, the second token's scope must be equal to or smaller than the first. Scope never widens down a chain. Nested `act` claims record the actor chain. The THREAD workflow ID is bound into every token and MUST stay the same across hops. Parent scopes come from the previous grant, not from a copy of the current request. This addresses "Agent Delegation Chain Opacity" and "Agentic Delegation Confused Deputy" in the CoSAI Risk Map [S2].
+3. **Narrow at every hop.** When one agent hands work to another, the second token's scope must be equal to or smaller than the first. Scope never widens down a chain. Nested `act` claims record the actor chain. The THREAD workflow ID is bound into every token as the provisional claim `thread.run_id` and MUST stay the same across hops. Parent scopes come from the previous grant, not from a copy of the current request. The default maximum delegation depth is 8, and that limit is configurable. This addresses "Agent Delegation Chain Opacity" and "Agentic Delegation Confused Deputy" in the CoSAI Risk Map [S2].
 4. **No standing secrets in agents.** Agents hold no long-lived API keys. ATLAS documents attackers harvesting credentials from agent configurations and tools (AML.T0083, AML.T0098) [S18].
 
 ## 7.3 Authorization at run time
 
-The PDP evaluates every tool call. Inputs:
+The PDP evaluates every tool call. The THREAD profile is part of that input and of gateway config. The default is `production`: missing THREAD fields are denied, and a baggage value that disagrees with the token is denied. A `dev` or `test` profile flags that mismatch and does not authorize anything from baggage. A `legacy` or `test` profile may accept older PDP inputs that have no THREAD fields. Inputs:
 
 | Input | From |
 |---|---|

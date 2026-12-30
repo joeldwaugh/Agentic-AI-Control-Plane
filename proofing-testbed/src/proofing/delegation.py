@@ -12,8 +12,8 @@ import uuid
 
 from proofing.jws import JwsError, encode, verify
 from proofing.signing import generate_ed25519, key_id_for
-from proofing.thread import (MAX_DELEGATION_DEPTH, TOKEN_RUN_ID_CLAIM,
-                             TOKEN_TXN_CLAIM, valid_workflow_id)
+from proofing.thread import (TOKEN_RUN_ID_CLAIM, TOKEN_TXN_CLAIM,
+                             configured_max_delegation_depth, valid_workflow_id)
 
 GRANT_TOKEN_EXCHANGE = "urn:ietf:params:oauth:grant-type:token-exchange"
 TOKEN_TYPE_ACCESS = "urn:ietf:params:oauth:token-type:access_token"
@@ -65,8 +65,10 @@ def chain_depth(act: dict | None) -> int:
 class DelegationService:
     """Issues audience-bound, workflow-bound tokens. Never passes tokens through."""
 
-    def __init__(self, issuer: str = "https://wardthread.example/delegation"):
+    def __init__(self, issuer: str = "https://wardthread.example/delegation",
+                 max_depth: int | None = None):
         self.issuer = issuer
+        self.max_depth = configured_max_delegation_depth(max_depth)
         self.private_pem, self.public_pem = generate_ed25519()
         self.kid = key_id_for(self.public_pem)
         self._revoked_jti: set[str] = set()
@@ -96,7 +98,7 @@ class DelegationService:
 
     def exchange(self, subject_token: str, *, actor: str, audience: str, scopes,
                  workflow_id: str, ttl: int = DEFAULT_TTL, now: int | None = None,
-                 txn: str | None = None, max_depth: int = MAX_DELEGATION_DEPTH) -> str:
+                 txn: str | None = None, max_depth: int | None = None) -> str:
         """RFC 8693 exchange. Nested act, narrowed scopes, same workflow ID."""
         parent = self.verify(subject_token, now=now)
         if parent[TOKEN_RUN_ID_CLAIM] != workflow_id:
@@ -109,7 +111,8 @@ class DelegationService:
             raise DelegationError("scopes can only shrink at each hop")
         previous_act = parent.get("act") if isinstance(parent.get("act"), dict) else None
         act = nest_act(actor, previous_act)
-        if chain_depth(act) > max_depth:
+        limit = configured_max_delegation_depth(max_depth if max_depth is not None else self.max_depth)
+        if chain_depth(act) > limit:
             raise DelegationError("delegation depth exceeded")
         issued = int(now if now is not None else time.time())
         claims = {
@@ -154,7 +157,7 @@ class DelegationService:
         if not isinstance(act, dict) or not act.get("sub"):
             raise DelegationError("token missing actor")
         walk_act(act)
-        if chain_depth(act) > MAX_DELEGATION_DEPTH:
+        if chain_depth(act) > self.max_depth:
             raise DelegationError("delegation depth exceeded")
         return claims
 

@@ -1,6 +1,6 @@
 # THREAD: Trusted Human-Reviewed Enforcement for Agentic Defense
 
-**Specification Draft 0.1.** 29 December 2026.
+**Specification Draft 0.1.** 29 December 2026. Design answers recorded 30 December 2026.
 
 **Author:** Joel D. Waugh
 
@@ -43,16 +43,19 @@ Cardinality of conversation and workflow is many-to-many. Implementations MUST s
 
 ### 2.2 Trusted copy and correlation copies
 
-- The trusted copy MUST be a claim in the signed delegation token (`thread.run_id`).
+- The trusted copy MUST be a claim in the signed delegation token. This draft uses the claim name `thread.run_id`. That name is provisional. Revisit it if production needs a registered claim URI.
 - The gateway MUST copy the trusted value onto spans, audit records, and PDP input.
 - W3C Baggage and MCP `params._meta` MAY carry `gen_ai.run.id` for correlation between services the operator trusts.
-- The gateway MUST flag a mismatch between baggage and the token copy. Authorization MUST NOT read baggage.
+- The token copy is always authoritative. Authorization MUST NOT read baggage, and nothing is ever authorized from baggage.
+- If baggage and the token copy disagree, the gateway MUST record the mismatch on the audit record and as a span event.
+- In a `dev` or `test` profile, that mismatch is flagged and the call MAY continue if every other check passes.
+- In the `production` profile, that mismatch MUST deny the call.
 - Baggage MUST be stripped before a call leaves the operator's trust boundary.
 - Security records MUST NOT depend on trace sampling.
 
 ### 2.3 Telemetry names
 
-- Spans for `invoke_agent`, `execute_tool`, MCP, and A2A MUST carry `gen_ai.run.id` when a workflow ID exists. This aligns with the CoSAI Cross-Mapping Addendum ask for a run identifier. Upstream OpenTelemetry has not merged that attribute as of this draft.
+- Spans for `invoke_agent`, `execute_tool`, MCP, and A2A MUST carry `gen_ai.run.id` when a workflow ID exists. This name tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5). It MAY be renamed if upstream picks another name. Upstream OpenTelemetry has not merged that attribute as of this draft.
 - Custom THREAD fields MUST use the vendor-neutral `thread.*` namespace, currently `thread.run.parent_id` and `thread.correlation.quality`.
 - Instrumentation MUST NOT invent a workflow ID. The Control Plane or the application supplies it.
 - When a pause starts a new trace, the resumed span SHOULD link to the earlier span when that context was stored. Query-time join on `gen_ai.run.id` remains valid when the link is missing.
@@ -64,7 +67,7 @@ Cardinality of conversation and workflow is many-to-many. Implementations MUST s
 - Multi-hop chains MUST nest `act` as described by the OAuth Actor Profile for Delegation.
 - Each issued token MUST be audience-bound, short-lived, and carry the same `thread.run_id` as the parent.
 - Scopes MUST be the intersection of the subject, the actor, and the requested scope. Scopes MUST only shrink at each hop.
-- Delegation depth MUST be bounded. This implementation uses a maximum of 8 actors.
+- Delegation depth MUST be bounded. The default maximum is 8 actors. That default is configurable. A chain of depth 9 MUST be denied when the limit is 8.
 - Per-request context MAY use a transaction identifier (`txn`) in the Transaction Tokens style. The transaction identifier MUST NOT replace the workflow ID.
 - Parent scopes used by the PDP MUST come from the previous grant, never from a copy of the current request scopes.
 
@@ -76,12 +79,23 @@ Cardinality of conversation and workflow is many-to-many. Implementations MUST s
 - The PDP MUST deny when proofing fails.
 - Shared accounts, personal credentials, and token passthrough remain denied.
 
-## 5. Policy and human approval
+## 5. Policy, profiles, and human approval
 
 - The existing C×L model is unchanged. C3 and above still require human approval for containment actions.
-- OPA and Cedar MUST deny when the workflow ID is missing, the token copy does not match, NHI proofing failed, the chain is broken, depth is exceeded, or a recorded approval is bound to a different workflow ID.
+- The THREAD profile MUST be explicit in policy input and in gateway config. The default profile is `production`. A missing or unknown profile MUST use production-safe behavior.
+- In `production`, OPA and Cedar MUST deny when THREAD fields are missing, the workflow ID is missing, the token copy does not match, baggage disagrees with the token, NHI proofing failed, the chain is broken, depth is exceeded, or a recorded approval is bound to a different workflow ID.
+- In `dev`, THREAD fields are still required. A baggage mismatch is flagged and does not by itself deny the call.
+- Legacy PDP inputs with no THREAD fields are allowed only in an explicit `legacy` or `test` profile, so the existing C×L suite stays valid. The `production` profile MUST deny when THREAD fields are missing.
+- The gateway always sets `thread_required` and `thread_profile` on a live request.
 - Human approvals MUST be recorded against the workflow ID so they survive an async gap that starts a new trace.
 - The run ID on a span is a correlation attribute. The PDP MAY read the trusted token copy in order to bind the chain and the approval. It MUST NOT treat baggage as an authorization input.
+
+| Profile | Missing THREAD fields | Baggage/token mismatch |
+|---|---|---|
+| `production` (default) | Deny | Deny |
+| `dev` | Deny | Flag on the audit record and span event |
+| `test` | Allow, so C×L tests can run | Flag on the audit record and span event |
+| `legacy` | Allow, so older PDP inputs can run | Deny |
 
 ## 6. Host attestation (optional hook)
 
@@ -118,10 +132,12 @@ C3 and above write actions MUST NOT run on an observe-only SaaS path.
 | RFC 9334 RATS | Optional host attestation roles |
 | Ed25519 / RFC 7515 JWS | Testbed signatures |
 
-## 10. Open questions
+## 10. Design answers
 
-1. Whether production tokens should use a registered claim URI instead of `thread.run_id`.
-2. Whether a baggage mismatch should deny or only flag. This draft flags.
-3. Whether legacy PDP inputs without THREAD fields remain allowed. The testbed allows them so the existing C×L suite stays valid; the gateway always sets `thread_required`.
-4. The default maximum delegation depth.
-5. Whether `gen_ai.run.id` or a name under `gen_ai.task.*` lands upstream. Until then the span attribute follows the CoSAI ask.
+These answers close the open questions from the first THREAD draft.
+
+1. Keep the token claim name `thread.run_id` for now. It is provisional. Revisit it if a registered claim URI is needed for production.
+2. The token is always authoritative. Nothing is authorized from baggage. A `dev` or `test` profile flags a baggage/token mismatch on the audit record and as a span event. The `production` profile denies the mismatch. The profile is explicit in policy input and config, and the default is production-safe.
+3. Legacy PDP inputs with no THREAD fields are allowed only in an explicit `test` or `legacy` profile, so the existing C×L suite stays valid. The `production` profile denies when THREAD fields are missing.
+4. Keep the maximum delegation depth at 8. That value is the documented, configurable default.
+5. Keep `gen_ai.run.id` as the attribute name. It tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5) and may be renamed if upstream picks another name.

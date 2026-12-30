@@ -8,6 +8,10 @@ attribute name `gen_ai.run.id`. Custom THREAD fields sit in the vendor-neutral
 
 Conversation ID and workflow ID are many-to-many. One conversation can start
 several workflows; one workflow can span several conversations or none.
+
+Runtime profile and depth come from config (`THREAD_PROFILE`,
+`THREAD_MAX_DELEGATION_DEPTH`). Missing or unknown values fall back to
+production-safe defaults: profile `production`, depth 8.
 """
 from __future__ import annotations
 
@@ -23,11 +27,39 @@ BAGGAGE_KEY = "gen_ai.run.id"
 MCP_META_BAGGAGE = "baggage"
 WORKFLOW_ID_RE = re.compile(r"^[a-f0-9]{32}$")
 MAX_DELEGATION_DEPTH = 8
+DEFAULT_THREAD_PROFILE = "production"
+THREAD_PROFILES = ("production", "dev", "test", "legacy")
+FLAG_MISMATCH_PROFILES = frozenset({"dev", "test"})
 
 # Vendor-neutral claim names bound into signed tokens. Not OTel attributes.
+# `thread.run_id` is provisional. Revisit it if production needs a registered
+# claim URI.
 TOKEN_RUN_ID_CLAIM = "thread.run_id"
 TOKEN_PARENT_RUN_ID_CLAIM = "thread.parent_run_id"
 TOKEN_TXN_CLAIM = "txn"
+
+
+def configured_thread_profile(value: str | None = None) -> str:
+    """Return an explicit THREAD profile. Unknown values become production."""
+    raw = value if value is not None else os.environ.get("THREAD_PROFILE", DEFAULT_THREAD_PROFILE)
+    if not isinstance(raw, str):
+        return DEFAULT_THREAD_PROFILE
+    profile = raw.strip().lower()
+    return profile if profile in THREAD_PROFILES else DEFAULT_THREAD_PROFILE
+
+
+def configured_max_delegation_depth(value: object | None = None) -> int:
+    """Return the configured depth limit. Invalid values keep the default of 8."""
+    raw = value if value is not None else os.environ.get("THREAD_MAX_DELEGATION_DEPTH", MAX_DELEGATION_DEPTH)
+    try:
+        depth = int(raw)
+    except (TypeError, ValueError):
+        return MAX_DELEGATION_DEPTH
+    return depth if depth >= 1 else MAX_DELEGATION_DEPTH
+
+
+def flags_baggage_mismatch(profile: str) -> bool:
+    return configured_thread_profile(profile) in FLAG_MISMATCH_PROFILES
 
 
 def mint_workflow_id() -> str:

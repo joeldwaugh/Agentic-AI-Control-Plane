@@ -23,6 +23,9 @@ PROOFING_MCP_RESOURCE=
 PROOFING_MCP_TOKEN=
 PROOFING_MCP_AUDIENCE=
 OPA=opa
+# THREAD profile. Leave unset for production-safe defaults.
+THREAD_PROFILE=production
+THREAD_MAX_DELEGATION_DEPTH=8
 """
 
 OPA_CONFIG = """# Deny-by-default local OPA config for the adopter quick-start.

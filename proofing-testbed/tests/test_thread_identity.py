@@ -13,10 +13,11 @@ from proofing.gateway import Gateway, executions
 from proofing.harness import default_tools
 from proofing.nhi import TrustDomain
 from proofing.policy import make_pdp
-from proofing.thread import (RUN_ID_ATTR, WorkflowStore, baggage_header, baggage_run_id,
-                             correlate_saas, mcp_meta_run_id, mcp_params_with_meta,
-                             mint_workflow_id, span_attributes, strip_baggage_for_external,
-                             valid_workflow_id)
+from proofing.thread import (RUN_ID_ATTR, TOKEN_RUN_ID_CLAIM, WorkflowStore,
+                             baggage_header, baggage_run_id, configured_max_delegation_depth,
+                             configured_thread_profile, correlate_saas, mcp_meta_run_id,
+                             mcp_params_with_meta, mint_workflow_id, span_attributes,
+                             strip_baggage_for_external, valid_workflow_id)
 
 
 def test_mint_workflow_id_is_128_bit_hex():
@@ -135,6 +136,8 @@ def test_gateway_emits_run_id_and_parent_scopes_from_grant(manifest, graph):
     gw = Gateway(manifest, make_pdp("runtime", "opa"), graph, default_tools())
     req = gw.request("read_alert")
     assert req["thread_required"] is True
+    assert req["thread_profile"] == "production"
+    assert req["max_delegation_depth"] == 8
     assert req["workflow_id"] == gw.workflow_id
     assert req["token_workflow_id"] == gw.workflow_id
     assert req["nhi_proofed"] is True
@@ -236,3 +239,86 @@ def test_three_agents_one_approval_two_traces_one_workflow(manifest, graph):
     gw.attestation = stub_verdict(verdict="fail")
     stale = gw.request("read_alert")
     assert gw.call(stale).rule_id == "attestation_failed"
+
+
+def test_config_defaults_are_production_safe(monkeypatch):
+    monkeypatch.delenv("THREAD_PROFILE", raising=False)
+    monkeypatch.delenv("THREAD_MAX_DELEGATION_DEPTH", raising=False)
+    assert configured_thread_profile() == "production"
+    assert configured_thread_profile("unknown") == "production"
+    assert configured_max_delegation_depth() == 8
+    assert configured_max_delegation_depth("nope") == 8
+    assert TOKEN_RUN_ID_CLAIM == "thread.run_id"
+
+
+def test_production_denies_baggage_mismatch(manifest, graph):
+    gw = Gateway(manifest, make_pdp("runtime", "both"), graph, default_tools())
+    other = mint_workflow_id()
+    req = gw.request("read_alert", baggage=baggage_header(other))
+    assert req["baggage_workflow_id"] == other
+    assert req["token_workflow_id"] == gw.workflow_id
+    decision = gw.call(req)
+    assert decision.decision == "deny"
+    assert decision.rule_id == "baggage_workflow_mismatch"
+    event = gw.events[-1]
+    assert event["baggage_mismatch"] is True
+    assert event["span_events"][0]["name"] == "thread.baggage_mismatch"
+    assert event["span_events"][0]["attributes"]["thread.mismatch.action"] == "deny"
+    assert event["workflow_id"] == gw.workflow_id
+
+
+def test_dev_flags_baggage_mismatch_and_keeps_token_authority(manifest, graph):
+    gw = Gateway(manifest, make_pdp("runtime", "both"), graph, default_tools(),
+                 thread_profile="dev")
+    other = mint_workflow_id()
+    req = gw.request("read_alert", baggage=baggage_header(other))
+    decision = gw.call(req)
+    assert decision.allowed
+    event = gw.events[0]
+    assert event["baggage_mismatch"] is True
+    assert event["thread_profile"] == "dev"
+    assert event["span_events"][0]["name"] == "thread.baggage_mismatch"
+    assert event["span_events"][0]["attributes"]["thread.mismatch.action"] == "flag"
+    assert event["otel"][RUN_ID_ATTR] == gw.workflow_id
+    assert event["workflow_id"] == gw.workflow_id
+
+
+def test_legacy_profile_allows_missing_thread_fields():
+    from proofing.policy import OpaPDP
+    from proofing.util import data, load
+    cases = {c["name"]: c for c in load(data("policies", "runtime", "cases.json"))}
+    pdp = OpaPDP("runtime")
+    legacy = cases["read allowed"]["input"]
+    assert "workflow_id" not in legacy
+    assert pdp.decide(legacy).decision == "allow"
+    prod = dict(legacy)
+    prod["thread_profile"] = "production"
+    denied = pdp.decide(prod)
+    assert denied.decision == "deny"
+    assert denied.rule_id == "thread_fields_missing"
+
+
+def test_delegation_depth_9_denied():
+    svc = DelegationService()
+    wid = mint_workflow_id()
+    token = svc.issue_root(subject="user:analyst", actor="spiffe://example.invalid/agent/0",
+                           audience="tool-gateway", scopes=["xdr.alerts:read"],
+                           workflow_id=wid)
+    for i in range(1, 8):
+        token = svc.exchange(token, actor=f"spiffe://example.invalid/agent/{i}",
+                             audience="tool-gateway", scopes=["xdr.alerts:read"],
+                             workflow_id=wid)
+    claims = svc.verify(token, audience="tool-gateway", workflow_id=wid)
+    assert len(svc.actor_chain(claims)) == 8
+    with pytest.raises(DelegationError, match="depth"):
+        svc.exchange(token, actor="spiffe://example.invalid/agent/8",
+                     audience="tool-gateway", scopes=["xdr.alerts:read"],
+                     workflow_id=wid)
+
+
+def test_gateway_depth_9_denied(manifest, graph):
+    gw = Gateway(manifest, make_pdp("runtime", "both"), graph, default_tools())
+    req = gw.request("read_alert", chain_depth=9)
+    decision = gw.call(req)
+    assert decision.decision == "deny"
+    assert decision.rule_id == "delegation_depth_exceeded"
