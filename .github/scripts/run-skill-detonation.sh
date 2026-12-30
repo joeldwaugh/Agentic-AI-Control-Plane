@@ -8,7 +8,8 @@ results="${RESULTS_DIR:-$root/ci-results/skill-detonation}"
 commit="$("$root/.github/scripts/commit-sha.sh")"
 mkdir -p "$results"
 
-cd "$root/proofing-testbed"
+proof_root="${THREAD_PROOF_ROOT:-$root/.thread-proof/proofing-testbed}"
+cd "$proof_root"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONUNBUFFERED=1
 export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"

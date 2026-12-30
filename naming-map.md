@@ -7,13 +7,13 @@ This repository uses a two-layer naming convention.
 | Public names | Wardthread, Proofthread, Chartthread, Guardloom, Lurethread |
 | Code names | `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, `thread_lure` |
 
-Wardthread is the Agentic AI Control Plane in this repository. Proofthread is the proofing framework and testbed. Chartthread is the Cyber Knowledge Graph. Guardloom and Lurethread follow in later work.
+Wardthread is the Agentic AI Control Plane in this repository. Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph. Guardloom and Lurethread follow in later work.
 
 The Wardthread distribution is `thread-ward`. The import package is `thread_ward`. Source lives in `thread-ward/`. Runtime and admission policies live in `thread-ward/policies/`.
 
 The Proofthread distribution is `thread-proof`. The import package is `thread_proof`. The previous import package `proofing` remains as a compatibility alias: `proofing.x` and `thread_proof.x` resolve to the same module object. Moved Wardthread modules also resolve as `thread_ward.x`, `thread_proof.x`, and `proofing.x` to that same module object. Those aliases ship only in the Proofthread distribution. The `proofing` CLI remains, and `thread-proof` is the new CLI.
 
-Repository directory names `proofing-framework/` and `proofing-testbed/` stay as they are. The new package directory is `thread-ward/`.
+`proofing-framework/` and `proofing-testbed/` in this repository are pointers to thread-proof. The Wardthread package directory is `thread-ward/`.
 
 ## Frozen wire identifiers
 

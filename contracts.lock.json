@@ -3,25 +3,25 @@
   "canonical_sources": [
     {
       "path": "contracts/schemas/evidence-envelope.schema.json",
-      "source_path": "proofing-testbed/schemas/evidence-envelope.schema.json",
+      "source_path": "contracts/schemas/evidence-envelope.schema.json",
       "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
       "sha256": "47a912e27054f2b39ef68d8dd38753289bd9ea211cde6123bd970d8ecfc67c2e"
     },
     {
       "path": "contracts/schemas/audit-ref.schema.json",
-      "source_path": "proofing-testbed/schemas/audit-ref.schema.json",
+      "source_path": "contracts/schemas/audit-ref.schema.json",
       "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
       "sha256": "bd1ef5199c6717a5dd336ca291a518121884a2d66059237cfcb86ead4bae7182"
     },
     {
       "path": "contracts/schemas/tool-card.schema.json",
-      "source_path": "proofing-testbed/schemas/tool-card.schema.json",
+      "source_path": "contracts/schemas/tool-card.schema.json",
       "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
       "sha256": "9dc10bf0d05792b5608043ac22334bee600c7c2f77a1ab021af09a67851864a2"
     },
     {
       "path": "contracts/schemas/promotion-manifest.schema.json",
-      "source_path": "proofing-testbed/schemas/promotion-manifest.schema.json",
+      "source_path": "contracts/schemas/promotion-manifest.schema.json",
       "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
       "sha256": "b697912f7be230696d51eb8c1a79370f90afe6be5303bed6aeb93fb35b1c27cd"
     },
@@ -35,30 +35,5 @@
       "notes": "Canonical copy rewrites only $id to the THREAD common identifier. Guardloom holds a byte-identical pinned copy at e61bb6ae61b456ce6bbe0e9e413962d43c343536."
     }
   ],
-  "copies": [
-    {
-      "path": "proofing-testbed/schemas/evidence-envelope.schema.json",
-      "source_path": "contracts/schemas/evidence-envelope.schema.json",
-      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
-      "sha256": "47a912e27054f2b39ef68d8dd38753289bd9ea211cde6123bd970d8ecfc67c2e"
-    },
-    {
-      "path": "proofing-testbed/schemas/audit-ref.schema.json",
-      "source_path": "contracts/schemas/audit-ref.schema.json",
-      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
-      "sha256": "bd1ef5199c6717a5dd336ca291a518121884a2d66059237cfcb86ead4bae7182"
-    },
-    {
-      "path": "proofing-testbed/schemas/tool-card.schema.json",
-      "source_path": "contracts/schemas/tool-card.schema.json",
-      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
-      "sha256": "9dc10bf0d05792b5608043ac22334bee600c7c2f77a1ab021af09a67851864a2"
-    },
-    {
-      "path": "proofing-testbed/schemas/promotion-manifest.schema.json",
-      "source_path": "contracts/schemas/promotion-manifest.schema.json",
-      "source_commit": "618abd45f88b7da5033acffd693fcd9162c6fdf4",
-      "sha256": "b697912f7be230696d51eb8c1a79370f90afe6be5303bed6aeb93fb35b1c27cd"
-    }
-  ]
+  "copies": []
 }

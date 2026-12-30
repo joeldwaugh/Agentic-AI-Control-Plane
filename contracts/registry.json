@@ -7,7 +7,7 @@
       "id": "https://joelwaugh.pages.dev/schemas/control-plane/admission-record.schema.json",
       "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/admission-record.schema.json",
       "owner": "thread-architecture",
-      "file": "proofing-testbed/schemas/admission-record.schema.json",
+      "file": "contracts/schemas/admission-record.schema.json",
       "legacy": false,
       "pending_in_consumers": false,
       "status": "current"
@@ -25,7 +25,7 @@
       "id": "https://joelwaugh.pages.dev/schemas/control-plane/bundle-manifest.schema.json",
       "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/bundle-manifest.schema.json",
       "owner": "thread-architecture",
-      "file": "proofing-testbed/schemas/bundle-manifest.schema.json",
+      "file": "contracts/schemas/bundle-manifest.schema.json",
       "legacy": false,
       "pending_in_consumers": false,
       "status": "current"
@@ -52,7 +52,7 @@
       "id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-detonation-verdict.schema.json",
       "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-detonation-verdict.schema.json",
       "owner": "thread-architecture",
-      "file": "proofing-testbed/schemas/skill-detonation-verdict.schema.json",
+      "file": "contracts/schemas/skill-detonation-verdict.schema.json",
       "legacy": false,
       "pending_in_consumers": false,
       "status": "current"
@@ -61,7 +61,7 @@
       "id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-trace-event.schema.json",
       "canonical_id": "https://joelwaugh.pages.dev/schemas/control-plane/skill-trace-event.schema.json",
       "owner": "thread-architecture",
-      "file": "proofing-testbed/schemas/skill-trace-event.schema.json",
+      "file": "contracts/schemas/skill-trace-event.schema.json",
       "legacy": false,
       "pending_in_consumers": false,
       "status": "current"

@@ -10,6 +10,6 @@ mkdir -p "$(dirname "$out")"
 venv="${PYTHON_AUDIT_VENV:-$root/.tools/audit-venv}"
 python3 -m venv "$venv"
 "$venv/bin/pip" install -q --upgrade pip
-"$venv/bin/pip" install -q -e "$root/thread-ward" -e "$root/proofing-testbed[test,oscal,skilldet]"
-"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^thread-proof==' | grep -v '^proofing-testbed==' | grep -v '^thread-ward==' | grep -v '^thread-proof @' | grep -v '^proofing-testbed @' | grep -v '^thread-ward @' >"$out"
+"$venv/bin/pip" install -q -e "$root/thread-ward[test]"
+"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^thread-ward==' | grep -v '^thread-ward @' >"$out"
 echo "wrote $out"

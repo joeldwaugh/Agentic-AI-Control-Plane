@@ -19,7 +19,7 @@ The CI workflow runs on every pull request, on every push to `main`, and when st
 
 The **security-scan** workflow runs on the same events, and weekly. The **scorecard** workflow runs on the same events and publishes results only from `main`. Neither is a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
 
-It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each suite has its own pass or fail result. It also lints the workflow files with zizmor.
+Wardthread suites run from `thread-ward/`. The required Proofthread suites install `thread-proof` at commit `92d51cb00a44a0953272302bceebf9ac8664fb8f` and run that checkout. Each suite has its own pass or fail result. CI also lints the workflow files with zizmor.
 
 | Job | What it runs | Artifact |
 |---|---|---|
@@ -33,23 +33,13 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | Ward PEP both gates | Wardthread runtime and admission cases through OPA and Cedar together | `ward-pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
-| package | build the `thread-ward` and `thread-proof` wheels and sdists, install `thread-ward` alone and fail if it imports Proofthread, then install both wheels and run old and new imports plus both CLIs | `package-results` |
-| contract copies | pinned contract copies match `contracts.lock.json`, and representative fixtures validate under old and new schema identifiers | `contract-copies-results` |
-| oscal-export | optional OSCAL export of this run's artifacts, validated with trestle | `oscal-export-results` |
+| package | build the `thread-ward` wheel and sdist, install `thread-ward` alone, and fail if it imports Proofthread | `package-results` |
+| contract copies | canonical contract schemas match `contracts.lock.json`, and representative fixtures validate under old and new schema identifiers | `contract-copies-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
-
-`oscal-export` is not a required check and is not part of the CI summary job. The optional `CISO Assistant integration` workflow runs only when started by hand.
 
 The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `language-coverage-results`, `issue-sync-results`, and `security-scan-summary`. The scorecard workflow writes `scorecard-results`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs the issue-sync unit tests on every security-scan, dry-runs the root-cause mapping on pull requests, and updates GitHub Issues on `main`, the weekly schedule, and `workflow_dispatch`.
 
-Two extra workflows are advisory. They are not required checks, and they do not change the `skill-detonation` job.
-
-| Job | What it runs | Artifact |
-|---|---|---|
-| skilltrace-advisory | SkillTrace, pinned by commit SHA, against the four skill-detonation fixtures, plus a side-by-side verdict table | `skilltrace-advisory-results` |
-| masb-corpus | skill-detonation against a bounded MaliciousAgentSkillsBench subset fetched at a pinned commit | `masb-corpus-results` |
-
-`masb-corpus` runs on `workflow_dispatch` and on pull requests that touch the skill-detonation code. How to read both advisory outputs: [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md).
+Advisory SkillTrace and MaliciousAgentSkillsBench workflows run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). They are not Control Plane required checks.
 
 CI uses Python 3.12, OPA 1.23.3, and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 
@@ -69,9 +59,9 @@ Machine-readable files in the artifacts:
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -e "./thread-ward[test]" -e "./proofing-testbed[test]"
-cd proofing-testbed
-./scripts/test.sh
+pip install -e "./thread-ward[test]"
+cd thread-ward
+python -m pytest -v
 ```
 
 Local runs help you debug. They do not replace a CI run when you publish a result.

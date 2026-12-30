@@ -1,6 +1,6 @@
 # THREAD contracts
 
-`contracts/schemas/` is the canonical home for shared THREAD contracts. `contracts.lock.json` pins Proofthread runtime copies to those files.
+`contracts/schemas/` is the canonical home for shared THREAD contracts. Proofthread runtime copies live in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) and must stay byte-identical to these files.
 
 `contracts/registry.json` maps every current and legacy schema identifier to one owner. Readers accept both old and new values during the compatibility period. New output uses the canonical identifier. Signed records are never rewritten.
 
