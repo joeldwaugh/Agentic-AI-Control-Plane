@@ -26,9 +26,11 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | zizmor | offline zizmor 1.34.0 audit of `.github/workflows` and `.github/actions` | `zizmor-results` |
 | OPA runtime | `opa check --strict` and `opa test` for the runtime policy | `opa-runtime-results` |
 | OPA admission | `opa check --strict` and `opa test` for the admission policy | `opa-admission-results` |
-| pytest | the Proofthread pytest suite, plus Wardthread unit tests recorded separately in the same artifact | `pytest-results` |
+| pytest | the Proofthread pytest suite | `pytest-results` |
+| Ward pytest | the Wardthread pytest suite | `ward-pytest-results` |
 | Workbench starter validation | schema check of `fixtures/workbench/starter-manifest.json` | `workbench-starter-results` |
 | PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
+| Ward PEP both gates | Wardthread runtime and admission cases through OPA and Cedar together | `ward-pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
 | package | build the `thread-ward` and `thread-proof` wheels and sdists, install `thread-ward` alone and fail if it imports Proofthread, then install both wheels and run old and new imports plus both CLIs | `package-results` |
@@ -54,6 +56,7 @@ CI uses Python 3.12, OPA 1.23.3, and zizmor 1.34.0. The zizmor job runs with onl
 Machine-readable files in the artifacts:
 
 - pytest: `pytest.xml` (JUnit XML)
+- Ward pytest: `ward-pytest.xml` (JUnit XML)
 - OPA: `opa-test.json` and `opa-test.verbose.txt`
 - zizmor: `zizmor.json` and `zizmor.sarif`
 - other suites: `checks.json`

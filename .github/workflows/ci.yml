@@ -175,6 +175,37 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  ward-pytest:
+    name: Ward pytest
+    runs-on: ubuntu-24.04
+    env:
+      OPA: ${{ github.workspace }}/.tools/opa
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up testbed
+        uses: $/.github/actions/setup-testbed
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Run Ward pytest
+        run: .github/scripts/run-ward-pytest.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/ward-pytest
+
+      - name: Upload Ward pytest results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ward-pytest-results
+          path: ci-results/ward-pytest
+          retention-days: 90
+          if-no-files-found: warn
+
   workbench-starter:
     name: Workbench starter validation
     runs-on: ubuntu-24.04
@@ -234,6 +265,37 @@ jobs:
         with:
           name: pep-both-results
           path: ci-results/pep-both
+          retention-days: 90
+          if-no-files-found: warn
+
+  ward-pep-both:
+    name: Ward PEP both gates
+    runs-on: ubuntu-24.04
+    env:
+      OPA: ${{ github.workspace }}/.tools/opa
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up testbed
+        uses: $/.github/actions/setup-testbed
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Run Ward gate with both engines
+        run: .github/scripts/run-ward-pep-both.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/ward-pep-both
+
+      - name: Upload Ward PEP both results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ward-pep-both-results
+          path: ci-results/ward-pep-both
           retention-days: 90
           if-no-files-found: warn
 
@@ -383,8 +445,10 @@ jobs:
       - opa-runtime
       - opa-admission
       - pytest
+      - ward-pytest
       - workbench-starter
       - pep-both
+      - ward-pep-both
       - cli-smoke
       - skill-detonation
       - package
@@ -407,8 +471,10 @@ jobs:
           OPA_RUNTIME_RESULT: ${{ needs.opa-runtime.result }}
           OPA_ADMISSION_RESULT: ${{ needs.opa-admission.result }}
           PYTEST_RESULT: ${{ needs.pytest.result }}
+          WARD_PYTEST_RESULT: ${{ needs.ward-pytest.result }}
           WORKBENCH_RESULT: ${{ needs.workbench-starter.result }}
           PEP_BOTH_RESULT: ${{ needs.pep-both.result }}
+          WARD_PEP_BOTH_RESULT: ${{ needs.ward-pep-both.result }}
           CLI_SMOKE_RESULT: ${{ needs.cli-smoke.result }}
           SKILL_DETONATION_RESULT: ${{ needs.skill-detonation.result }}
           PACKAGE_RESULT: ${{ needs.package.result }}
@@ -423,8 +489,10 @@ jobs:
             --suite "OPA runtime" opa-runtime-results \
             --suite "OPA admission" opa-admission-results \
             --suite "pytest" pytest-results \
+            --suite "Ward pytest" ward-pytest-results \
             --suite "Workbench starter validation" workbench-starter-results \
             --suite "PEP both gates" pep-both-results \
+            --suite "Ward PEP both gates" ward-pep-both-results \
             --suite "CLI smoke" cli-smoke-results \
             --suite "skill-detonation" skill-detonation-results \
             --suite "package" package-results \
@@ -433,8 +501,10 @@ jobs:
             --job-result "OPA runtime" "$OPA_RUNTIME_RESULT" \
             --job-result "OPA admission" "$OPA_ADMISSION_RESULT" \
             --job-result "pytest" "$PYTEST_RESULT" \
+            --job-result "Ward pytest" "$WARD_PYTEST_RESULT" \
             --job-result "Workbench starter validation" "$WORKBENCH_RESULT" \
             --job-result "PEP both gates" "$PEP_BOTH_RESULT" \
+            --job-result "Ward PEP both gates" "$WARD_PEP_BOTH_RESULT" \
             --job-result "CLI smoke" "$CLI_SMOKE_RESULT" \
             --job-result "skill-detonation" "$SKILL_DETONATION_RESULT" \
             --job-result "package" "$PACKAGE_RESULT" \
