@@ -38,6 +38,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-framework/](proofing-framework/README.md) | Proofing Framework Draft 0.3: how an adopter proves an agent meets these requirements before release |
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `thread-proof` / `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [naming-map.md](naming-map.md) | THREAD Architecture public names, code names, and frozen wire identifiers |
+| — | [contracts/](contracts/README.md) | Shared THREAD contract schemas and the identifier registry |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
 | — | [docs/security-scanning.md](docs/security-scanning.md) | Open-source vulnerability scanning, gating, and triage |

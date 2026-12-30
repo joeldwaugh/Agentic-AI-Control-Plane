@@ -74,6 +74,11 @@ def test_checker_catches_deliberate_mismatch(tmp_path):
     assert checker.main(["--root", str(root)]) == 1
 
 
+CHART_COMMIT = "63af0b0116326a92652502c704a4b46a25d089e7"
+LOOM_COMMIT = "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
+GATEWAY_PIN_SHA256 = "38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e"
+
+
 def test_registry_maps_current_and_legacy_identifiers():
     registry = json.loads((REPO / "contracts" / "registry.json").read_text())
     by_id = {item["id"]: item for item in registry["identifiers"]}
@@ -88,8 +93,47 @@ def test_registry_maps_current_and_legacy_identifiers():
     pending = [
         item for item in registry["identifiers"] if item.get("pending_in_consumers")
     ]
-    assert pending
-    assert all(item.get("pending_repos") for item in pending)
+    assert pending == []
+    switched = [item for item in registry["identifiers"] if item.get("status") == "switched"]
+    assert switched
+    assert all(item.get("consumer_commit") for item in switched)
+    assert all(item.get("consumer_repo") for item in switched)
+    assert by_id["https://atlas-kg.example/schema"]["consumer_commit"] == CHART_COMMIT
+    assert by_id["https://atlas-kg.example/schema"]["legacy"] is True
+    assert by_id[
+        "https://github.com/joeldwaugh/Guardloom/schemas/bypass-finding.schema.json"
+    ]["consumer_commit"] == LOOM_COMMIT
+    assert by_id[
+        "https://github.com/joeldwaugh/Guardloom/schemas/bypass-finding.schema.json"
+    ]["legacy"] is True
+    pin = by_id[GATEWAY_AUDIT_EVENT_ID]["consumer_pin"]
+    assert pin["sha256"] == GATEWAY_PIN_SHA256
+    assert pin["consumer_commit"] == LOOM_COMMIT
+    assert pin["source_commit"] == "a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9"
+    assert not any("outpace" in item["id"] for item in registry["identifiers"])
+
+
+def test_checker_requires_consumer_commit_on_switched_mapping(tmp_path):
+    checker = _load_checker()
+    root = tmp_path / "repo"
+    shutil.copytree(REPO / "contracts", root / "contracts")
+    shutil.copytree(REPO / "proofing-testbed" / "schemas", root / "proofing-testbed" / "schemas")
+    (root / "proofing-framework").mkdir(parents=True)
+    shutil.copyfile(REPO / "contracts.lock.json", root / "contracts.lock.json")
+    assert checker.mismatches(root) == []
+
+    registry_path = root / "contracts" / "registry.json"
+    registry = json.loads(registry_path.read_text())
+    for item in registry["identifiers"]:
+        if item["id"] == "https://atlas-kg.example/schema":
+            item.pop("consumer_commit")
+            break
+    registry_path.write_text(json.dumps(registry) + "\n")
+
+    problems = checker.mismatches(root)
+    assert problems
+    assert any("must carry a consumer commit" in item for item in problems)
+    assert checker.main(["--root", str(root)]) == 1
 
 
 @pytest.mark.parametrize(
