@@ -11,7 +11,7 @@ mkdir -p "$results"
 cd "$root/proofing-testbed"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONUNBUFFERED=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 export SKILLDET_INTEGRATION=1
 
 sudo apt-get update -qq

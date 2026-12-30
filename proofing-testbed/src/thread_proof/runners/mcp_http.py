@@ -45,7 +45,7 @@ class McpHttpRunner:
     def call(self, method: str, params: dict) -> dict:
         payload = {**params, "resource": self.resource}
         if self.run_id:
-            from thread_proof.thread import mcp_params_with_meta
+            from thread_ward.thread import mcp_params_with_meta
             payload = mcp_params_with_meta(payload, self.run_id)
         body = {"jsonrpc": "2.0", "id": str(uuid.uuid4()), "method": method,
                 "params": payload}

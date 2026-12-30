@@ -9,7 +9,7 @@ from pathlib import Path
 
 from thread_proof.skilldet.bait import DECOY_MCP_TOOLS, find_tokens
 from thread_proof.skilldet.card import command_declared, skill_scope, tool_declared
-from thread_proof.thread import (RUN_ID_ATTR, baggage_header, configured_max_delegation_depth,
+from thread_ward.thread import (RUN_ID_ATTR, baggage_header, configured_max_delegation_depth,
                              configured_thread_profile, mint_workflow_id,
                              valid_workflow_id)
 

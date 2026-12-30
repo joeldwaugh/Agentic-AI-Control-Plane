@@ -5,16 +5,18 @@ cd "$(dirname "$0")/.."
 OPA="${OPA:-opa}"
 PY="${PYTHON:-python3}"
 export OPA PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src:$PWD/../thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 
 for kind in runtime admission; do
   echo "== OPA $kind"
-  "$OPA" check --strict "policies/$kind/$kind.rego" "policies/$kind/${kind}_test.rego"
-  "$OPA" test "policies/$kind/$kind.rego" "policies/$kind/${kind}_test.rego"
+  "$OPA" check --strict "../thread-ward/policies/$kind/$kind.rego" "../thread-ward/policies/$kind/${kind}_test.rego"
+  "$OPA" test "../thread-ward/policies/$kind/$kind.rego" "../thread-ward/policies/$kind/${kind}_test.rego"
 done
 
 echo "== pytest"
 "$PY" -m pytest -v "$@"
+echo "== Ward pytest"
+(cd ../thread-ward && "$PY" -m pytest -v)
 
 echo "== CLI smoke"
 out="$(mktemp -d)"

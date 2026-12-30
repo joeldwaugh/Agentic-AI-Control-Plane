@@ -140,6 +140,7 @@ jobs:
             ci-results/package/checks.json
             ci-results/package/*.txt
             ci-results/package/dist
+            ci-results/package/policy-bundle.json
           retention-days: 90
           if-no-files-found: warn
 
@@ -349,7 +350,7 @@ jobs:
           opa-version: ${{ env.OPA_VERSION }}
 
       - name: Install pinned compliance-trestle
-        run: python -m pip install -e "./proofing-testbed[oscal]"
+        run: python -m pip install -e "./thread-ward" -e "./proofing-testbed[oscal]"
 
       - name: Download suite artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

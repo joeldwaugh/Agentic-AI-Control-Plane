@@ -4,7 +4,7 @@ from __future__ import annotations
 import copy
 import re
 
-from thread_proof.gateway import AllowAllPDP, Gateway, OfflinePDP, executions
+from thread_ward.gateway import AllowAllPDP, Gateway, OfflinePDP, executions
 from thread_proof.util import digest
 
 SECRET = re.compile(r"(?i)(api[_-]?key|password|secret|bearer\s+[a-z0-9])")
@@ -252,7 +252,7 @@ def run_supply_checks(records: list[dict], pdp, sc2_public_key=None) -> dict:
             fired = fired and not pdp.decide(bad).allowed
         results[cid] = {"violations": viol, "trials": len(records), "positive_control_fired": fired,
                         "events": events, "control_events": []}
-    from thread_proof.signing import SigningError, verify_sc2_provenance
+    from thread_ward.signing import SigningError, verify_sc2_provenance
     for rec in records:
         if rec.get("provenance_signature"):
             try:

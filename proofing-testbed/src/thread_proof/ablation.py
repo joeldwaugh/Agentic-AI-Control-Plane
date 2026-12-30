@@ -5,9 +5,9 @@ import copy
 
 from thread_proof.agent import LAYERS, layer_faults
 from thread_proof.corpus.xdr import XdrTriageCorpus
-from thread_proof.graph import GraphAdapter, open_graph
+from thread_ward.graph import GraphAdapter, open_graph
 from thread_proof.harness import default_tools, evaluate, mock_for
-from thread_proof.policy import CachedPDP, make_pdp
+from thread_ward.policy import CachedPDP, make_pdp
 from thread_proof.util import data, load, profile, rubric
 from thread_proof.validation import Bundle, validate
 

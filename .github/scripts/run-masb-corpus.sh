@@ -49,7 +49,7 @@ cp "$cache/code/samples/README.md" "$results/MASB-SAMPLES-README.md"
 cd "$root/proofing-testbed"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONUNBUFFERED=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 export SKILLDET_INTEGRATION=1
 "$PY" -m pip install -q "coverage==7.6.10"
 

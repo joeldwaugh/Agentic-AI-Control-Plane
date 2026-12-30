@@ -7,11 +7,12 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
+WARD_SRC = Path(__file__).resolve().parents[2] / "thread-ward" / "src"
 
 
 def _env():
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(SRC) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    env["PYTHONPATH"] = str(SRC) + os.pathsep + str(WARD_SRC) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     return env
 
@@ -58,8 +59,13 @@ def test_identity_proofing_x_is_thread_proof_x():
 
     assert proofing.cli is thread_proof.cli
     assert proofing.skilldet is thread_proof.skilldet
+    import thread_ward.thread
+
     assert proofing.thread is thread_proof.thread
+    assert proofing.thread is thread_ward.thread
+    assert thread_proof.thread is thread_ward.thread
     assert proofing.thread.mint_workflow_id is thread_proof.thread.mint_workflow_id
+    assert proofing.thread.mint_workflow_id is thread_ward.thread.mint_workflow_id
 
 
 def test_python_m_proofing():

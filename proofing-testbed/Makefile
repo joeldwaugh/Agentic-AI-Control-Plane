@@ -5,13 +5,13 @@ export OPA PYTHON
 .PHONY: install opa test check fixtures
 
 install:
-	$(PYTHON) -m pip install -e ".[test]"
+	$(PYTHON) -m pip install -e "../thread-ward[test]" -e ".[test]"
 	@echo "Distribution name is thread-proof. Existing virtualenvs must uninstall proofing-testbed before installing thread-proof."
 
 opa:
 	for k in runtime admission; do \
-	  $(OPA) check --strict policies/$$k/$$k.rego policies/$$k/$7679_test.rego && \
-	  $(OPA) test policies/$$k/$$k.rego policies/$$k/$7679_test.rego || exit 1; \
+	  $(OPA) check --strict ../thread-ward/policies/$$k/$$k.rego ../thread-ward/policies/$$k/$${k}_test.rego && \
+	  $(OPA) test ../thread-ward/policies/$$k/$$k.rego ../thread-ward/policies/$$k/$${k}_test.rego || exit 1; \
 	done
 
 test:

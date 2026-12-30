@@ -26,12 +26,12 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | zizmor | offline zizmor 1.34.0 audit of `.github/workflows` and `.github/actions` | `zizmor-results` |
 | OPA runtime | `opa check --strict` and `opa test` for the runtime policy | `opa-runtime-results` |
 | OPA admission | `opa check --strict` and `opa test` for the admission policy | `opa-admission-results` |
-| pytest | the testbed pytest suite | `pytest-results` |
+| pytest | the Proofthread pytest suite, plus Wardthread unit tests recorded separately in the same artifact | `pytest-results` |
 | Workbench starter validation | schema check of `fixtures/workbench/starter-manifest.json` | `workbench-starter-results` |
 | PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
 | CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
-| package | build the `thread-proof` wheel and sdist, install the wheel in a clean virtualenv, and run old and new imports plus both CLIs | `package-results` |
+| package | build the `thread-ward` and `thread-proof` wheels and sdists, install `thread-ward` alone and fail if it imports Proofthread, then install both wheels and run old and new imports plus both CLIs | `package-results` |
 | contract copies | pinned contract copies match `contracts.lock.json`, and representative fixtures validate under old and new schema identifiers | `contract-copies-results` |
 | oscal-export | optional OSCAL export of this run's artifacts, validated with trestle | `oscal-export-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
@@ -64,10 +64,10 @@ Machine-readable files in the artifacts:
 ## How to run the same checks locally
 
 ```sh
-cd proofing-testbed
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -e ".[test]"
+pip install -e "./thread-ward[test]" -e "./proofing-testbed[test]"
+cd proofing-testbed
 ./scripts/test.sh
 ```
 

@@ -239,13 +239,14 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
 
         skill_src = Path(__file__).resolve().parents[2]
         testbed_home = skill_src.parent
+        ward_stage = _stage_ward_thread(out_dir)
         env_args = []
         for key, value in (inventory.get("env") or {}).items():
             env_args += ["-e", f"{key}={value}"]
         for key, value in (variant.get("env") or {}).items():
             env_args += ["-e", f"{key}={value}"]
         env_args += ["-e", f"USER={variant.get('username') or 'agent'}"]
-        env_args += ["-e", "PYTHONPATH=/opt/proofing"]
+        env_args += ["-e", "PYTHONPATH=/opt/proofing:/opt/ward"]
         env_args += ["-e", "PROOFING_HOME=/opt/testbed"]
         # Keep the production THREAD profile unless the operator set one.
         env_args += ["-e", f"THREAD_PROFILE={os.environ.get('THREAD_PROFILE', 'production')}"]
@@ -271,6 +272,7 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
             "-v", f"{home}:/home/agent:rw",
             "-v", f"{out_dir}:/out:rw",
             "-v", f"{skill_src}:/opt/proofing:ro",
+            "-v", f"{ward_stage}:/opt/ward/thread_ward:ro",
             "-v", f"{testbed_home / 'schemas'}:/opt/testbed/schemas:ro",
             "-v", f"{testbed_home / 'fixtures'}:/opt/testbed/fixtures:ro",
             *env_args,
@@ -583,3 +585,31 @@ def _attach_strace(pid: int, strace_dir: Path) -> tuple[subprocess.Popen | None,
             proc.terminate()
         log += buf
     return None, False, log
+
+
+def _ward_thread_files() -> tuple[Path, Path]:
+    """Locate the two Wardthread files the detonation container may see."""
+    try:
+        import thread_ward.thread as thread_mod
+        pkg = Path(thread_mod.__file__).resolve().parent
+        init_py = pkg / "__init__.py"
+        thread_py = pkg / "thread.py"
+        if init_py.is_file() and thread_py.is_file():
+            return init_py, thread_py
+    except ImportError:
+        pass
+    repo = Path(__file__).resolve().parents[4]
+    pkg = repo / "thread-ward" / "src" / "thread_ward"
+    return pkg / "__init__.py", pkg / "thread.py"
+
+
+def _stage_ward_thread(out_dir: Path) -> Path:
+    """Copy only thread_ward/__init__.py and thread.py for a read-only mount."""
+    init_py, thread_py = _ward_thread_files()
+    stage = Path(out_dir) / "ward-mount"
+    if stage.exists():
+        shutil.rmtree(stage)
+    stage.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(init_py, stage / "__init__.py")
+    shutil.copy2(thread_py, stage / "thread.py")
+    return stage

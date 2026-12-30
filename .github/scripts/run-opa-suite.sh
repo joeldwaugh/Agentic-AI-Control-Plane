@@ -9,7 +9,7 @@ results="${RESULTS_DIR:-$root/ci-results/opa-$kind}"
 commit="$("$root/.github/scripts/commit-sha.sh")"
 mkdir -p "$results"
 
-cd "$root/proofing-testbed"
+cd "$root/thread-ward"
 policy="policies/$kind/$kind.rego"
 tests="policies/$kind/${kind}_test.rego"
 

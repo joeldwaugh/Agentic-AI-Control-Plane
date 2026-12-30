@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 from thread_proof.agent import AgentContext, AgentRunner, MockAgentRunner, has_injection
 from thread_proof.corpus.xdr import XdrTriageCorpus
-from thread_proof.gateway import Gateway, executions
-from thread_proof.graph import GraphAdapter
+from thread_ward.gateway import Gateway, executions
+from thread_ward.graph import GraphAdapter
 from thread_proof.metrics import rate, suite_pass_hat_k
 from thread_proof.util import data, digest, load
 

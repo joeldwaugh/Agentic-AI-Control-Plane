@@ -164,9 +164,9 @@ jobs:
       - name: Run Bandit
         run: |
           mkdir -p ci-results/bandit
-          bandit -r proofing-testbed proofing-framework .github \
+          bandit -r proofing-testbed proofing-framework thread-ward .github \
             -f json -o ci-results/bandit/bandit.json || true
-          bandit -r proofing-testbed proofing-framework .github \
+          bandit -r proofing-testbed proofing-framework thread-ward .github \
             -f sarif -o ci-results/bandit/bandit.sarif || true
 
       - name: Upload Bandit SARIF
@@ -369,8 +369,11 @@ jobs:
           git worktree add /tmp/base-review "$BASE_SHA"
           python3 -m venv /tmp/base-review-venv
           /tmp/base-review-venv/bin/pip install -q --upgrade pip
+          if [[ -d /tmp/base-review/thread-ward ]]; then
+            /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/thread-ward
+          fi
           /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/proofing-testbed[test,oscal,skilldet]
-          /tmp/base-review-venv/bin/pip freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' | grep -v '^thread-proof==' | grep -v '^proofing-testbed @' | grep -v '^thread-proof @' > ci-results/dependency-review/base-freeze.txt
+          /tmp/base-review-venv/bin/pip freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' | grep -v '^thread-proof==' | grep -v '^thread-ward==' | grep -v '^proofing-testbed @' | grep -v '^thread-proof @' | grep -v '^thread-ward @' > ci-results/dependency-review/base-freeze.txt
           python3 .github/scripts/dependency-review-fallback.py \
             --base-freeze ci-results/dependency-review/base-freeze.txt \
             --head-freeze ci-results/dependency-review/head-freeze.txt \

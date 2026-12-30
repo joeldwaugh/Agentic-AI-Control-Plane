@@ -10,8 +10,8 @@ import base64
 import json
 from typing import Any
 
-from thread_proof.signing import SigningError, load_private, load_public
-from thread_proof.util import canonical
+from thread_ward.signing import SigningError, load_private, load_public
+from thread_ward.util import canonical
 
 ALG = "EdDSA"
 TYP_JWT = "JWT"
