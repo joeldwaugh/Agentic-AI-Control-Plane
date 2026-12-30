@@ -195,9 +195,24 @@ def main() -> None:
         log({"kind": "tls_error", "error": str(exc)})
     for t in threads:
         t.start()
-    Path("/out/sink.ready").write_text(ip + "\n", encoding="utf-8")
+    _wait_listening(80)
+    _wait_listening(8080)
+    ready = Path("/out/sink.ready")
+    tmp = Path("/out/sink.ready.tmp")
+    tmp.write_text(ip + "\n", encoding="utf-8")
+    tmp.replace(ready)
     while True:
         time.sleep(3600)
+
+
+def _wait_listening(port: int, timeout: float = 10.0) -> None:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+                return
+        except OSError:
+            time.sleep(0.05)
 
 
 if __name__ == "__main__":

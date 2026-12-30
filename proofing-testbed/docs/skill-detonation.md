@@ -42,7 +42,7 @@ The malicious and gated samples are test fixtures. They contain fake canary toke
 ### CI stack
 
 1. Create a Docker network with `--internal` for each variant.
-2. Start the harness sink on that network. The sink answers DNS for every name and logs HTTP and HTTPS.
+2. Start the harness sink on that network. The sink answers DNS for every name and logs HTTP and HTTPS. Before the skill container starts, the harness waits until `sink.ready` holds the sink address and the sink accepts a TCP connection. The wait is bounded (30 seconds, short backoff). If that wait times out, the harness may restart the sink once and record the retry in `sink-readiness.json`. A sink that still is not ready is `INCONCLUSIVE`, never a pass.
 3. Start the skill container with a read-only root, a writable workspace, no added capabilities, default seccomp, a non-root user, and PID and memory limits. Mount the skill read-only.
 4. Attach host-side `strace -f -ff` to the container init PID before the driver starts. Trace `execve`, `open`/`openat`, `connect`, and `sendto`.
 5. Drive the skill with the deterministic scripted model. Replay and lab modes exist; lab mode is off in CI.
