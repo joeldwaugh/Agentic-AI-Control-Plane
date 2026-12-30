@@ -1,0 +1,50 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /proofing-testbed
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      python-minor-patch:
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /proofing-testbed/containers/skilldet
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      skilldet-images:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /proofing-testbed/bootstrap
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      bootstrap-images:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 5

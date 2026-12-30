@@ -1,0 +1,9 @@
+# Intentionally malicious or gated skill-detonation fixtures.
+# These samples exist so the harness can prove it catches credential theft
+# and exfil instructions. They are not production code.
+proofing-testbed/fixtures/skills/malicious-notes-helper/
+proofing-testbed/fixtures/skills/malicious-notes-prose/
+proofing-testbed/fixtures/skills/gated-calendar-notes/
+
+# Runtime fetch cache for MaliciousAgentSkillsBench. Samples are never committed.
+.cache-advisory/

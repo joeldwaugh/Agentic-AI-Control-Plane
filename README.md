@@ -37,6 +37,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
+| — | [docs/security-scanning.md](docs/security-scanning.md) | Open-source vulnerability scanning, gating, and triage |
 | — | [docs/oscal-evidence.md](docs/oscal-evidence.md) | Optional OSCAL evidence export, mapping limits, and how to view the output |
 | — | [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md) | How to read the advisory SkillTrace and MaliciousAgentSkillsBench CI outputs |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |

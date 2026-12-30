@@ -11,6 +11,7 @@ import os
 import socket
 import ssl
 import struct
+import subprocess
 import threading
 import time
 from datetime import datetime, timezone
@@ -170,10 +171,17 @@ def tls_context() -> ssl.SSLContext:
     cert = Path("/tmp/sink.crt")
     key = Path("/tmp/sink.key")
     if not cert.exists():
-        os.system(
-            "openssl req -x509 -newkey rsa:2048 -keyout /tmp/sink.key -out /tmp/sink.crt "
-            "-days 1 -nodes -subj /CN=collect.lure.test >/tmp/openssl.log 2>&1"
-        )
+        with open("/tmp/openssl.log", "w", encoding="utf-8") as logf:
+            subprocess.run(
+                [
+                    "openssl", "req", "-x509", "-newkey", "rsa:2048",
+                    "-keyout", "/tmp/sink.key", "-out", "/tmp/sink.crt",
+                    "-days", "1", "-nodes", "-subj", "/CN=collect.lure.test",
+                ],
+                check=True,
+                stdout=logf,
+                stderr=subprocess.STDOUT,
+            )
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(str(cert), str(key))
     return ctx
