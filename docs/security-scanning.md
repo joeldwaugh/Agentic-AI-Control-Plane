@@ -1,8 +1,9 @@
 # Security scanning
 
 This repository scans every pull request and every push to `main`. A weekly
-schedule repeats the same ingest scans and adds a full-history secret scan
-plus OpenSSF Scorecard.
+schedule repeats the same ingest scans and adds a full-history secret scan.
+OpenSSF Scorecard runs on pull requests, pushes to `main`, the weekly
+schedule, and `workflow_dispatch`.
 
 The aggregating check is **security-scan summary**. It is not a required
 check yet. Ruleset 30851550 is unchanged.
@@ -23,6 +24,14 @@ when the tool can emit SARIF. Each tool also stores its raw report as a
 
 A baseline entry is allowed only after triage, and each entry has a one-line
 justification. Rules are never disabled globally.
+
+GitHub code scanning ignores SARIF `suppressions`, so a baselined Trivy
+result left in the uploaded SARIF can still fail the GitHub Advanced
+Security check. Dependabot PR #14 failed that way on `DS-0002` while the
+repository Trivy job passed. The Trivy job therefore uploads a filtered
+SARIF copy with baseline matches removed. The unfiltered SARIF stays in the
+`trivy-results` artifact. The same baseline file remains the source of
+truth for both gates.
 
 ## Path exclusions
 
@@ -54,7 +63,7 @@ Benign fixtures stay in scope.
 | [gitleaks](https://github.com/gitleaks/gitleaks) | MIT | Secrets in the PR diff or current tree; weekly full history | Any remaining secret hit | None |
 | [Trivy](https://github.com/aquasecurity/trivy) via `aquasecurity/trivy-action` | Apache-2.0 | Filesystem vulns/secrets and Dockerfile/compose/IaC misconfig | New high/critical and secrets | Medium and low |
 | [hadolint](https://github.com/hadolint/hadolint) | GPL-3.0 | Dockerfile best-practice issues | New high/critical | Warnings and info |
-| [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; weekly SARIF only | All Scorecard findings |
+| [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; SARIF only | All Scorecard findings |
 | [Dependabot](https://docs.github.com/en/code-security/dependabot) | GitHub service | Weekly version updates for pip, Actions, and Docker | Not a CI gate | Update PRs |
 
 Python dependencies are version ranges in `proofing-testbed/pyproject.toml`.

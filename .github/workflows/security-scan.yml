@@ -595,18 +595,32 @@ jobs:
           skip-dirs: proofing-testbed/fixtures/skills/malicious-notes-helper,proofing-testbed/fixtures/skills/malicious-notes-prose,proofing-testbed/fixtures/skills/gated-calendar-notes,.cache-advisory
           exit-code: "0"
 
+      - name: Filter baselined Trivy SARIF for code scanning
+        if: always()
+        run: |
+          python3 .github/scripts/filter-baselined-sarif.py \
+            --sarif ci-results/trivy/trivy-fs.sarif \
+            --baseline security/baseline.json \
+            --tool trivy-fs \
+            --out ci-results/trivy/trivy-fs.upload.sarif
+          python3 .github/scripts/filter-baselined-sarif.py \
+            --sarif ci-results/trivy/trivy-config.sarif \
+            --baseline security/baseline.json \
+            --tool trivy-config \
+            --out ci-results/trivy/trivy-config.upload.sarif
+
       - name: Upload Trivy SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          sarif_file: ci-results/trivy/trivy-fs.sarif
+          sarif_file: ci-results/trivy/trivy-fs.upload.sarif
           category: trivy-fs
 
       - name: Upload Trivy config SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          sarif_file: ci-results/trivy/trivy-config.sarif
+          sarif_file: ci-results/trivy/trivy-config.upload.sarif
           category: trivy-config
 
       - name: Gate Trivy filesystem
@@ -723,7 +737,6 @@ jobs:
 
   scorecard:
     name: Scorecard
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -735,12 +748,15 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Prepare Scorecard output directory
+        run: mkdir -p ci-results/scorecard
+
       - name: Run Scorecard
         uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: ci-results/scorecard/scorecard.sarif
           results_format: sarif
-          publish_results: true
+          publish_results: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
 
       - name: Upload Scorecard SARIF
         if: always()

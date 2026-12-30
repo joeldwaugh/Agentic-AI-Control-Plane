@@ -17,7 +17,7 @@ Each suite also writes its own job summary with the same commit SHA and counts.
 
 The CI workflow runs on every pull request, on every push to `main`, and when started by hand with **Run workflow**.
 
-The **security-scan** workflow runs on the same events, and weekly. It is not a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
+The **security-scan** workflow runs on the same events, and weekly. Scorecard runs on pull requests as well as on `main`, the weekly schedule, and `workflow_dispatch`. It is not a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
 
 It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each suite has its own pass or fail result. It also lints the workflow files with zizmor.
 
