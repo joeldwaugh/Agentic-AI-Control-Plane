@@ -155,7 +155,10 @@ def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
     rows = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    text = path.read_text(encoding="utf-8")
+    if not text.strip():
+        return []
+    for line in text.splitlines():
         if line.strip():
             rows.append(json.loads(line))
     return rows

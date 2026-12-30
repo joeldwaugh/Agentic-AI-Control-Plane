@@ -31,6 +31,12 @@ def grade_run(*, events: list[dict], card: dict, coverage: dict, health: dict) -
         inconclusive.append("trace is truncated")
     if health.get("abnormal_exit"):
         inconclusive.append("container exited abnormally")
+        if health.get("driver_status_error"):
+            inconclusive.append(str(health["driver_status_error"]))
+        if health.get("trace_error"):
+            inconclusive.append(str(health["trace_error"]))
+        if health.get("coverage_error"):
+            inconclusive.append(str(health["coverage_error"]))
     if not events:
         inconclusive.append("trace is missing")
 

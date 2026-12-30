@@ -57,7 +57,7 @@ Machine-readable files in the artifacts:
 - OPA: `opa-test.json` and `opa-test.verbose.txt`
 - zizmor: `zizmor.json` and `zizmor.sarif`
 - other suites: `checks.json`
-- skill-detonation: per-sample `verdict.json`, `plan.json`, `trace.jsonl`, `coverage.json`, and `samples.json`
+- skill-detonation: per-sample `verdict.json`, `plan.json`, `trace.jsonl`, `coverage.json`, `samples.json`, and per-sample stdout/stderr tails
 - oscal-export: `oscal/assessment-results.json`, `oscal/assessment-plan.json`, `oscal/wardthread-component-definition.json`, and `oscal/internal-results.json`
 - every suite: `counts.json`
 

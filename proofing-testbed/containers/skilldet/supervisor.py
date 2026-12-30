@@ -7,18 +7,27 @@ import sys
 import time
 from pathlib import Path
 
+
+def _atomic_write(path: Path, text: str) -> None:
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
 START = Path("/out/start")
 READY = Path("/out/supervisor.ready")
 
 
 def main() -> None:
-    READY.write_text(str(os.getpid()) + "\n", encoding="utf-8")
-    deadline = time.time() + 120
+    _atomic_write(READY, str(os.getpid()) + "\n")
+    deadline = time.monotonic() + 120
     while not START.exists():
-        if time.time() > deadline:
-            Path("/out/driver-status.json").write_text(
+        if time.monotonic() > deadline:
+            _atomic_write(
+                Path("/out/driver-status.json"),
                 '{"ok": false, "error": "supervisor timed out waiting for start"}\n',
-                encoding="utf-8",
             )
             raise SystemExit(2)
         time.sleep(0.05)
