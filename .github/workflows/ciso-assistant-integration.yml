@@ -72,28 +72,59 @@ jobs:
 
       - name: Bootstrap a local user and PAT
         working-directory: ${{ runner.temp }}/ciso
+        env:
+          # CISO Assistant v4.5.1 startup.sh creates the first admin with
+          # `createsuperuser --noinput` when DJANGO_SUPERUSER_EMAIL is set.
+          # The custom user model uses email as USERNAME_FIELD and has no is_staff.
+          DJANGO_SUPERUSER_EMAIL: proofthread-ci@example.invalid
+          DJANGO_SUPERUSER_PASSWORD: Proofthread-CI-local-only-1
         run: |
-          docker compose -f docker-compose.yml exec -T backend python manage.py shell -c '
-          from datetime import timedelta
-          from django.contrib.auth import get_user_model
-          from knox.models import AuthToken
-          from iam.models import PersonalAccessToken
-          User = get_user_model()
-          user, created = User.objects.get_or_create(
-              email="proofthread-ci@example.invalid",
-              defaults={"is_superuser": True, "is_staff": True, "can_use_pat": True},
+          docker compose -f docker-compose.yml exec -T \
+            -e DJANGO_SUPERUSER_EMAIL \
+            -e DJANGO_SUPERUSER_PASSWORD \
+            backend python manage.py createsuperuser --noinput
+          python3 - <<'PY'
+          import json, os, ssl, urllib.request
+
+          email = os.environ["DJANGO_SUPERUSER_EMAIL"]
+          password = os.environ["DJANGO_SUPERUSER_PASSWORD"]
+          ctx = ssl._create_unverified_context()
+
+          def call(method, url, body=None, token=None):
+              headers = {"Accept": "application/json"}
+              data = None
+              if body is not None:
+                  data = json.dumps(body).encode("utf-8")
+                  headers["Content-Type"] = "application/json"
+              if token:
+                  headers["Authorization"] = f"Token {token}"
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
+                  raw = resp.read()
+                  return json.loads(raw) if raw else {}
+
+          login = call(
+              "POST",
+              "https://localhost:8443/api/_allauth/app/v1/auth/login",
+              {"email": email, "password": password},
           )
-          user.is_superuser = True
-          user.is_staff = True
-          user.can_use_pat = True
-          user.set_password("local-ci-only")
-          user.save()
-          instance, token = AuthToken.objects.create(user=user, expiry=timedelta(days=1))
-          PersonalAccessToken.objects.create(auth_token=instance, name="proofthread-ci")
-          open("/tmp/pat.txt", "w").write(token)
+          access = (login.get("meta") or {}).get("access_token")
+          if not access:
+              raise SystemExit("login did not return an access token")
+          pat = call(
+              "POST",
+              "https://localhost:8443/api/iam/auth-tokens/",
+              {"name": "proofthread-ci", "expiry": 1},
+              token=access,
+          )
+          token = pat.get("token")
+          if not token:
+              raise SystemExit("PAT create did not return a token")
+          path = os.environ["RUNNER_TEMP"] + "/ciso/pat.txt"
+          with open(path, "w", encoding="utf-8") as fh:
+              fh.write(token)
           print("pat written")
-          '
-          docker compose -f docker-compose.yml exec -T backend cat /tmp/pat.txt > "$RUNNER_TEMP/ciso/pat.txt"
+          PY
 
       - name: Push a sample evidence window
         env:
