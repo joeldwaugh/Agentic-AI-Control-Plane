@@ -60,22 +60,22 @@ def from_sarif(tool: str, path: Path, findings: list[dict]) -> None:
     if not data:
         return
     for run in data.get("runs") or []:
-        rules = {
-            rule.get("id"): rule
-            for rule in ((run.get("tool") or {}).get("driver") or {}).get("rules") or []
-        }
+        sarif_tool = run.get("tool") or {}
+        rules = {}
+        for component in [sarif_tool.get("driver") or {}, *(sarif_tool.get("extensions") or [])]:
+            for rule in component.get("rules") or []:
+                if rule.get("id"):
+                    rules[rule["id"]] = rule
         for result in run.get("results") or []:
-            rule_id = result.get("ruleId") or ""
+            rule_id = result.get("ruleId") or ((result.get("rule") or {}).get("id") or "")
             rule = rules.get(rule_id) or {}
             props = rule.get("properties") or {}
-            sev = (
-                result.get("level")
-                or props.get("security-severity")
-                or props.get("problem.severity")
-            )
-            if isinstance(sev, (int, float)) or (isinstance(sev, str) and sev.replace(".", "", 1).isdigit()):
-                score = float(sev)
+            raw_score = props.get("security-severity")
+            if raw_score is not None and str(raw_score).replace(".", "", 1).isdigit():
+                score = float(raw_score)
                 sev = "critical" if score >= 9 else "high" if score >= 7 else "medium" if score >= 4 else "low"
+            else:
+                sev = result.get("level") or props.get("problem.severity")
             loc = ((result.get("locations") or [{}])[0].get("physicalLocation") or {})
             artifact = ((loc.get("artifactLocation") or {}).get("uri") or "")
             line = ((loc.get("region") or {}).get("startLine") or 0)
@@ -359,7 +359,8 @@ def main() -> int:
         for row in findings:
             lines.append(
                 f"| {row['severity']} | {row['id']} | {row['path']} | {row['line']} | "
-                f"{'yes' if row['baselined'] else 'no'} | {str(row.get('message') or '').replace('|', '/')} |"
+                f"{'yes' if row['baselined'] else 'no'} | "
+                f"{'' if row.get('secret') or row['tool'] in SECRET_TOOLS else str(row.get('message') or '').replace('|', '/')} |"
             )
         lines.append("")
     text = "\n".join(lines)
@@ -371,8 +372,7 @@ def main() -> int:
         print(text)
     if blocking:
         print(f"{args.tool} gate failed with {len(blocking)} blocking finding(s)")
-        for row in blocking:
-            print(f"  {row['severity']} {row['id']} {row['path']}:{row['line']}")
+        print("See counts.json in the job artifact for rule ids and locations.")
         return 1
     return 0
 

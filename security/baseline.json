@@ -9,6 +9,41 @@
       "justification": "False positive: a.token is a CLI argument passed to the optional CISO adapter, not a committed credential."
     },
     {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 185,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 186,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 187,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 188,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 189,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
       "tool": "bandit",
       "id": "B103",
       "path": "proofing-testbed/src/proofing/skilldet/runner.py",

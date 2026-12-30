@@ -56,12 +56,20 @@ jobs:
       - name: Gate CodeQL
         if: always()
         run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          merged = {"version": "2.1.0", "runs": []}
+          for path in sorted(Path("ci-results/codeql").glob("*.sarif")):
+              merged["runs"].extend(json.loads(path.read_text()).get("runs") or [])
+          Path("ci-results/codeql/codeql-merged.sarif").write_text(json.dumps(merged))
+          PY
           python3 .github/scripts/security-gate.py \
             --tool codeql \
             --commit "$COMMIT_SHA" \
             --baseline security/baseline.json \
             --out-dir ci-results/codeql \
-            --sarif "$(find ci-results/codeql -name '*.sarif' | head -n 1)"
+            --sarif ci-results/codeql/codeql-merged.sarif
         env:
           COMMIT_SHA: ${{ env.COMMIT_SHA }}
 
@@ -323,14 +331,53 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check whether the dependency graph API is available
+        id: graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set +e
+          gh api "repos/${GITHUB_REPOSITORY}/dependency-graph/compare/${BASE_SHA}...${HEAD_SHA}" >/tmp/dep-review.json 2>/tmp/dep-review.err
+          status=$?
+          set -e
+          if [[ $status -eq 0 ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Dependency graph API is unavailable; the official action will be skipped and the fallback review will run."
+            cat /tmp/dep-review.err || true
+          fi
 
       - name: Review dependency changes
+        if: steps.graph.outputs.available == 'true'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
 
+      - name: Fallback review when the dependency graph is disabled
+        if: steps.graph.outputs.available != 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mkdir -p ci-results/dependency-review
+          python3 -m pip install "pip-audit==${PIP_AUDIT_VERSION}"
+          .github/scripts/export-python-deps.sh ci-results/dependency-review/head-freeze.txt
+          git worktree add /tmp/base-review "$BASE_SHA"
+          python3 -m venv /tmp/base-review-venv
+          /tmp/base-review-venv/bin/pip install -q --upgrade pip
+          /tmp/base-review-venv/bin/pip install -q -e /tmp/base-review/proofing-testbed[test,oscal,skilldet]
+          /tmp/base-review-venv/bin/pip freeze | grep -v '^-e ' | grep -v '^proofing-testbed==' > ci-results/dependency-review/base-freeze.txt
+          python3 .github/scripts/dependency-review-fallback.py \
+            --base-freeze ci-results/dependency-review/base-freeze.txt \
+            --head-freeze ci-results/dependency-review/head-freeze.txt \
+            --out ci-results/dependency-review/dependency-review.json
+
       - name: Record dependency-review counts
-        if: always()
+        if: always() && steps.graph.outputs.available == 'true'
         run: |
           mkdir -p ci-results/dependency-review
           python3 - <<'PY'

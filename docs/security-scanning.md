@@ -62,6 +62,12 @@ There is no hashed lockfile. CI resolves the extras into a temporary freeze
 file for OSV-Scanner and pip-audit. That freeze is an artifact, not a
 committed lockfile.
 
+GitHub dependency review needs the repository dependency graph. If that
+setting is off, the workflow records the API failure and falls back to a
+base-versus-head pip-audit of the resolved extras. Enable Dependency Graph
+under the repository Advanced Security settings so the official action can
+run.
+
 `compliance-trestle==5.2.2` pulls `orjson==3.13.0`. As of 30 December 2026
 that is the latest orjson release, and the December 2026 advisories have no
 fixed version. This repository's own code uses the standard library `json`
