@@ -6,7 +6,7 @@ This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelem
 
 There is no `sources/` directory in this repository. Synthetic corpora under `proofing-testbed/corpora/` were generated for this project and are not third-party datasets.
 
-Licenses below were read from the publishers' repositories or package metadata on 29 December 2026. **This is a working note, not legal advice. Re-check the publisher's current terms before redistributing.**
+Licenses below were read from the publishers' repositories or package metadata on 29 December 2026. SkillTrace and MaliciousAgentSkillsBench were re-checked on 30 December 2026. **This is a working note, not legal advice. Re-check the publisher's current terms before redistributing.**
 
 The repository itself stays dual-licensed: Apache-2.0 for code, policies, and schemas; CC BY-NC 4.0 for prose. See [LICENSE](LICENSE).
 
@@ -48,6 +48,7 @@ None. No third-party source, schema dump, or dataset is committed.
 | [libfaketime / faketime](https://github.com/wolfcw/libfaketime) | Date override for gated skill variants | GPL-2.0 | Wolfgang Hommel and contributors. Called as an external program; not vendored. |
 | [coverage.py](https://github.com/nedbat/coveragepy) | Python line coverage for skill scripts | Apache-2.0 | Ned Batchelder and coverage.py contributors |
 | [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) | Optional offline static pre-filter (`cisco-ai-skill-scanner==2.3.4`); LLM, VirusTotal, and cloud analyzers stay off | Apache-2.0 | Cisco Systems, Inc. and its affiliates. Not vendored. |
+| [SkillTrace](https://github.com/handcraftedbygod/SkillTrace) | Advisory sandbox scan of the skill-detonation fixture skills; GitHub Action and CLI fetched at commit `8cb29ffabf6a96c33595f4bb6d927940615f433f` | MIT | Copyright (c) 2026 JP. Not vendored. Telemetry disabled in CI. |
 
 ## Datasets
 
@@ -59,6 +60,7 @@ None. No third-party source, schema dump, or dataset is committed.
 | τ-bench / tau2-bench tasks | No | MIT | Adapter requires a `tau_bench_version` tag of v2.0.0. |
 | CISA KEV catalog | No | CC0-1.0 | [cisagov/kev-data](https://github.com/cisagov/kev-data). Blueprint cites the catalog; records are not vendored. |
 | MITRE ATLAS data | No | Apache-2.0 | [mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data). This repo cites ATLAS v2026.12 identifiers. The graph repo pins and fetches the data. |
+| MaliciousAgentSkillsBench | No | MIT | [protectskills/MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench) at commit `f7d28b1a9de4eb33d552529cf79d1065d765f6c3`. Yi Liu, Zhihao Chen, Yanjun Zhang, Gelei Deng, Yuekang Li, Jianting Ning, and Leo Yu Zhang, USENIX Security 2026, arXiv:2602.06547. Research use only. Confirmed-malicious download URLs are redacted. CI fetches the pin at runtime and does not commit skill samples. |
 
 ## Referenced frameworks and standards
 
@@ -76,6 +78,8 @@ These works are cited. Their texts and datasets are not redistributed here.
 | CoSAI telemetry RFC v0.6, Risk Map, AIMM, MCP Security | CoSAI / OASIS Open Projects | Apache-2.0 | Field names, risk/control pairs, citations |
 | OWASP Top 10 for LLM Applications 2026; Top 10 for Agentic Applications 2026 | OWASP Foundation | CC BY-SA 4.0 | Category identifiers and short quotations |
 | CycloneDX ML-BOM | OWASP / Ecma | Apache-2.0 | Citation |
+| SkillTrace | JP (`handcraftedbygod`) | MIT | Advisory comparison only. See [NOTICE.md](NOTICE.md). |
+| "Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild | Yi Liu et al., USENIX Security 2026 | Paper copyright remains with the authors; dataset MIT | Citation and advisory corpus. Dataset: https://github.com/protectskills/MaliciousAgentSkillsBench. Paper: https://arxiv.org/abs/2602.06547 |
 | Model Context Protocol specification 2026-07-28 | MCP / Linux Foundation | Transition from MIT to Apache-2.0; documentation CC BY 4.0 | Authorization and security citations |
 | SLSA v1.2 | OpenSSF | Community Specification License 1.0 | Citation |
 | OpenSSF Model Signing v1.0 | OpenSSF | Apache-2.0 (project specification) | Citation |

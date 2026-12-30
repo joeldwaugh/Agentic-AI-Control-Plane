@@ -37,7 +37,9 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
+| — | [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md) | How to read the advisory SkillTrace and MaliciousAgentSkillsBench CI outputs |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
+| — | [NOTICE.md](NOTICE.md) | Short third-party credit list, including SkillTrace and MaliciousAgentSkillsBench |
 | — | [thread-spec.md](thread-spec.md) | THREAD: workflow ID, multi-hop delegation, and per-step identity proofing |
 | — | [chartthread-audit-ref-contract.md](chartthread-audit-ref-contract.md) | Signed gateway audit reference that Chartthread Admin MCP must verify |
 
@@ -70,6 +72,17 @@ To verify a claim:
 3. Download the run's artifacts if you need the raw pytest, OPA, CLI, or zizmor result files.
 
 See [TESTING.md](TESTING.md) for the job names, artifact names, and local commands.
+
+Advisory jobs `skilltrace-advisory` and `masb-corpus` publish extra evidence. They are not required checks. Read [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md) before citing those artifacts.
+
+## Third-party skill-sandbox credits
+
+This repository does not vendor the following projects. CI fetches each one at a pinned commit.
+
+- **SkillTrace**, by JP (`handcraftedbygod`). MIT License, Copyright (c) 2026 JP. https://github.com/handcraftedbygod/SkillTrace. Advisory job `skilltrace-advisory` pins commit `8cb29ffabf6a96c33595f4bb6d927940615f433f`.
+- **MaliciousAgentSkillsBench**, by Yi Liu, Zhihao Chen, Yanjun Zhang, Gelei Deng, Yuekang Li, Jianting Ning, and Leo Yu Zhang. MIT License, Copyright (c) 2025 MaliciousAgentSkillsBench Contributors. https://github.com/protectskills/MaliciousAgentSkillsBench. Advisory job `masb-corpus` pins commit `f7d28b1a9de4eb33d552529cf79d1065d765f6c3`. Please cite: Yi Liu et al., *"Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild*, USENIX Security 2026, arXiv:2602.06547, https://arxiv.org/abs/2602.06547.
+
+See [NOTICE.md](NOTICE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Status and conventions
 
