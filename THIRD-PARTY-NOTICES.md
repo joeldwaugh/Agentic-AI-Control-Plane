@@ -39,6 +39,7 @@ None. No third-party source, schema dump, or dataset is committed.
 | Component | Role | License | Attribution |
 |---|---|---|---|
 | [Open Policy Agent](https://github.com/open-policy-agent/opa) | Runtime and admission policy tests; bootstrap image `openpolicyagent/opa:1.23.3` | Apache-2.0 | Styra / CNCF OPA project |
+| [zizmor](https://github.com/zizmorcore/zizmor) | Offline lint of GitHub Actions workflows in CI (`v1.34.0`) | MIT | zizmor contributors |
 | [Cedar](https://github.com/cedar-policy/cedar) | Policy language used by `.cedar` files | Apache-2.0 | Cedar Policy project |
 | [Cosign](https://github.com/sigstore/cosign) | Optional Sigstore verification path | Apache-2.0 | Sigstore project |
 | Python 3.11+ and image `python:3.12-slim` | Runtime and bootstrap | PSF License | Python Software Foundation; Debian base image keeps its own licenses |

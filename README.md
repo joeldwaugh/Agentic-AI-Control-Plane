@@ -1,5 +1,7 @@
 # Agentic AI Control Plane: A Reference Architecture
 
+[![CI](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/actions/workflows/ci.yml)
+
 **Public Draft 0.3.** 30 October 2026 (Draft 0.2 published December 20, 2026; Draft 0.3 December 28, 2026).
 
 **Author:** Joel D. Waugh
@@ -34,6 +36,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-framework/](proofing-framework/README.md) | Proofing Framework Draft 0.3: how an adopter proves an agent meets these requirements before release |
 | — | [proofing-testbed/](proofing-testbed/README.md) | Runnable offline `proofing` CLI, OPA/Cedar policies, XDR triage corpus, and tests |
 | — | [proofing-testbed/blueprints/](proofing-testbed/blueprints/xdr-alert-triage.md) | Vendor-neutral XDR Alert Triage and CISA KEV Rapid-Response agent blueprints |
+| — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
 | — | [thread-spec.md](thread-spec.md) | THREAD: workflow ID, multi-hop delegation, and per-step identity proofing |
 | — | [chartthread-audit-ref-contract.md](chartthread-audit-ref-contract.md) | Signed gateway audit reference that Chartthread Admin MCP must verify |
@@ -55,6 +58,18 @@ The section list follows the order a reader needs to make decisions, not the ord
 2. **Detection and response sit with the threat model (Section 9).** Threat catalogs such as MITRE ATLAS [S18] and the OWASP Top 10 for Agentic Applications [S14] describe threats together with their mitigations, and NIST SP 800-61 Rev. 3 [S34] ties response to detection. Keeping them together lets each threat point to its signal and its playbook in one place.
 
 Appendices A and B hold control mappings and the glossary. Appendix C holds the supply-chain and ingestion trust addendum, with its own evidence and `[R#]` references, so the architecture chapters can stay short. The Proofing Framework and the runnable testbed sit beside the paper as companion artifacts. Adopters can start from [`proofing init`](proofing-testbed/README.md), the [XDR Alert Triage blueprint](proofing-testbed/blueprints/xdr-alert-triage.md), and the [CISA KEV Rapid-Response blueprint](proofing-testbed/blueprints/cisa-kev-rapid-response.md).
+
+## Testing
+
+If we claim a test result, we need to be able to back it up. Published test counts must cite a GitHub Actions run URL for that commit.
+
+To verify a claim:
+
+1. Find the CI run for the commit.
+2. Read the run's job summary. It shows the commit SHA and the pass/fail counts for each suite.
+3. Download the run's artifacts if you need the raw pytest, OPA, CLI, or zizmor result files.
+
+See [TESTING.md](TESTING.md) for the job names, artifact names, and local commands.
 
 ## Status and conventions
 

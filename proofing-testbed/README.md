@@ -23,6 +23,8 @@ Tested with Python 3.11 and 3.14, OPA 1.23.3, cedarpy 4.12.3, and jsonschema 4.2
 make check             # same, through Make
 ```
 
+GitHub Actions runs the same checks on every pull request and on every push to `main`. A published test count must cite that CI run. See [TESTING.md](../TESTING.md) for how to find the run, read its job summary, and download its artifacts.
+
 Individually:
 
 ```sh

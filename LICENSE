@@ -28,6 +28,7 @@ file.
      proofing-testbed/pyproject.toml
      proofing-testbed/Makefile
      proofing-testbed/.gitignore
+     .github/
 
    Policy files use the extensions .rego, .cedar, and .cedarschema.
 
@@ -52,6 +53,7 @@ file.
      appendix-b-glossary.md
      appendix-c-supply-chain-and-ingestion-trust.md
      README.md
+     TESTING.md
      proofing-framework/README.md
      proofing-framework/proofing-framework-spec.md
      proofing-testbed/README.md
