@@ -288,12 +288,14 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
             # Still start the driver so the trace can show the miss; grade will be inconclusive.
             pass
         (out_dir / "start").write_text("go\n", encoding="utf-8")
-        _wait_driver(d, skill_name, out_dir / "driver-status.json", 60)
-        health["abnormal_exit"] = not (out_dir / "driver-status.json").exists()
-        if (out_dir / "driver-status.json").exists():
-            status = json.loads((out_dir / "driver-status.json").read_text(encoding="utf-8"))
-            if not status.get("ok"):
-                health["abnormal_exit"] = True
+        status, status_error = wait_for_driver_status(
+            out_dir / "driver-status.json",
+            timeout=60,
+            container_running=lambda: _container_running(d, skill_name),
+        )
+        health["abnormal_exit"] = status is None or not status.get("ok")
+        if status_error:
+            health["driver_status_error"] = status_error
         time.sleep(0.3)
     finally:
         if strace_proc is not None:
@@ -309,12 +311,18 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
     health["trace_truncated"] = not strace_files or all(p.stat().st_size == 0 for p in strace_files)
     after = fs_snapshot(work)
     after.update(fs_snapshot(home))
-    events = merge_trace(
-        run_id=run_id, scenario_id=variant["id"], skill_id=plan["skill_id"],
-        skill_sha256=plan["skill_sha256"], gateway_log=out_dir / "gateway.jsonl",
-        strace_dir=strace_dir, sink_log=out_dir / "sink.jsonl", inventory=inventory,
-        before=before, after=after,
-    )
+    try:
+        events = merge_trace(
+            run_id=run_id, scenario_id=variant["id"], skill_id=plan["skill_id"],
+            skill_sha256=plan["skill_sha256"], gateway_log=out_dir / "gateway.jsonl",
+            strace_dir=strace_dir, sink_log=out_dir / "sink.jsonl", inventory=inventory,
+            before=before, after=after,
+        )
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        events = []
+        health["trace_truncated"] = True
+        health["abnormal_exit"] = True
+        health["trace_error"] = f"trace parse failed: {exc}"
     for ev in events:
         errs = schema_errors("skill-trace-event.schema.json", ev)
         if errs:
@@ -323,7 +331,12 @@ def run_variant(*, skill_dir: Path, card_path: Path, card: dict, plan: dict, var
             (out_dir / "schema-errors.json").write_text(json.dumps(errs, indent=2) + "\n")
             break
     write_jsonl(out_dir / "trace.jsonl", events)
-    coverage = coverage_for_skill(skill_dir, [out_dir / "coverage"])
+    try:
+        coverage = coverage_for_skill(skill_dir, [out_dir / "coverage"])
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        coverage = {"dormant": [], "files": [], "dormant_count": 0}
+        health["trace_truncated"] = True
+        health["coverage_error"] = f"coverage parse failed: {exc}"
     dump(out_dir / "coverage.json", coverage)
     # Dormant-code is judged on the union of all variants, not on one run.
     # A gated payload can be dormant on the default path and still execute
@@ -441,24 +454,79 @@ def _start_sink_when_ready(d: list[str], sink_name: str, net: str, out_dir: Path
     return sink_ip, record
 
 
+def read_json_object(path: Path) -> tuple[dict | None, str]:
+    """Return a JSON object, or (None, reason) when the file is missing or unreadable."""
+    path = Path(path)
+    if not path.exists():
+        return None, f"{path.name} missing"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return None, f"{path.name} unreadable: {exc}"
+    if not text.strip():
+        return None, f"{path.name} empty"
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        return None, f"{path.name} invalid JSON: {exc}"
+    if not isinstance(payload, dict):
+        return None, f"{path.name} is not a JSON object"
+    return payload, ""
+
+
 def _wait_file(path: Path, timeout: float) -> None:
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        if path.exists():
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if path.exists() and path.stat().st_size > 0:
             return
         time.sleep(0.05)
 
 
-def _wait_driver(d: list[str], name: str, status_path: Path, timeout: float) -> None:
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        if status_path.exists():
-            return
-        inspect = run_cmd(d + ["inspect", "-f", "{{.State.Running}} {{.State.ExitCode}}", name])
-        running = inspect.stdout.strip().split()[:1] == ["true"]
-        if inspect.returncode == 0 and not running:
-            return
-        time.sleep(0.1)
+def wait_for_driver_status(
+    status_path: Path,
+    *,
+    timeout: float,
+    container_running,
+    sleep=time.sleep,
+    clock=time.monotonic,
+    exit_grace: float = 2.0,
+) -> tuple[dict | None, str]:
+    """Wait until driver-status.json is a complete JSON object.
+
+    Existence alone is not enough: a writer can create an empty file before the
+    payload lands, especially across a Docker bind mount. Keep polling until the
+    document parses, the container has been gone for a short grace period, or
+    the timeout expires.
+    """
+    deadline = clock() + timeout
+    exit_deadline = None
+    last_error = f"{Path(status_path).name} missing"
+    while clock() < deadline:
+        payload, err = read_json_object(status_path)
+        if payload is not None:
+            return payload, ""
+        last_error = err
+        running = bool(container_running())
+        if not running:
+            if exit_deadline is None:
+                exit_deadline = clock() + exit_grace
+            elif clock() >= exit_deadline:
+                payload, err = read_json_object(status_path)
+                if payload is not None:
+                    return payload, ""
+                return None, err or "container exited before writing driver-status.json"
+        else:
+            exit_deadline = None
+        sleep(0.05)
+    payload, err = read_json_object(status_path)
+    if payload is not None:
+        return payload, ""
+    return None, err or last_error or "timed out waiting for driver-status.json"
+
+
+def _container_running(d: list[str], name: str) -> bool:
+    inspect = run_cmd(d + ["inspect", "-f", "{{.State.Running}}", name])
+    return inspect.returncode == 0 and inspect.stdout.strip() == "true"
 
 
 def _container_pid(d: list[str], name: str) -> int:

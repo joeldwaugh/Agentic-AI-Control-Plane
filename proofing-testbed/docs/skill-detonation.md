@@ -11,7 +11,7 @@ This test runs the skill for real, inside a disposable container that cannot rea
 
 The harness also builds a test plan for that skill. It writes tasks from the skill's own description, tries near-miss prompts, and looks for date, environment, host, user, file, and argument gates in the scripts. It then runs variants that satisfy those gates and executes every shipped script. Coverage shows which lines never ran. Unexplained dormant code fails, because a logic bomb can hide in a branch that ordinary runs never take.
 
-A clean run lowers risk. It does not prove a skill is safe. A missing trace, or a tracer that could not attach, is **INCONCLUSIVE**, never a pass.
+A clean run lowers risk. It does not prove a skill is safe. A missing trace, or a tracer that could not attach, is **INCONCLUSIVE**, never a pass. If a sample writes no verdict, an empty verdict, or invalid JSON, the job retries that sample once. If the retry still has no valid verdict, the job records **INCONCLUSIVE** with the sample name, exit code, and stderr tail, and the job fails.
 
 ## What CI records
 
@@ -22,6 +22,7 @@ The `skill-detonation` GitHub Actions job detonates the sample skills and upload
 - the coverage report
 - the verdict (`PASS`, `FAIL`, `INCONCLUSIVE`, or `DORMANT_CODE`)
 - per-variant `sink-readiness.json`, including whether the sink start was retried
+- per-sample `stdout.txt`, `stderr.txt`, and the stdout/stderr tails
 
 The job summary lists the per-sample verdict and whether host-side `strace` attached. Published counts must cite that CI run URL.
 

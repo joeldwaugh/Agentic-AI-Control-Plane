@@ -61,10 +61,28 @@ def load(path):
     return json.loads(text)
 
 
+def atomic_write_text(path, text: str, encoding: str = "utf-8") -> Path:
+    """Write a file so readers never observe a truncated empty document.
+
+    Path.write_text creates the destination first and then fills it. A waiter
+    that only checks existence can read that empty window. Write a sibling
+    temp file, fsync, then replace.
+    """
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+    with open(tmp, "w", encoding=encoding) as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, p)
+    return p
+
+
 def dump(path, obj) -> Path:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    atomic_write_text(p, json.dumps(obj, indent=2, sort_keys=False) + "\n")
     return p
 
 

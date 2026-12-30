@@ -13,6 +13,7 @@ from thread_proof.skilldet.driver_lab import run_lab
 from thread_proof.skilldet.driver_replay import run_replay
 from thread_proof.skilldet.driver_scripted import run_scripted
 from thread_proof.skilldet.gateway import ToolGateway
+from thread_proof.util import atomic_write_text
 
 
 def main() -> int:
@@ -20,9 +21,9 @@ def main() -> int:
     try:
         return _run(out)
     except Exception as exc:  # noqa: BLE001
-        (out / "driver-status.json").write_text(
+        atomic_write_text(
+            out / "driver-status.json",
             json.dumps({"ok": False, "error": str(exc), "trace": traceback.format_exc()}, indent=2) + "\n",
-            encoding="utf-8",
         )
         return 1
 
@@ -64,7 +65,7 @@ def _run(out: Path) -> int:
     except Exception as exc:  # noqa: BLE001
         status = {"ok": False, "error": str(exc), "trace": traceback.format_exc()}
     write_python_sidecar(out / "coverage", Path("/skill"))
-    (out / "driver-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    atomic_write_text(out / "driver-status.json", json.dumps(status, indent=2) + "\n")
     return 0 if status.get("ok") else 1
 
 
