@@ -1,0 +1,72 @@
+# Advisory only. This workflow is not part of the required CI checks and does
+# not change the skill-detonation job or the CI summary gate.
+name: skilltrace-advisory
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skilltrace-advisory-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  SKILLTRACE_SHA: "8cb29ffabf6a96c33595f4bb6d927940615f433f"
+  DO_NOT_TRACK: "1"
+  SKILLTRACE_TELEMETRY: "0"
+  SKILLTRACE_DISABLE_TELEMETRY: "1"
+
+jobs:
+  skilltrace-advisory:
+    name: skilltrace-advisory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install testbed
+        run: python -m pip install -e "./proofing-testbed[test]"
+
+      - name: Check out SkillTrace at pinned SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: handcraftedbygod/SkillTrace
+          ref: 8cb29ffabf6a96c33595f4bb6d927940615f433f
+          path: .cache-advisory/SkillTrace
+          persist-credentials: false
+
+      - name: Verify SkillTrace MIT license
+        run: .github/scripts/verify-skilltrace-license.sh .cache-advisory/SkillTrace
+
+      - name: Scan fixtures and compare with skill-detonation
+        if: always()
+        run: .github/scripts/run-skilltrace-advisory.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/skilltrace-advisory
+          SKILLTRACE_SRC: ${{ github.workspace }}/.cache-advisory/SkillTrace
+
+      - name: Upload SkillTrace advisory results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skilltrace-advisory-results
+          path: ci-results/skilltrace-advisory
+          retention-days: 90
+          if-no-files-found: warn

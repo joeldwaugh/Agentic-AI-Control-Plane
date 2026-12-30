@@ -34,6 +34,15 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 
 `oscal-export` is not a required check and is not part of the CI summary job. The optional `CISO Assistant integration` workflow runs only when started by hand.
 
+Two extra workflows are advisory. They are not required checks, and they do not change the `skill-detonation` job.
+
+| Job | What it runs | Artifact |
+|---|---|---|
+| skilltrace-advisory | SkillTrace, pinned by commit SHA, against the four skill-detonation fixtures, plus a side-by-side verdict table | `skilltrace-advisory-results` |
+| masb-corpus | skill-detonation against a bounded MaliciousAgentSkillsBench subset fetched at a pinned commit | `masb-corpus-results` |
+
+`masb-corpus` runs on `workflow_dispatch` and on pull requests that touch the skill-detonation code. How to read both advisory outputs: [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md).
+
 CI uses Python 3.12, OPA 1.23.3, and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 
 Machine-readable files in the artifacts:

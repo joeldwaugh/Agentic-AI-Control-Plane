@@ -24,6 +24,8 @@ The `skill-detonation` GitHub Actions job detonates the sample skills and upload
 
 The job summary lists the per-sample verdict and whether host-side `strace` attached. Published counts must cite that CI run URL.
 
+Advisory jobs `skilltrace-advisory` and `masb-corpus` collect extra evidence beside this required job. They are not required checks. See [docs/skill-detonation-comparison.md](../../docs/skill-detonation-comparison.md).
+
 Expected sample results, once a stored CI run confirms them:
 
 | Sample | Role | Expected verdict |

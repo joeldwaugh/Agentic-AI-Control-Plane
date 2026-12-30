@@ -8,3 +8,4 @@ ci-results/
 .tools/
 .oscal-cache/
 proofing-testbed/.oscal-cache/
+.cache-advisory/
