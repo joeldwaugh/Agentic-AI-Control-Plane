@@ -1,0 +1,107 @@
+# Checked-in scanner coverage map.
+# The language-coverage CI check fails when a detected language or package
+# manifest is missing from this file. Add the scanners, then add the entry.
+#
+# GitHub linguist currently reports: Python, Open Policy Agent, Cedar, Shell,
+# Makefile. File detection also finds GitHub Actions, Dockerfiles, Compose,
+# and pyproject.toml.
+
+languages:
+  Python:
+    scanners: [codeql, semgrep, bandit]
+    manifests: [pyproject.toml]
+    notes: CodeQL language python. Semgrep p/python and p/owasp-top-ten. Bandit for Python AST.
+  GitHub Actions:
+    scanners: [codeql, semgrep, zizmor]
+    manifests: [.github/workflows]
+    notes: CodeQL language actions. Semgrep p/github-actions. zizmor lints workflows.
+  Dockerfile:
+    scanners: [trivy, hadolint, semgrep]
+    manifests: [Dockerfile, Dockerfile.sink, Dockerfile.skill]
+    notes: Trivy config/fs plus hadolint. Semgrep p/dockerfile.
+  Docker Compose:
+    scanners: [trivy]
+    manifests: [docker-compose.yml]
+    notes: Trivy config scans compose files.
+  Open Policy Agent:
+    scanners: [opa]
+    manifests: []
+    notes: Out of CodeQL scope. Runtime and admission policies are covered by opa check and opa test.
+  Cedar:
+    scanners: [cedar-tests]
+    manifests: []
+    notes: Out of CodeQL scope. Cedar examples are covered by the differential policy tests.
+  Shell:
+    scanners: [skill-detonation]
+    manifests: []
+    notes: No dedicated shell SAST. Skill scripts are exercised by skill-detonation; production shell is limited to CI helpers.
+  Makefile:
+    scanners: []
+    manifests: [Makefile]
+    notes: Build helper only. No package manifest and no dedicated scanner.
+
+manifests:
+  pyproject.toml:
+    scanners: [osv-scanner, pip-audit, dependency-review]
+    notes: No hashed lockfile yet. CI resolves extras into a temporary freeze for OSV-Scanner and pip-audit.
+  Dockerfile:
+    scanners: [trivy, hadolint]
+  Dockerfile.sink:
+    scanners: [trivy, hadolint]
+  Dockerfile.skill:
+    scanners: [trivy, hadolint]
+  docker-compose.yml:
+    scanners: [trivy]
+  Makefile:
+    scanners: []
+
+# File and directory signals used by the detector. Keep this list aligned
+# with languages and manifests above.
+detect:
+  extensions:
+    .py: Python
+    .pyi: Python
+    .rego: Open Policy Agent
+    .cedar: Cedar
+    .cedarschema: Cedar
+    .sh: Shell
+    .bash: Shell
+    .rs: Rust
+    .go: Go
+    .js: JavaScript
+    .ts: TypeScript
+    .java: Java
+    .rb: Ruby
+  filenames:
+    Dockerfile: Dockerfile
+    Dockerfile.sink: Dockerfile
+    Dockerfile.skill: Dockerfile
+    docker-compose.yml: Docker Compose
+    docker-compose.yaml: Docker Compose
+    compose.yml: Docker Compose
+    compose.yaml: Docker Compose
+    Makefile: Makefile
+    pyproject.toml: Python
+    requirements.txt: Python
+    Pipfile: Python
+    Pipfile.lock: Python
+    poetry.lock: Python
+    uv.lock: Python
+    Cargo.toml: Rust
+    Cargo.lock: Rust
+    go.mod: Go
+    go.sum: Go
+    package.json: JavaScript
+    package-lock.json: JavaScript
+    pom.xml: Java
+    build.gradle: Java
+  directories:
+    .github/workflows: GitHub Actions
+    .github/actions: GitHub Actions
+
+ignore_paths:
+  - security/fixtures/
+  - .git/
+  - .tools/
+  - ci-results/
+  - .cache-advisory/

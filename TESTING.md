@@ -36,7 +36,7 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 
 `oscal-export` is not a required check and is not part of the CI summary job. The optional `CISO Assistant integration` workflow runs only when started by hand.
 
-The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `scorecard-results`, and `security-scan-summary`.
+The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `scorecard-results`, `language-coverage-results`, and `security-scan-summary`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs on `main`, the weekly schedule, and `workflow_dispatch`.
 
 Two extra workflows are advisory. They are not required checks, and they do not change the `skill-detonation` job.
 
