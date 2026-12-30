@@ -1,0 +1,35 @@
+name: Set up proofing testbed
+description: Install Python, the pinned OPA binary, and the testbed package.
+
+inputs:
+  python-version:
+    description: Python version to install
+    required: false
+    default: "3.12"
+  opa-version:
+    description: OPA version to install
+    required: false
+    default: "1.23.3"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: proofing-testbed/pyproject.toml
+
+    - name: Install testbed
+      shell: bash
+      run: python -m pip install -e "./proofing-testbed[test]"
+
+    - name: Install pinned OPA
+      shell: bash
+      env:
+        OPA_VERSION: ${{ inputs.opa-version }}
+      run: |
+        mkdir -p "$GITHUB_WORKSPACE/.tools"
+        .github/scripts/install-opa.sh "$GITHUB_WORKSPACE/.tools"
+        "$GITHUB_WORKSPACE/.tools/opa" version
