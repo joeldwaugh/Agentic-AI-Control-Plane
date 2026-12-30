@@ -14,7 +14,7 @@ services:
     image: openpolicyagent/opa:1.23.3
     command: ["run", "--server", "--addr", "127.0.0.1:8181", "/policies"]
     volumes:
-      - ../policies:/policies:ro
+      - ../../thread-ward/policies:/policies:ro
     network_mode: host
     read_only: true
     security_opt:
@@ -38,8 +38,9 @@ services:
               "--admission", "fixtures/admission-records.json"]
     volumes:
       - ..:/work:ro
+      - ../../thread-ward:/ward:ro
     environment:
-      PYTHONPATH: /work/src
+      PYTHONPATH: /work/src:/ward/src
       OPA: opa
     network_mode: host
     read_only: true

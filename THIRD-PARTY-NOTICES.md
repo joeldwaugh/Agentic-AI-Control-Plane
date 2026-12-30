@@ -14,7 +14,7 @@ The repository itself stays dual-licensed: Apache-2.0 for code, policies, and sc
 
 None. No third-party source, schema dump, or dataset is committed.
 
-## Runtime and test dependencies (`proofing-testbed/pyproject.toml`)
+## Runtime and test dependencies (`thread-ward/pyproject.toml` and `proofing-testbed/pyproject.toml`)
 
 | Component | Role | License | Attribution |
 |---|---|---|---|

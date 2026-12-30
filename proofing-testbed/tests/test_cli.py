@@ -7,10 +7,11 @@ from pathlib import Path
 from conftest import ADMISSION, BUNDLE, GRAPH
 
 SRC = str(Path(__file__).resolve().parent.parent / "src")
+WARD_SRC = str(Path(__file__).resolve().parents[2] / "thread-ward" / "src")
 
 
 def cli(*args):
-    env = {**os.environ, "PYTHONPATH": SRC + os.pathsep + os.environ.get("PYTHONPATH", "")}
+    env = {**os.environ, "PYTHONPATH": SRC + os.pathsep + WARD_SRC + os.pathsep + os.environ.get("PYTHONPATH", "")}
     p = subprocess.run([sys.executable, "-m", "proofing", *map(str, args)], capture_output=True, text=True, env=env)
     return p.returncode, (json.loads(p.stdout) if p.stdout.strip() else None), p.stderr
 

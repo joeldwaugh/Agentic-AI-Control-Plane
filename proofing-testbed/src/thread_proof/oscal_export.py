@@ -14,7 +14,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from thread_proof.audit_ref import AuditRefError, verify_audit_ref
+from thread_ward.audit_ref import AuditRefError, verify_audit_ref
 from thread_proof.oscal_catalog import (CATALOG_URL, CATALOG_VERSION, CatalogError,
                                     catalog_version, load_catalog,
                                     require_objectives)
@@ -181,10 +181,10 @@ def collect_runtime_window(*, bundle_path: Path | None = None, graph_path: Path 
     Used when CI artifacts do not already include a verifiable audit dump.
     Runtime evidence is aggregated per window, not one observation per call.
     """
-    from thread_proof.gateway import Gateway
-    from thread_proof.graph import open_graph
+    from thread_ward.gateway import Gateway
+    from thread_ward.graph import open_graph
     from thread_proof.harness import default_tools
-    from thread_proof.policy import make_pdp
+    from thread_ward.policy import make_pdp
 
     bundle = load(bundle_path or data("fixtures", "xdr-triage-bundle.json"))
     graph = open_graph(graph_path or data("fixtures", "graph-snapshot.json"))

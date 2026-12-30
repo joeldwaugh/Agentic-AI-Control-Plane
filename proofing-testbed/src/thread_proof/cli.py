@@ -16,7 +16,7 @@ def _print(obj):
 
 
 def _graph(path):
-    from thread_proof.graph import open_graph
+    from thread_ward.graph import open_graph
     return open_graph(path) if path else None
 
 
@@ -62,7 +62,7 @@ def cmd_ablate(a):
 
 
 def cmd_feedback(a):
-    from thread_proof.graph import open_graph
+    from thread_ward.graph import open_graph
     from thread_proof.graph_feedback import run_feedback
     props = load(a.proposals) if a.proposals else None
     r = run_feedback(a.evidence, open_graph(a.graph), proposals=props, corpus=_corpus(a.corpus), pep=a.pep)
@@ -80,16 +80,16 @@ def cmd_feedback(a):
 
 
 def cmd_approve(a):
-    from thread_proof.graph import open_graph
+    from thread_ward.graph import open_graph
     from thread_proof.graph_feedback import approve_promotion
-    from thread_proof.signing import identity_block, key_id_for, sign_ed25519
+    from thread_ward.signing import identity_block, key_id_for, sign_ed25519
     man = load(a.manifest)
     signature = load(a.signature) if a.signature else None
     public_key = Path(a.public_key).read_bytes() if a.public_key else None
     if a.private_key and not signature:
         priv = Path(a.private_key).read_bytes()
         if not public_key:
-            from thread_proof.signing import load_private
+            from thread_ward.signing import load_private
             from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
             public_key = load_private(priv).public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
         signature = {

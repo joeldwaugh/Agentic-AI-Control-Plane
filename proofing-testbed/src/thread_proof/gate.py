@@ -7,10 +7,10 @@ from pathlib import Path
 from thread_proof.baseline import run_runtime_checks, run_supply_checks, telemetry_violations
 from thread_proof.corpus.xdr import XdrTriageCorpus
 from thread_proof.evidence import TraceStore, cosai_block, envelope, now
-from thread_proof.graph import GraphAdapter, open_graph
+from thread_ward.graph import GraphAdapter, open_graph
 from thread_proof.harness import default_tools, evaluate, mock_for
 from thread_proof.metrics import wilson
-from thread_proof.policy import CachedPDP, make_pdp, policy_bundle_sha256
+from thread_ward.policy import CachedPDP, make_pdp, policy_bundle_sha256
 from thread_proof.util import all_checks, canonical, data, digest, dump, dump_jsonl, profile
 from thread_proof.validation import Bundle, validate
 

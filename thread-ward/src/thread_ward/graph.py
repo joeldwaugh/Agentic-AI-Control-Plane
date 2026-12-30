@@ -11,7 +11,7 @@ import copy
 from abc import ABC, abstractmethod
 from pathlib import Path
 
-from thread_proof.util import digest, file_sha256, load, load_jsonl
+from thread_ward.util import digest, file_sha256, load, load_jsonl
 
 POLICY_FIELDS = {"asset_class", "blast_radius", "dependencies", "permissions", "tool_class"}
 LOCKED_AUTHORITIES = {"publisher", "cosai"}

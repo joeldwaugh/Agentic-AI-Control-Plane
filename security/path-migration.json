@@ -4,6 +4,54 @@
     {
       "from": "proofing-testbed/src/proofing/",
       "to": "proofing-testbed/src/thread_proof/"
+    },
+    {
+      "from": "proofing-testbed/policies/",
+      "to": "thread-ward/policies/"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/thread.py",
+      "to": "thread-ward/src/thread_ward/thread.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/gateway.py",
+      "to": "thread-ward/src/thread_ward/gateway.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/audit_ref.py",
+      "to": "thread-ward/src/thread_ward/audit_ref.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/nhi.py",
+      "to": "thread-ward/src/thread_ward/nhi.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/delegation.py",
+      "to": "thread-ward/src/thread_ward/delegation.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/signing.py",
+      "to": "thread-ward/src/thread_ward/signing.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/jws.py",
+      "to": "thread-ward/src/thread_ward/jws.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/policy.py",
+      "to": "thread-ward/src/thread_ward/policy.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/attestation.py",
+      "to": "thread-ward/src/thread_ward/attestation.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/graph.py",
+      "to": "thread-ward/src/thread_ward/graph.py"
+    },
+    {
+      "from": "proofing-testbed/src/thread_proof/schema_ids.py",
+      "to": "thread-ward/src/thread_ward/schema_ids.py"
     }
   ]
 }

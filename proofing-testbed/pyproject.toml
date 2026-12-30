@@ -9,7 +9,7 @@ description = "Runnable testbed for the Control Plane Proofing Framework"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
+dependencies = ["thread-ward", "jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
@@ -28,7 +28,6 @@ packages = ["src/thread_proof", "src/proofing"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "schemas" = "thread_proof/_data/schemas"
-"policies" = "thread_proof/_data/policies"
 "corpora" = "thread_proof/_data/corpora"
 "fixtures" = "thread_proof/_data/fixtures"
 "bootstrap" = "thread_proof/_data/bootstrap"
@@ -37,9 +36,9 @@ packages = ["src/thread_proof", "src/proofing"]
 "oscal" = "thread_proof/_data/oscal"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "schemas", "policies", "corpora", "fixtures", "bootstrap", "blueprints", "containers", "oscal", "docs", "tests", "scripts", "README.md", "Makefile"]
+include = ["src", "schemas", "corpora", "fixtures", "bootstrap", "blueprints", "containers", "oscal", "docs", "tests", "scripts", "README.md", "Makefile"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "../thread-ward/src"]
 addopts = "-p no:cacheprovider"

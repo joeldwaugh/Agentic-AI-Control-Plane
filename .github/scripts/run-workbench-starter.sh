@@ -12,7 +12,7 @@ rm -f "$checks"
 
 cd "$root/proofing-testbed"
 export PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 
 set +e
 "$PY" - <<'PY' >"$results/workbench-starter.txt" 2>&1

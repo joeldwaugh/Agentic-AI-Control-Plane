@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT.parent / "thread-ward" / "src"))
 
 from proofing.corpus.xdr import XdrTriageCorpus  # noqa: E402
 from proofing.graph import InMemoryGraph  # noqa: E402

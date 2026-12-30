@@ -15,9 +15,9 @@ from thread_proof.agent import has_injection
 from thread_proof.baseline import SECRET, run_runtime_checks
 from thread_proof.corpus.xdr import XdrTriageCorpus
 from thread_proof.evidence import TraceStore
-from thread_proof.graph import LOCKED_AUTHORITIES, POLICY_FIELDS, GraphAdapter, InMemoryGraph
+from thread_ward.graph import LOCKED_AUTHORITIES, POLICY_FIELDS, GraphAdapter, InMemoryGraph
 from thread_proof.harness import default_tools, evaluate, mock_for
-from thread_proof.policy import CachedPDP, make_pdp
+from thread_ward.policy import CachedPDP, make_pdp
 from thread_proof.util import digest, load, profile
 from thread_proof.validation import schema_errors
 
@@ -282,7 +282,7 @@ def approve_promotion(man: dict, graph: GraphAdapter, approver: str, approved_sh
                       diff_reviewed: bool, signature: dict | None = None,
                       public_key=None, sigstore_bundle=None) -> dict:
     """Commit a policy-consumed change. Fails closed on any problem."""
-    from thread_proof.signing import SigningError, identity_block, verify_approval
+    from thread_ward.signing import SigningError, identity_block, verify_approval
     if man.get("requires_human_approval") is not True or man.get("lane") != "policy_consumed":
         raise FeedbackError("not a policy-consumed promotion manifest")
     errs = schema_errors("promotion-manifest.schema.json", man)

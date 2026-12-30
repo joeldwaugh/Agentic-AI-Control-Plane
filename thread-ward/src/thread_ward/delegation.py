@@ -10,9 +10,9 @@ from __future__ import annotations
 import time
 import uuid
 
-from thread_proof.jws import JwsError, encode, verify
-from thread_proof.signing import generate_ed25519, key_id_for
-from thread_proof.thread import (TOKEN_RUN_ID_CLAIM, TOKEN_TXN_CLAIM,
+from thread_ward.jws import JwsError, encode, verify
+from thread_ward.signing import generate_ed25519, key_id_for
+from thread_ward.thread import (TOKEN_RUN_ID_CLAIM, TOKEN_TXN_CLAIM,
                              configured_max_delegation_depth, valid_workflow_id)
 
 GRANT_TOKEN_EXCHANGE = "urn:ietf:params:oauth:grant-type:token-exchange"

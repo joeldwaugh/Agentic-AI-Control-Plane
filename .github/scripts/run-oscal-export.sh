@@ -15,7 +15,7 @@ rm -f "$checks"
 cd "$root/proofing-testbed"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONUNBUFFERED=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 export PROOFING_OSCAL_CACHE="${PROOFING_OSCAL_CACHE:-$root/.oscal-cache}"
 
 record() {

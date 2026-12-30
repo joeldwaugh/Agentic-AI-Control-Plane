@@ -19,7 +19,7 @@ file.
      proofing-testbed/schemas/
      contracts/
      contracts.lock.json
-     proofing-testbed/policies/
+     thread-ward/
      proofing-testbed/scripts/
      proofing-testbed/tests/
      proofing-testbed/fixtures/

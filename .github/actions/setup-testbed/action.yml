@@ -1,5 +1,5 @@
 name: Set up Proofthread testbed
-description: Install Python, the pinned OPA binary, and the thread-proof testbed package.
+description: Install Python, the pinned OPA binary, and the thread-ward and thread-proof packages.
 
 inputs:
   python-version:
@@ -19,11 +19,13 @@ runs:
       with:
         python-version: ${{ inputs.python-version }}
         cache: pip
-        cache-dependency-path: proofing-testbed/pyproject.toml
+        cache-dependency-path: |
+          thread-ward/pyproject.toml
+          proofing-testbed/pyproject.toml
 
-    - name: Install testbed
+    - name: Install Wardthread and testbed
       shell: bash
-      run: python -m pip install -e "./proofing-testbed[test]"
+      run: python -m pip install -e "./thread-ward[test]" -e "./proofing-testbed[test]"
 
     - name: Install pinned OPA
       shell: bash

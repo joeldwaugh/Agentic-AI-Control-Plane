@@ -9,8 +9,8 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass
 
-from thread_proof.jws import JwsError, TYP_SVID, encode, verify
-from thread_proof.signing import generate_ed25519, key_id_for
+from thread_ward.jws import JwsError, TYP_SVID, encode, verify
+from thread_ward.signing import generate_ed25519, key_id_for
 
 SPIFFE_PREFIX = "spiffe://"
 DEFAULT_TTL = 300

@@ -107,21 +107,21 @@
     {
       "tool": "semgrep",
       "id": "generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key",
-      "path": "proofing-testbed/policies/admission/admission_test.rego",
+      "path": "thread-ward/policies/admission/admission_test.rego",
       "line": 69,
       "justification": "False positive: the match is a sha256 digest fixture used to test digest pinning, not a Telegram token."
     },
     {
       "tool": "semgrep",
       "id": "generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key",
-      "path": "proofing-testbed/policies/admission/cases.json",
+      "path": "thread-ward/policies/admission/cases.json",
       "line": 418,
       "justification": "False positive: the match is a sha256 digest fixture used to test digest pinning, not a Telegram token."
     },
     {
       "tool": "semgrep",
       "id": "generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key",
-      "path": "proofing-testbed/policies/admission/cases.json",
+      "path": "thread-ward/policies/admission/cases.json",
       "line": 421,
       "justification": "False positive: the match is a sha256 digest fixture used to test digest pinning, not a Telegram token."
     },

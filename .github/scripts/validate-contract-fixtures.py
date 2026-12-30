@@ -12,8 +12,9 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[2]
 TESTBED = ROOT / "proofing-testbed"
 sys.path.insert(0, str(TESTBED / "src"))
+sys.path.insert(0, str(ROOT / "thread-ward" / "src"))
 
-from thread_proof.schema_ids import (  # noqa: E402
+from thread_ward.schema_ids import (  # noqa: E402
     GATEWAY_AUDIT_EVENT_ID,
     GATEWAY_AUDIT_EVENT_LEGACY_ID,
     schema_document_accepted,

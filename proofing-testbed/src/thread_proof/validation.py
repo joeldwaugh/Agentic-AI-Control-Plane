@@ -85,7 +85,8 @@ def bundle_errors(m: dict) -> list[str]:
 def admission_errors(bundle: Bundle, records: list[dict]) -> list[str]:
     errs: list[str] = []
     m = bundle.manifest
-    policy = file_sha256(data("policies", "admission", "admission.rego"))
+    from thread_ward.util import policy_data
+    policy = file_sha256(policy_data("admission", "admission.rego"))
     covered: set[str] = set()
     ids = set()
     for i, r in enumerate(records):

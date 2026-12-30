@@ -1,6 +1,19 @@
 version: 2
 updates:
   - package-ecosystem: pip
+    directory: /thread-ward
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      ward-python-minor-patch:
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: pip
     directory: /proofing-testbed
     schedule:
       interval: weekly

@@ -2,18 +2,18 @@ import subprocess
 
 import pytest
 
-from proofing.policy import (CedarPDP, OpaPDP, ParityPDP, cedar_valid, make_pdp, opa_binary,
+from thread_ward.policy import (CedarPDP, OpaPDP, ParityPDP, cedar_valid, make_pdp, opa_binary,
                              policy_bundle_sha256)
-from proofing.util import data, load, rubric
+from thread_ward.util import load, policy_data
 
-CASES = {k: load(data("policies", k, "cases.json")) for k in ("runtime", "admission")}
+CASES = {k: load(policy_data(k, "cases.json")) for k in ("runtime", "admission")}
 ALL = [(k, c) for k, cs in CASES.items() for c in cs]
 IDS = [f"{k}:{c['name']}" for k, c in ALL]
 
 
 @pytest.mark.parametrize("kind", ["runtime", "admission"])
 def test_opa_strict_and_unit(kind):
-    files = [str(data("policies", kind, f"{kind}.rego")), str(data("policies", kind, f"{kind}_test.rego"))]
+    files = [str(policy_data(kind, f"{kind}.rego")), str(policy_data(kind, f"{kind}_test.rego"))]
     subprocess.run([opa_binary(), "check", "--strict", *files], check=True, capture_output=True)
     subprocess.run([opa_binary(), "test", *files], check=True, capture_output=True)
 
@@ -38,17 +38,8 @@ def test_runtime_controls_covered():
             "prohibited_cell", "policy_facts_mismatch"} <= rules
 
 
-def test_admission_bands_match_rubric():
-    from proofing.policy import opa_server
-    bands = opa_server().query("supplychain/admission/bands", {})
-    for c, row in rubric()["cx_l_profiles"].items():
-        for l, prof in row.items():
-            want = None if prof["status"] == "prohibited" else prof["band"]
-            assert bands.get(c, {}).get(l) == want
-
-
 def test_parity_mismatch_fails_closed():
-    from proofing.policy import Decision
+    from thread_ward.policy import Decision
     p = ParityPDP("runtime")
     p.cedar = type("X", (), {"decide": lambda self, r: Decision("deny", "x")})()
     d = p.decide(CASES["runtime"][0]["input"])

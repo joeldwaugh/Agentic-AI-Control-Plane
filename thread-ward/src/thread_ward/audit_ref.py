@@ -10,11 +10,11 @@ from __future__ import annotations
 import time
 import uuid
 
-from thread_proof.schema_ids import schema_id_accepted
-from thread_proof.signing import (SigningError, generate_ed25519, key_id_for, sign_ed25519,
+from thread_ward.schema_ids import schema_id_accepted
+from thread_ward.signing import (SigningError, generate_ed25519, key_id_for, sign_ed25519,
                               verify_ed25519)
-from thread_proof.thread import valid_workflow_id
-from thread_proof.util import digest
+from thread_ward.thread import valid_workflow_id
+from thread_ward.util import digest
 
 SCHEMA_ID = "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json"
 DEFAULT_TTL = 300

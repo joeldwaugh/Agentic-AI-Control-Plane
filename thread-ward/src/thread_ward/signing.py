@@ -30,7 +30,7 @@ from cryptography.hazmat.primitives.serialization import (
     load_pem_public_key,
 )
 
-from thread_proof.util import canonical, digest
+from thread_ward.util import canonical, digest
 
 ED25519 = "ed25519"
 SIGSTORE = "sigstore"

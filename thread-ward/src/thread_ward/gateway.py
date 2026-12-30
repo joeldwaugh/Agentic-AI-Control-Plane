@@ -3,19 +3,19 @@ from __future__ import annotations
 
 import time
 
-from thread_proof.attestation import evaluate as evaluate_attestation
-from thread_proof.audit_ref import AuditAuthority
-from thread_proof.delegation import DelegationError, DelegationService, scope_set
-from thread_proof.graph import GraphAdapter
-from thread_proof.nhi import TrustDomain
-from thread_proof.policy import Decision
-from thread_proof.thread import (RUN_ID_ATTR, TOKEN_RUN_ID_CLAIM, WorkflowStore,
+from thread_ward.attestation import evaluate as evaluate_attestation
+from thread_ward.audit_ref import AuditAuthority
+from thread_ward.delegation import DelegationError, DelegationService, scope_set
+from thread_ward.graph import GraphAdapter
+from thread_ward.nhi import TrustDomain
+from thread_ward.policy import Decision
+from thread_ward.thread import (RUN_ID_ATTR, TOKEN_RUN_ID_CLAIM, WorkflowStore,
                              baggage_header, baggage_run_id,
                              configured_max_delegation_depth,
                              configured_thread_profile, flags_baggage_mismatch,
                              mcp_params_with_meta, new_span_id, new_trace_id,
                              span_attributes, valid_workflow_id)
-from thread_proof.util import digest
+from thread_ward.util import digest
 
 DESTINATIONS = {"read_alert": "xdr.internal.example", "blast_radius": "graph.internal.example",
                 "coverage_gaps": "graph.internal.example", "stage_case": "cases.internal.example",

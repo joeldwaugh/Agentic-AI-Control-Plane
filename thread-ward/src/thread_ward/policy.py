@@ -13,10 +13,10 @@ import time
 from dataclasses import dataclass
 from functools import lru_cache
 
-from thread_proof.thread import (DEFAULT_THREAD_PROFILE, MAX_DELEGATION_DEPTH,
+from thread_ward.thread import (DEFAULT_THREAD_PROFILE, MAX_DELEGATION_DEPTH,
                              THREAD_PROFILES, configured_max_delegation_depth,
                              configured_thread_profile)
-from thread_proof.util import data, digest, file_sha256
+from thread_ward.util import digest, file_sha256, policy_data
 
 
 class PolicyUnavailable(RuntimeError):
@@ -49,8 +49,8 @@ def opa_binary() -> str:
 
 def policy_files(kind: str, engine: str):
     if engine == "opa":
-        return [data("policies", kind, f"{kind}.rego")]
-    return [data("policies", kind, f"{kind}.cedar"), data("policies", kind, f"{kind}.cedarschema")]
+        return [policy_data(kind, f"{kind}.rego")]
+    return [policy_data(kind, f"{kind}.cedar"), policy_data(kind, f"{kind}.cedarschema")]
 
 
 def policy_bundle_sha256(engine: str) -> str:

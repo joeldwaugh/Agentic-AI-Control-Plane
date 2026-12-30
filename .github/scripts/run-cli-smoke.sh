@@ -12,7 +12,7 @@ rm -f "$checks"
 
 cd "$root/proofing-testbed"
 export PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src:$root/thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
 
 out="$(mktemp -d)"
 initdir="$(mktemp -d)"
@@ -92,7 +92,7 @@ set +e
 "$PY" - "$out" <<'PY' >"$results/prepare-approval-keys.txt" 2>&1
 import json, sys
 from pathlib import Path
-from thread_proof.signing import generate_ed25519
+from thread_ward.signing import generate_ed25519
 out = Path(sys.argv[1])
 priv, pub = generate_ed25519()
 (out / "approver.key").write_bytes(priv)
