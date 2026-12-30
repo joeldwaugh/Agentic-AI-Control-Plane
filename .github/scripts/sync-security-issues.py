@@ -420,6 +420,11 @@ def migration_plan(issues: list[dict], groups: dict[str, dict], rows: list[dict]
             action = "keep-canonical" if number == canonical else "close-duplicate"
             mapping.append({"issue": number, "action": action, "canonical": canonical, "group": group, "fingerprint": fp})
             continue
+        tool, rule, path, line = fingerprint_parts(fp)
+        scorecard_ids = {str(item.get("id") or "") for item in rows if item.get("tool") == "scorecard"}
+        if tool == "scorecard" and rule not in scorecard_ids:
+            mapping.append({"issue": number, "action": "keep-pending-scorecard", "canonical": number, "fingerprint": fp})
+            continue
         mapping.append({"issue": number, "action": "close-not-gate-high", "canonical": None, "fingerprint": fp})
     mapping.sort(key=lambda row: row["issue"])
     return {
@@ -429,7 +434,7 @@ def migration_plan(issues: list[dict], groups: dict[str, dict], rows: list[dict]
     }
 
 
-def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict], plan: dict, run_url: str) -> dict:
+def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict], plan: dict, run_url: str, rows: list[dict]) -> dict:
     by_number = {issue["number"]: issue for issue in issues if "pull_request" not in issue}
     created = updated = closed = reopened = 0
     canonical_numbers = dict(plan["canonical_for_group"])
@@ -536,6 +541,8 @@ def apply_plan(repo: str, token: str, issues: list[dict], groups: dict[str, dict
         fp = issue_fingerprint(issue)
         if not fp or fp in groups:
             continue
+        if fp.startswith("scorecard|") and not any(row.get("tool") == "scorecard" for row in rows):
+            continue
         if issue["number"] in live_canonicals:
             continue
         if any(row["issue"] == issue["number"] for row in plan["mapping"]):
@@ -566,6 +573,7 @@ def main() -> int:
     parser.add_argument("--run-url", default="")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-osv", action="store_true")
+    parser.add_argument("--baseline", default="security/baseline.json")
     args = parser.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
@@ -575,6 +583,11 @@ def main() -> int:
         raise SystemExit("GITHUB_TOKEN is required")
 
     rows = load_artifact_findings(Path(args.artifacts_dir))
+    baseline_path = Path(args.baseline)
+    if baseline_path.exists():
+        for row in json.loads(baseline_path.read_text(encoding="utf-8")).get("findings") or []:
+            if is_false_positive(row):
+                rows.append(row)
     groups = group_findings(rows, fetch_osv=not args.no_osv)
     issues = paged(f"https://api.github.com/repos/{args.repo}/issues?state=all", token) if token else []
     plan = migration_plan(issues, groups, rows)
@@ -597,7 +610,7 @@ def main() -> int:
         ("security-coverage", "fbca04", "Scanner coverage gap"),
     ]:
         ensure_label(args.repo, token, name, color, desc)
-    result = apply_plan(args.repo, token, issues, groups, plan, args.run_url)
+    result = apply_plan(args.repo, token, issues, groups, plan, args.run_url, rows)
     report.update(result)
     print(json.dumps(report, indent=2))
     return 0

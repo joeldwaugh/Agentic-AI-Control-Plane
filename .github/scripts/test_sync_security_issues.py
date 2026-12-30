@@ -70,6 +70,20 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(by_issue[21]["action"], "close-duplicate")
         self.assertEqual(by_issue[21]["canonical"], 16)
         self.assertEqual(by_issue[26]["action"], "close-false-positive")
+        absent = [row for row in rows if row.get("tool") != "gitleaks"]
+        absent.append(
+            {
+                "tool": "gitleaks",
+                "id": "generic-api-key",
+                "path": "proofing-testbed/src/proofing/cli.py",
+                "line": 325,
+                "severity": "high",
+                "justification": "False positive: a.token is a CLI argument passed to the optional CISO adapter, not a committed credential.",
+            }
+        )
+        plan_absent = sync.migration_plan(load_issues(), sync.group_findings(absent, fetch_osv=False), absent)
+        absent_row = next(item for item in plan_absent["mapping"] if item["issue"] == 26)
+        self.assertEqual(absent_row["action"], "close-false-positive")
         self.assertEqual(by_issue[46]["action"], "close-false-positive")
         self.assertEqual(by_issue[50]["action"], "close-not-gate-high")
         self.assertEqual(by_issue[42]["action"], "close-duplicate")

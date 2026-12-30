@@ -930,6 +930,7 @@ jobs:
             --artifacts-dir artifacts \
             --repo "$GITHUB_REPOSITORY" \
             --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --baseline security/baseline.json \
             --dry-run | tee ci-results/issue-sync/dry-run.json
 
       - name: Sync root-cause HIGH and CRITICAL findings to GitHub Issues
@@ -940,7 +941,8 @@ jobs:
           python3 .github/scripts/sync-security-issues.py \
             --artifacts-dir artifacts \
             --repo "$GITHUB_REPOSITORY" \
-            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --baseline security/baseline.json
 
       - name: Upload issue-sync results
         if: always()
