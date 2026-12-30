@@ -15,7 +15,7 @@ Published counts must cite the GitHub Actions run URL and the artifact names. A 
 
 ## skilltrace-advisory
 
-SkillTrace is an MIT-licensed scanner from [handcraftedbygod/SkillTrace](https://github.com/handcraftedbygod/SkillTrace). CI installs it from commit `8cb29ffabf6a96c33595f4bb6d927940615f433f`. The Marketplace Action wrapper is not used: its default path uploads SARIF and wants `security-events: write`. This repository keeps `permissions: contents: read`.
+SkillTrace is an MIT-licensed scanner from [handcraftedbygod/SkillTrace](https://github.com/handcraftedbygod/SkillTrace). CI installs it from commit `8cb29ffabf6a96c33595f4bb6d927940615f433f` as an editable checkout of that pin. At this commit, `setup.py` copies sandbox files into a non-editable install but omits `runtime_logger.py`, so a wheel-style install cannot build the sandbox image. The Marketplace Action wrapper is not used: its default path uploads SARIF and wants `security-events: write`. This repository keeps `permissions: contents: read`.
 
 The job scans:
 

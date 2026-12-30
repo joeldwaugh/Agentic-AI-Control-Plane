@@ -53,7 +53,10 @@ if [[ "$status" == "ok" ]]; then
 fi
 
 if [[ "$status" == "ok" ]]; then
-  if ! "$PY" -m pip install -q "$workdir/SkillTrace"; then
+  # Editable install keeps the pinned checkout's docker/ tree on disk.
+  # At this SHA, setup.py copies sandbox files into the wheel but omits
+  # runtime_logger.py, so a non-editable install cannot build the sandbox.
+  if ! "$PY" -m pip install -q -e "$workdir/SkillTrace"; then
     status="unavailable"
     reason="could not install SkillTrace from the pinned commit"
   fi
@@ -74,18 +77,21 @@ if [[ "$status" == "ok" ]]; then
       --html "$out/skilltrace.html" \
       -o "$out/skilltrace.md" \
       --no-color \
-      --quiet
+      --quiet \
+      >"$out/skilltrace.stdout.txt" 2>"$out/skilltrace.stderr.txt"
     rc=$?
     set -e
-    "$PY" - "$rows_json" "$name" "$out/skilltrace.json" "$rc" <<'PY'
+    "$PY" - "$rows_json" "$name" "$out/skilltrace.json" "$rc" "$out/skilltrace.stderr.txt" <<'PY'
 import json, sys
 from pathlib import Path
 rows_path, name, report_path, rc = sys.argv[1], sys.argv[2], Path(sys.argv[3]), int(sys.argv[4])
+stderr_path = Path(sys.argv[5])
 rows = json.loads(Path(rows_path).read_text())
 verdict = "UNAVAILABLE"
 score = None
 findings = None
 sandbox_ran = None
+error = None
 if report_path.exists():
     payload = json.loads(report_path.read_text())
     if isinstance(payload, list):
@@ -96,6 +102,8 @@ if report_path.exists():
     sandbox_ran = payload.get("sandbox_ran")
 elif rc != 0:
     verdict = "SCAN_ERROR"
+    if stderr_path.exists():
+        error = stderr_path.read_text(encoding="utf-8", errors="replace")[-2000:]
 rows.append({
     "sample": name,
     "skilltrace_verdict": verdict,
@@ -103,6 +111,7 @@ rows.append({
     "skilltrace_findings": findings,
     "sandbox_ran": sandbox_ran,
     "exit_code": rc,
+    "error": error,
 })
 Path(rows_path).write_text(json.dumps(rows, indent=2) + "\n")
 PY
