@@ -41,6 +41,16 @@ None. No third-party source, schema dump, or dataset is committed.
 |---|---|---|---|
 | [Open Policy Agent](https://github.com/open-policy-agent/opa) | Runtime and admission policy tests; bootstrap image `openpolicyagent/opa:1.23.3` | Apache-2.0 | Styra / CNCF OPA project |
 | [zizmor](https://github.com/zizmorcore/zizmor) | Offline lint of GitHub Actions workflows in CI (`v1.34.0`) | MIT | zizmor contributors |
+| [CodeQL Action](https://github.com/github/codeql-action) | SAST for Python and GitHub Actions (`v4.39.7`) | MIT | GitHub |
+| [Semgrep CE](https://github.com/semgrep/semgrep) | Pattern SAST in CI (`1.190.0`) with public registry rulesets | LGPL-2.1 | Semgrep contributors. Registry rules keep their publisher terms. |
+| [Bandit](https://github.com/PyCQA/bandit) | Python SAST in CI (`1.9.4`) | Apache-2.0 | PyCQA |
+| [OSV-Scanner](https://github.com/google/osv-scanner) and [osv-scanner-action](https://github.com/google/osv-scanner-action) | Dependency vulnerability scan (`v2.8.1`) | Apache-2.0 | Google LLC |
+| [pip-audit](https://github.com/pypa/pip-audit) | PyPI advisory scan of resolved extras (`2.10.1`) | Apache-2.0 | PyPA |
+| [dependency-review-action](https://github.com/actions/dependency-review-action) | Pull-request dependency review (`v5.0.1`) | MIT | GitHub |
+| [gitleaks](https://github.com/gitleaks/gitleaks) | Secret scan of diffs and weekly full history (`v8.30.1`) | MIT | Gitleaks contributors |
+| [Trivy](https://github.com/aquasecurity/trivy) and [trivy-action](https://github.com/aquasecurity/trivy-action) | Filesystem and config scan (`trivy-action v0.36.0`, Trivy `v0.77.0`) | Apache-2.0 | Aqua Security |
+| [hadolint](https://github.com/hadolint/hadolint) | Dockerfile lint (`v2.19.0`) | GPL-3.0 | Hadolint contributors. Called as an external program; not vendored. |
+| [OpenSSF Scorecard Action](https://github.com/ossf/scorecard-action) | Weekly supply-chain posture scan (`v2.6.0`) | Apache-2.0 | OpenSSF |
 | [Cedar](https://github.com/cedar-policy/cedar) | Policy language used by `.cedar` files | Apache-2.0 | Cedar Policy project |
 | [Cosign](https://github.com/sigstore/cosign) | Optional Sigstore verification path | Apache-2.0 | Sigstore project |
 | Python 3.11+ and image `python:3.12-slim` | Runtime and bootstrap | PSF License | Python Software Foundation; Debian base image keeps its own licenses |

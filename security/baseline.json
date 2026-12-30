@@ -1,0 +1,208 @@
+{
+  "comment": "Triaged findings only. Each entry has a one-line justification. Rules are not disabled globally.",
+  "findings": [
+    {
+      "tool": "gitleaks",
+      "id": "generic-api-key",
+      "path": "proofing-testbed/src/proofing/cli.py",
+      "line": 325,
+      "justification": "False positive: a.token is a CLI argument passed to the optional CISO adapter, not a committed credential."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 185,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 186,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 187,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 188,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "codeql",
+      "id": "py/overly-permissive-file",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 189,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "bandit",
+      "id": "B103",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 185,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "bandit",
+      "id": "B103",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 186,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "bandit",
+      "id": "B103",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 187,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "bandit",
+      "id": "B103",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 188,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "bandit",
+      "id": "B103",
+      "path": "proofing-testbed/src/proofing/skilldet/runner.py",
+      "line": 189,
+      "justification": "Disposable detonation bind-mounts must be writable by container uid 10001; the directory is a per-run temp tree."
+    },
+    {
+      "tool": "trivy-fs",
+      "id": "DS-0002",
+      "path": "proofing-testbed/containers/skilldet/Dockerfile.sink",
+      "justification": "The canary sink binds ports 80 and 443 on the internal detonation network and currently needs root for those ports."
+    },
+    {
+      "tool": "trivy-config",
+      "id": "DS-0002",
+      "path": "proofing-testbed/containers/skilldet/Dockerfile.sink",
+      "justification": "The canary sink binds ports 80 and 443 on the internal detonation network and currently needs root for those ports."
+    },
+    {
+      "tool": "semgrep",
+      "id": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
+      "path": ".github/scripts/write-summary.py",
+      "line": 40,
+      "justification": "The XML is pytest JUnit produced by this repository's own CI job, not untrusted third-party input."
+    },
+    {
+      "tool": "semgrep",
+      "id": "python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+      "path": "proofing-framework/policies/test_differential.py",
+      "line": 26,
+      "justification": "OPA is invoked with a fixed argv list; only the local opa binary path comes from the environment."
+    },
+    {
+      "tool": "semgrep",
+      "id": "generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key",
+      "path": "proofing-testbed/policies/admission/admission_test.rego",
+      "line": 69,
+      "justification": "False positive: the match is a sha256 digest fixture used to test digest pinning, not a Telegram token."
+    },
+    {
+      "tool": "semgrep",
+      "id": "generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key",
+      "path": "proofing-testbed/policies/admission/cases.json",
+      "line": 418,
+      "justification": "False positive: the match is a sha256 digest fixture used to test digest pinning, not a Telegram token."
+    },
+    {
+      "tool": "semgrep",
+      "id": "generic.secrets.security.detected-telegram-bot-api-key.detected-telegram-bot-api-key",
+      "path": "proofing-testbed/policies/admission/cases.json",
+      "line": 421,
+      "justification": "False positive: the match is a sha256 digest fixture used to test digest pinning, not a Telegram token."
+    },
+    {
+      "tool": "semgrep",
+      "id": "python.lang.security.unverified-ssl-context.unverified-ssl-context",
+      "path": "proofing-testbed/src/proofing/ciso_assistant.py",
+      "line": 73,
+      "justification": "TLS verification is skipped only when the operator passes --insecure for a local CISO Assistant with a lab certificate."
+    },
+    {
+      "tool": "pip-audit",
+      "id": "PYSEC-2026-4403",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "pip-audit",
+      "id": "PYSEC-2026-4404",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "pip-audit",
+      "id": "PYSEC-2026-4405",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "pip-audit",
+      "id": "PYSEC-2026-4406",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "PYSEC-2026-4403",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "PYSEC-2026-4404",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "PYSEC-2026-4405",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "PYSEC-2026-4406",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "GHSA-8w9h-qcf8-jg86",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "GHSA-gxwc-9pfr-x84p",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "GHSA-x24x-6cph-g679",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    },
+    {
+      "tool": "osv-scanner",
+      "id": "GHSA-xx49-6mph-j9xm",
+      "path": "orjson==3.13.0",
+      "justification": "Unfixed upstream: orjson 3.13.0 is the latest release and is pinned exactly by compliance-trestle 5.2.2; no patched version exists."
+    }
+  ]
+}

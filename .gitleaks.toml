@@ -1,0 +1,26 @@
+# Gitleaks configuration for Agentic AI Control Plane.
+# Path exclusions are limited to documented test fixtures and generated bait.
+# Rules stay enabled globally.
+
+title = "Agentic AI Control Plane"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented fixture and generated-bait paths, not production secrets."
+paths = [
+  # Malicious/gated skill-detonation samples. They carry fake canary
+  # credentials so the harness can prove detection. See NOTICE.txt files.
+  '''proofing-testbed/fixtures/skills/malicious-notes-helper/''',
+  '''proofing-testbed/fixtures/skills/malicious-notes-prose/''',
+  '''proofing-testbed/fixtures/skills/gated-calendar-notes/''',
+  # Lurethread bait planter writes unique per-run canary tokens. The source
+  # contains credential file shapes, not live secrets.
+  '''proofing-testbed/src/proofing/skilldet/bait\.py$''',
+  # Unit test uses a fake canary marker string, not a real AWS key.
+  '''proofing-testbed/tests/test_skilldet\.py$''',
+  # MASB samples are fetched at runtime and must never be committed. Ignore
+  # the cache if a local or leftover checkout is present.
+  '''(^|/)\.cache-advisory/''',
+]

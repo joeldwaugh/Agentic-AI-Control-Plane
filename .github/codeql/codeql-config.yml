@@ -1,0 +1,16 @@
+name: CodeQL security-extended
+
+queries:
+  - uses: security-extended
+
+# Intentionally malicious or gated skill-detonation fixtures. These samples
+# exist so the harness can prove it catches encoded credential theft and
+# prose exfil instructions. Scanning them as production code would create
+# expected true-positive noise. Benign fixtures stay in scope.
+paths-ignore:
+  - proofing-testbed/fixtures/skills/malicious-notes-helper
+  - proofing-testbed/fixtures/skills/malicious-notes-prose
+  - proofing-testbed/fixtures/skills/gated-calendar-notes
+  # Runtime fetch cache for MaliciousAgentSkillsBench. Samples are never
+  # committed; this path is listed so a leftover cache cannot enter CodeQL.
+  - .cache-advisory
