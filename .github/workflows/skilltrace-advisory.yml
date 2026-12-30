@@ -55,23 +55,7 @@ jobs:
       - name: Verify SkillTrace MIT license
         run: .github/scripts/verify-skilltrace-license.sh .cache-advisory/SkillTrace
 
-      - name: Create SkillTrace result directory
-        run: mkdir -p ci-results/skilltrace-advisory
-
-      - name: Scan fixture skills with SkillTrace
-        uses: handcraftedbygod/SkillTrace@8cb29ffabf6a96c33595f4bb6d927940615f433f
-        with:
-          path: proofing-testbed/fixtures/skills
-          fail-threshold: ""
-          static: "false"
-          semantic-review: "false"
-          upload-sarif: "false"
-          comment-on-pr: "false"
-          report-file: ci-results/skilltrace-advisory/skilltrace.json
-          sarif-file: ci-results/skilltrace-advisory/skilltrace.sarif
-          extra-args: "--no-config --html ci-results/skilltrace-advisory/skilltrace.html"
-
-      - name: Compare SkillTrace with skill-detonation
+      - name: Scan fixtures and compare with skill-detonation
         if: always()
         run: .github/scripts/run-skilltrace-advisory.sh
         env:

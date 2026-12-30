@@ -14,6 +14,26 @@ export DO_NOT_TRACK=1
 export SKILLTRACE_TELEMETRY=0
 export SKILLTRACE_DISABLE_TELEMETRY=1
 
+skilltrace_src="${SKILLTRACE_SRC:-$root/.cache-advisory/SkillTrace}"
+if [[ ! -d "$skilltrace_src/docker" ]]; then
+  echo "SkillTrace docker context is missing at $skilltrace_src/docker" >&2
+  exit 1
+fi
+# Install from the pinned source checkout. A wheel install of this SHA omits
+# docker/runtime_logger.py, so the Action's pip install cannot build the sandbox.
+"$PY" -m pip install -e "$skilltrace_src"
+
+mkdir -p "$results"
+skilltrace scan "$root/proofing-testbed/fixtures/skills" \
+  --no-config \
+  --json-output "$results/skilltrace.json" \
+  --sarif -o "$results/skilltrace.sarif" \
+  --html "$results/skilltrace.html"
+if [[ -d "$root/.skilltrace/reports" ]]; then
+  mkdir -p "$results/skilltrace-reports"
+  cp -a "$root/.skilltrace/reports/." "$results/skilltrace-reports/"
+fi
+
 cd "$root/proofing-testbed"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONUNBUFFERED=1

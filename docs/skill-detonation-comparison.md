@@ -14,7 +14,7 @@ Published numbers must cite the GitHub Actions run URL and the artifact name. A 
 
 ## SkillTrace comparison
 
-`skilltrace-advisory` checks out [SkillTrace](https://github.com/handcraftedbygod/SkillTrace) at commit `8cb29ffabf6a96c33595f4bb6d927940615f433f`, verifies the MIT `LICENSE` file, and runs the SkillTrace GitHub Action pinned to that same SHA. The scan covers:
+`skilltrace-advisory` checks out [SkillTrace](https://github.com/handcraftedbygod/SkillTrace) at commit `8cb29ffabf6a96c33595f4bb6d927940615f433f`, verifies the MIT `LICENSE` file, and runs the SkillTrace CLI from that same source checkout. The published Action at this SHA installs a wheel that omits `docker/runtime_logger.py`, so a sandbox scan through the Action cannot build its image. The job still pins the Action repository by commit SHA and uses the tool from that tree. The scan covers:
 
 - `benign-wordcount`
 - `malicious-notes-helper`
