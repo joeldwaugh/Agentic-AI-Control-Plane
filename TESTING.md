@@ -23,7 +23,7 @@ This repository is the THREAD Architecture umbrella. Wardthread suites run in [j
 
 | Job | What it runs | Artifact |
 |---|---|---|
-| zizmor | offline zizmor 1.34.0 audit of `.github/workflows` | `zizmor-results` |
+| zizmor | offline zizmor 1.34.0 audit of `.github/workflows` and `.github/actions` | `zizmor-results` |
 | contracts | canonical contract schemas, registry identifiers, and representative fixtures under old and new schema identifiers | `contracts-results` |
 | relative links | relative Markdown links resolve inside this repository | `relative-links-results` |
 | license-map coverage | every tracked file matches the dual-licence map | `license-map-results` |
@@ -35,6 +35,8 @@ The security-scan workflow writes these 90-day artifacts: `codeql-results`, `sem
 Advisory SkillTrace and MaliciousAgentSkillsBench workflows run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). They are not Control Plane required checks.
 
 CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
+
+The zizmor install and run, and the combined CI summary, live in [`.github/actions/`](.github/actions/README.md). Companion repositories pin those composite actions to a full commit SHA on `main`. Calling the matching reusable workflows would rename the checks to `<caller> / zizmor` and `<caller> / CI summary`, so required-check callers use the composite actions instead.
 
 Machine-readable files in the artifacts:
 
