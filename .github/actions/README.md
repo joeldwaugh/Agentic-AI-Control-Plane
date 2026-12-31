@@ -41,4 +41,7 @@ the same composite actions for callers that do not have a required check
 name to preserve. Pin those workflow files to a full commit SHA as well.
 
 The reusable workflows check out this repository at `job.workflow_sha`, so
-the action sources match the workflow pin.
+the action sources match the workflow pin. Same-repository callers use
+`$/.github/actions/...`, which resolves to the running commit. Semgrep
+reports that syntax as a mutable tag; those two `ci.yml` hits are triaged
+false positives in `security/baseline.json`.

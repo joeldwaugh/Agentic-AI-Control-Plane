@@ -32,6 +32,7 @@ jobs:
       - name: Check out the caller repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Check out the shared CI action
@@ -48,12 +49,33 @@ jobs:
           path: artifacts
 
       - name: Write combined job summary
-        uses: $/.thread-architecture-ci/.github/actions/ci-summary
-        with:
-          commit: ${{ inputs.commit }}
-          run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          suites: ${{ inputs.suites }}
-          job-results: ${{ inputs.job-results }}
+        env:
+          COMMIT: ${{ inputs.commit }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUITES: ${{ inputs.suites }}
+          JOB_RESULTS: ${{ inputs.job-results }}
+        run: |
+          set -euo pipefail
+          args=(
+            python3 .thread-architecture-ci/.github/actions/ci-summary/write-combined-summary.py
+            --commit "$COMMIT"
+            --run-url "$RUN_URL"
+            --artifacts-dir artifacts
+            --out ci-results/ci-summary/summary.md
+          )
+          while IFS= read -r line; do
+            [[ -z "$line" ]] && continue
+            name="${line%%|*}"
+            directory="${line#*|}"
+            args+=(--suite "$name" "$directory")
+          done <<< "$SUITES"
+          while IFS= read -r line; do
+            [[ -z "$line" ]] && continue
+            name="${line%%|*}"
+            result="${line#*|}"
+            args+=(--job-result "$name" "$result")
+          done <<< "$JOB_RESULTS"
+          "${args[@]}"
 
       - name: Upload combined summary
         if: always()

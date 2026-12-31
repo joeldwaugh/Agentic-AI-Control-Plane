@@ -29,6 +29,7 @@ jobs:
       - name: Check out the caller repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Check out the shared CI action
@@ -39,11 +40,17 @@ jobs:
           path: .thread-architecture-ci
           persist-credentials: false
 
-      - name: Install and run zizmor
-        uses: $/.thread-architecture-ci/.github/actions/zizmor
-        with:
-          version: ${{ inputs.zizmor-version }}
-          commit: ${{ inputs.commit || github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned zizmor
+        env:
+          ZIZMOR_VERSION: ${{ inputs.zizmor-version }}
+        run: .thread-architecture-ci/.github/actions/zizmor/install-zizmor.sh "$GITHUB_WORKSPACE/.tools"
+
+      - name: Lint workflows offline
+        env:
+          ZIZMOR: ${{ github.workspace }}/.tools/zizmor
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/zizmor
+          COMMIT_SHA: ${{ inputs.commit || github.event.pull_request.head.sha || github.sha }}
+        run: .thread-architecture-ci/.github/actions/zizmor/run-zizmor.sh
 
       - name: Upload zizmor results
         if: always()

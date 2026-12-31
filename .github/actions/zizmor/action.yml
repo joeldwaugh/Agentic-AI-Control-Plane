@@ -21,13 +21,17 @@ runs:
     - name: Install pinned zizmor
       shell: bash
       env:
+        ACTION_PATH: ${{ github.action_path }}
         ZIZMOR_VERSION: ${{ inputs.version }}
-      run: ${{ github.action_path }}/install-zizmor.sh "${GITHUB_WORKSPACE}/.tools"
+      run: |
+        "$ACTION_PATH/install-zizmor.sh" "${GITHUB_WORKSPACE}/.tools"
 
     - name: Lint workflows offline
       shell: bash
       env:
+        ACTION_PATH: ${{ github.action_path }}
         ZIZMOR: ${{ github.workspace }}/.tools/zizmor
         RESULTS_DIR: ${{ github.workspace }}/${{ inputs.results-dir }}
         COMMIT_SHA: ${{ inputs.commit }}
-      run: ${{ github.action_path }}/run-zizmor.sh
+      run: |
+        "$ACTION_PATH/run-zizmor.sh"
