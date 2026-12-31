@@ -359,6 +359,81 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  contracts:
+    name: contracts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Wardthread
+        uses: $/.github/actions/setup-testbed
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Validate contract schemas, registry, and fixtures
+        run: .github/scripts/run-contracts.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/contracts
+
+      - name: Upload contracts results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contracts-results
+          path: ci-results/contracts
+          retention-days: 90
+          if-no-files-found: warn
+
+  relative-links:
+    name: relative links
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check relative Markdown links
+        run: .github/scripts/run-relative-links.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/relative-links
+
+      - name: Upload relative-link results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relative-links-results
+          path: ci-results/relative-links
+          retention-days: 90
+          if-no-files-found: warn
+
+  license-map:
+    name: license-map coverage
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check licence-map coverage
+        run: .github/scripts/run-license-map.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/license-map
+
+      - name: Upload license-map results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: license-map-results
+          path: ci-results/license-map
+          retention-days: 90
+          if-no-files-found: warn
+
   contract-copies:
     name: contract copies
     runs-on: ubuntu-24.04
@@ -405,6 +480,9 @@ jobs:
       - skill-detonation
       - package
       - contract-copies
+      - contracts
+      - relative-links
+      - license-map
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -431,6 +509,9 @@ jobs:
           SKILL_DETONATION_RESULT: ${{ needs.skill-detonation.result }}
           PACKAGE_RESULT: ${{ needs.package.result }}
           CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
+          CONTRACTS_RESULT: ${{ needs.contracts.result }}
+          RELATIVE_LINKS_RESULT: ${{ needs.relative-links.result }}
+          LICENSE_MAP_RESULT: ${{ needs.license-map.result }}
         run: |
           python3 .github/scripts/write-combined-summary.py \
             --commit "$COMMIT_SHA" \
@@ -449,6 +530,9 @@ jobs:
             --suite "skill-detonation" skill-detonation-results \
             --suite "package" package-results \
             --suite "contract copies" contract-copies-results \
+            --suite "contracts" contracts-results \
+            --suite "relative links" relative-links-results \
+            --suite "license-map coverage" license-map-results \
             --job-result "zizmor" "$ZIZMOR_RESULT" \
             --job-result "OPA runtime" "$OPA_RUNTIME_RESULT" \
             --job-result "OPA admission" "$OPA_ADMISSION_RESULT" \
@@ -460,7 +544,10 @@ jobs:
             --job-result "CLI smoke" "$CLI_SMOKE_RESULT" \
             --job-result "skill-detonation" "$SKILL_DETONATION_RESULT" \
             --job-result "package" "$PACKAGE_RESULT" \
-            --job-result "contract copies" "$CONTRACT_COPIES_RESULT"
+            --job-result "contract copies" "$CONTRACT_COPIES_RESULT" \
+            --job-result "contracts" "$CONTRACTS_RESULT" \
+            --job-result "relative links" "$RELATIVE_LINKS_RESULT" \
+            --job-result "license-map coverage" "$LICENSE_MAP_RESULT"
 
       - name: Upload combined summary
         if: always()
