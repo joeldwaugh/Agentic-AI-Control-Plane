@@ -1,6 +1,6 @@
 # Agentic AI Control Plane: A Reference Architecture
 
-[![CI](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/actions/workflows/ci.yml)
+[![CI](https://github.com/joeldwaugh/thread-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/thread-architecture/actions/workflows/ci.yml)
 
 **Public Draft 0.3.** 30 October 2026 (Draft 0.2 published December 20, 2026; Draft 0.3 December 28, 2026).
 

@@ -88,7 +88,7 @@
       "consumer_pin": {
         "repo": "joeldwaugh/Guardloom",
         "path": "schemas/gateway-audit-event.schema.json",
-        "source_repo": "joeldwaugh/Agentic-AI-Control-Plane",
+        "source_repo": "joeldwaugh/thread-architecture",
         "source_path": "contracts/schemas/gateway-audit-event.schema.json",
         "source_commit": "a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9",
         "sha256": "38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e",
@@ -108,7 +108,7 @@
       "consumer_pin": {
         "repo": "joeldwaugh/Guardloom",
         "path": "schemas/gateway-audit-event.schema.json",
-        "source_repo": "joeldwaugh/Agentic-AI-Control-Plane",
+        "source_repo": "joeldwaugh/thread-architecture",
         "source_path": "contracts/schemas/gateway-audit-event.schema.json",
         "source_commit": "a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9",
         "sha256": "38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e",
