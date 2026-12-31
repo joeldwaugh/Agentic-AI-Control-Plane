@@ -15,6 +15,14 @@ The Proofthread distribution is `thread-proof`. The import package is `thread_pr
 
 `proofing-framework/` and `proofing-testbed/` in this repository are pointers to thread-proof. `thread-ward/` is a pointer to thread-ward.
 
+## Reserved retired names
+
+| Retired name | Current name | Notes |
+|---|---|---|
+| `Agentic-AI-Control-Plane` | `thread-architecture` | GitHub repository rename. The old URL redirects. Do not reuse `Agentic-AI-Control-Plane` as a new repository name. |
+
+Chartthread (`Cyber-Knowledge-Graph`) and Guardloom keep their current repository names in this phase.
+
 ## Frozen wire identifiers
 
 These identifiers are part of tokens, telemetry, policy, OSCAL, or public documentation. They MUST NOT change with the package rename:

@@ -7,7 +7,7 @@ A published pass count, fail count, or "all tests passed" statement is valid onl
 ## How to verify a claimed result
 
 1. Find the commit SHA named in the claim.
-2. Open the [CI workflow runs](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/actions/workflows/ci.yml) and select the run for that commit. You can also open the commit on GitHub and follow its checks.
+2. Open the [CI workflow runs](https://github.com/joeldwaugh/thread-architecture/actions/workflows/ci.yml) and select the run for that commit. You can also open the commit on GitHub and follow its checks.
 3. Read the **CI summary** job summary. It lists the commit SHA and the exact pass, fail, error, skip, and total counts for each suite.
 4. Download that run's artifacts. Keep them with the claim if you need the raw files.
 
