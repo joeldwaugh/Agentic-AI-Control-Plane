@@ -1,5 +1,5 @@
 {
-  "comment": "Map finding paths after the Proofthread package move so issue sync updates existing Issues instead of opening duplicates.",
+  "comment": "Map finding paths after the Proofthread and Wardthread package moves so issue sync updates existing Issues instead of opening duplicates. Wardthread files now live in joeldwaugh/thread-ward.",
   "prefixes": [
     {
       "from": "proofing-testbed/src/proofing/",

@@ -12,7 +12,7 @@
 
 This is a vendor-neutral reference architecture for running AI agents safely inside a large organization. It starts with cybersecurity operations and is built to extend to every technology team. It is written around a fictional company, Quillmarren Group, so the ideas can be read without any one organization's systems in the way.
 
-**Codenames.** Holdthread is the umbrella (*Secure Agentic Architecture*). This repository is Wardthread, the Agentic AI Control Plane. Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification. Repository names stay as they are.
+**Codenames.** Holdthread is the umbrella (*Secure Agentic Architecture*). This repository is the Holdthread architecture paper, THREAD specification, and shared contracts. Wardthread, the runtime trust boundary and gateway, lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification. Repository names stay as they are.
 
 **THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. The testbed distribution is `thread-proof` and the import package is `thread_proof`. The previous `proofing` import path and CLI remain as compatibility aliases. See [naming-map.md](naming-map.md). Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
 
@@ -37,6 +37,7 @@ The design rule that runs through every section: **the worst thing an agent coul
 | C | [appendix-c-supply-chain-and-ingestion-trust.md](appendix-c-supply-chain-and-ingestion-trust.md) | Supply-chain and ingestion trust: provenance, quarantine, admission, and runtime containment |
 | — | [proofing-framework/](proofing-framework/README.md) | Pointer to Proofthread in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) |
 | — | [proofing-testbed/](proofing-testbed/README.md) | Pointer to the runnable Proofthread testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) |
+| — | [thread-ward/](thread-ward/README.md) | Pointer to Wardthread in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) |
 | — | [naming-map.md](naming-map.md) | THREAD Architecture public names, code names, and frozen wire identifiers |
 | — | [contracts/](contracts/README.md) | Shared THREAD contract schemas and the identifier registry |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
@@ -180,7 +181,7 @@ OCSF stays at 1.9.0 to match the Proofing Framework. OCSF 1.10's `ai_capability`
 This repository is dual-licensed. Which license applies depends on the kind of file. See [LICENSE](LICENSE).
 
 - **CC BY-NC 4.0** for prose, specifications, and documentation, including the architecture chapters, appendices, `README.md`, Markdown specifications, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Full text: [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0). https://creativecommons.org/licenses/by-nc/4.0/
-- **Apache License 2.0** for code, policies (`.rego`, `.cedar`, `.cedarschema`), JSON schemas, scripts, and tests, including `thread-ward/` and `contracts/`. Full text: [LICENSE-APACHE](LICENSE-APACHE).
+- **Apache License 2.0** for code, JSON schemas, scripts, and tests, including `contracts/`. Full text: [LICENSE-APACHE](LICENSE-APACHE).
 
 Apache-2.0 on the code keeps this repository compatible with contributions that use or score the MIT-licensed AgentDojo and τ-bench projects. Those upstream projects are not vendored here.
 

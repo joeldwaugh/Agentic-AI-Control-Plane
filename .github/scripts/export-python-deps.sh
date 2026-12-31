@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Resolve this repository's Python extras into a temporary freeze file.
+# Resolve this repository's remaining Python scan inputs into a temporary freeze file.
 # This is a CI scan input, not a committed lockfile.
 set -euo pipefail
 
@@ -10,6 +10,6 @@ mkdir -p "$(dirname "$out")"
 venv="${PYTHON_AUDIT_VENV:-$root/.tools/audit-venv}"
 python3 -m venv "$venv"
 "$venv/bin/pip" install -q --upgrade pip
-"$venv/bin/pip" install -q -e "$root/thread-ward[test]"
-"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^thread-ward==' | grep -v '^thread-ward @' >"$out"
+"$venv/bin/pip" install -q "jsonschema>=4.21"
+"$venv/bin/pip" freeze | grep -v '^-e ' >"$out"
 echo "wrote $out"

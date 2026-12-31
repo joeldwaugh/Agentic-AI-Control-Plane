@@ -6,7 +6,7 @@
 
 *Acknowledgement: this specification was drafted with AI assistance and prepared for author review.*
 
-**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). The Wardthread runtime in `thread-ward/` is Apache License 2.0. The Proofthread testbed is Apache License 2.0 in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof).
+**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). The Wardthread runtime is Apache License 2.0 in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). The Proofthread testbed is Apache License 2.0 in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof).
 
 THREAD is the workflow-ID and delegation-chain specification for **Wardthread**, the Agentic AI Control Plane. **Holdthread: Secure Agentic Architecture** is the umbrella. The name is not a conversation thread. A conversation ID names a chat session. A THREAD workflow ID names one unit of work.
 

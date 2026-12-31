@@ -15,7 +15,6 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.12"
-  OPA_VERSION: "1.23.3"
   ZIZMOR_VERSION: "1.34.0"
   COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
@@ -49,70 +48,8 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
-  opa-runtime:
-    name: OPA runtime
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up testbed
-        uses: $/.github/actions/setup-testbed
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run OPA runtime tests
-        run: .github/scripts/run-opa-suite.sh runtime
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/opa-runtime
-
-      - name: Upload OPA runtime results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: opa-runtime-results
-          path: ci-results/opa-runtime
-          retention-days: 90
-          if-no-files-found: warn
-
-  opa-admission:
-    name: OPA admission
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up testbed
-        uses: $/.github/actions/setup-testbed
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run OPA admission tests
-        run: .github/scripts/run-opa-suite.sh admission
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/opa-admission
-
-      - name: Upload OPA admission results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: opa-admission-results
-          path: ci-results/opa-admission
-          retention-days: 90
-          if-no-files-found: warn
-
-  package:
-    name: package
+  contracts:
+    name: contracts
     runs-on: ubuntu-24.04
     steps:
       - name: Check out
@@ -125,254 +62,8 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Build wheel and sdist, then install the wheel cleanly
-        run: .github/scripts/run-package-check.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/package
-
-      - name: Upload package results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: package-results
-          path: |
-            ci-results/package/counts.json
-            ci-results/package/checks.json
-            ci-results/package/*.txt
-            ci-results/package/dist
-            ci-results/package/policy-bundle.json
-          retention-days: 90
-          if-no-files-found: warn
-
-  pytest:
-    name: pytest
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pinned Proofthread
-        uses: $/.github/actions/setup-proofthread
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run pytest
-        run: .github/scripts/run-pytest.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/pytest
-
-      - name: Upload pytest results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: pytest-results
-          path: ci-results/pytest
-          retention-days: 90
-          if-no-files-found: warn
-
-  ward-pytest:
-    name: Ward pytest
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up testbed
-        uses: $/.github/actions/setup-testbed
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run Ward pytest
-        run: .github/scripts/run-ward-pytest.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/ward-pytest
-
-      - name: Upload Ward pytest results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ward-pytest-results
-          path: ci-results/ward-pytest
-          retention-days: 90
-          if-no-files-found: warn
-
-  workbench-starter:
-    name: Workbench starter validation
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pinned Proofthread
-        uses: $/.github/actions/setup-proofthread
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Validate workbench starter manifest
-        run: .github/scripts/run-workbench-starter.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/workbench-starter
-
-      - name: Upload workbench starter results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: workbench-starter-results
-          path: ci-results/workbench-starter
-          retention-days: 90
-          if-no-files-found: warn
-
-  pep-both:
-    name: PEP both gates
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pinned Proofthread
-        uses: $/.github/actions/setup-proofthread
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run gate with --pep both
-        run: .github/scripts/run-pep-both.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/pep-both
-
-      - name: Upload PEP both results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: pep-both-results
-          path: ci-results/pep-both
-          retention-days: 90
-          if-no-files-found: warn
-
-  ward-pep-both:
-    name: Ward PEP both gates
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up testbed
-        uses: $/.github/actions/setup-testbed
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run Ward gate with both engines
-        run: .github/scripts/run-ward-pep-both.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/ward-pep-both
-
-      - name: Upload Ward PEP both results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ward-pep-both-results
-          path: ci-results/ward-pep-both
-          retention-days: 90
-          if-no-files-found: warn
-
-  cli-smoke:
-    name: CLI smoke
-    runs-on: ubuntu-24.04
-    env:
-      OPA: ${{ github.workspace }}/.tools/opa
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pinned Proofthread
-        uses: $/.github/actions/setup-proofthread
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run CLI smoke tests
-        run: .github/scripts/run-cli-smoke.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/cli-smoke
-
-      - name: Upload CLI smoke results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: cli-smoke-results
-          path: ci-results/cli-smoke
-          retention-days: 90
-          if-no-files-found: warn
-
-  skill-detonation:
-    name: skill-detonation
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pinned Proofthread
-        uses: $/.github/actions/setup-proofthread
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
-
-      - name: Run skill detonation
-        run: .github/scripts/run-skill-detonation.sh
-        env:
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/skill-detonation
-
-      - name: Upload skill-detonation results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: skill-detonation-results
-          path: ci-results/skill-detonation
-          retention-days: 90
-          if-no-files-found: warn
-
-  contracts:
-    name: contracts
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Wardthread
-        uses: $/.github/actions/setup-testbed
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
+      - name: Install jsonschema
+        run: python -m pip install "jsonschema>=4.21"
 
       - name: Validate contract schemas, registry, and fixtures
         run: .github/scripts/run-contracts.sh
@@ -443,11 +134,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Wardthread
-        uses: $/.github/actions/setup-testbed
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Install jsonschema
+        run: python -m pip install "jsonschema>=4.21"
 
       - name: Check pinned contract copies
         run: .github/scripts/run-contract-copies.sh
@@ -469,20 +162,10 @@ jobs:
     if: always()
     needs:
       - zizmor
-      - opa-runtime
-      - opa-admission
-      - pytest
-      - ward-pytest
-      - workbench-starter
-      - pep-both
-      - ward-pep-both
-      - cli-smoke
-      - skill-detonation
-      - package
-      - contract-copies
       - contracts
       - relative-links
       - license-map
+      - contract-copies
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -498,20 +181,10 @@ jobs:
         id: summary
         env:
           ZIZMOR_RESULT: ${{ needs.zizmor.result }}
-          OPA_RUNTIME_RESULT: ${{ needs.opa-runtime.result }}
-          OPA_ADMISSION_RESULT: ${{ needs.opa-admission.result }}
-          PYTEST_RESULT: ${{ needs.pytest.result }}
-          WARD_PYTEST_RESULT: ${{ needs.ward-pytest.result }}
-          WORKBENCH_RESULT: ${{ needs.workbench-starter.result }}
-          PEP_BOTH_RESULT: ${{ needs.pep-both.result }}
-          WARD_PEP_BOTH_RESULT: ${{ needs.ward-pep-both.result }}
-          CLI_SMOKE_RESULT: ${{ needs.cli-smoke.result }}
-          SKILL_DETONATION_RESULT: ${{ needs.skill-detonation.result }}
-          PACKAGE_RESULT: ${{ needs.package.result }}
-          CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
           CONTRACTS_RESULT: ${{ needs.contracts.result }}
           RELATIVE_LINKS_RESULT: ${{ needs.relative-links.result }}
           LICENSE_MAP_RESULT: ${{ needs.license-map.result }}
+          CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
         run: |
           python3 .github/scripts/write-combined-summary.py \
             --commit "$COMMIT_SHA" \
@@ -519,35 +192,15 @@ jobs:
             --artifacts-dir artifacts \
             --out ci-results/ci-summary/summary.md \
             --suite "zizmor" zizmor-results \
-            --suite "OPA runtime" opa-runtime-results \
-            --suite "OPA admission" opa-admission-results \
-            --suite "pytest" pytest-results \
-            --suite "Ward pytest" ward-pytest-results \
-            --suite "Workbench starter validation" workbench-starter-results \
-            --suite "PEP both gates" pep-both-results \
-            --suite "Ward PEP both gates" ward-pep-both-results \
-            --suite "CLI smoke" cli-smoke-results \
-            --suite "skill-detonation" skill-detonation-results \
-            --suite "package" package-results \
-            --suite "contract copies" contract-copies-results \
             --suite "contracts" contracts-results \
             --suite "relative links" relative-links-results \
             --suite "license-map coverage" license-map-results \
+            --suite "contract copies" contract-copies-results \
             --job-result "zizmor" "$ZIZMOR_RESULT" \
-            --job-result "OPA runtime" "$OPA_RUNTIME_RESULT" \
-            --job-result "OPA admission" "$OPA_ADMISSION_RESULT" \
-            --job-result "pytest" "$PYTEST_RESULT" \
-            --job-result "Ward pytest" "$WARD_PYTEST_RESULT" \
-            --job-result "Workbench starter validation" "$WORKBENCH_RESULT" \
-            --job-result "PEP both gates" "$PEP_BOTH_RESULT" \
-            --job-result "Ward PEP both gates" "$WARD_PEP_BOTH_RESULT" \
-            --job-result "CLI smoke" "$CLI_SMOKE_RESULT" \
-            --job-result "skill-detonation" "$SKILL_DETONATION_RESULT" \
-            --job-result "package" "$PACKAGE_RESULT" \
-            --job-result "contract copies" "$CONTRACT_COPIES_RESULT" \
             --job-result "contracts" "$CONTRACTS_RESULT" \
             --job-result "relative links" "$RELATIVE_LINKS_RESULT" \
-            --job-result "license-map coverage" "$LICENSE_MAP_RESULT"
+            --job-result "license-map coverage" "$LICENSE_MAP_RESULT" \
+            --job-result "contract copies" "$CONTRACT_COPIES_RESULT"
 
       - name: Upload combined summary
         if: always()

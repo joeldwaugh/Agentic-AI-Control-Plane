@@ -2,10 +2,12 @@
 # The language-coverage CI check fails when a detected language or package
 # manifest is missing from this file. Add the scanners, then add the entry.
 #
-# GitHub linguist currently reports: Python, Open Policy Agent, Cedar, Shell,
-# Makefile. File detection also finds GitHub Actions, Dockerfiles, Compose,
-# and pyproject.toml. The Rust fixture under security/fixtures/ is marked
-# linguist-vendored so it does not appear as a repository language.
+# GitHub linguist currently reports Python and Shell for this umbrella
+# repository. File detection also finds GitHub Actions. Open Policy Agent,
+# Cedar, Makefile, Dockerfiles, Compose, and pyproject.toml left with
+# Wardthread and Proofthread; those map entries stay so a leftover linguist
+# report cannot fail the guard. The Rust fixture under security/fixtures/ is
+# marked linguist-vendored so it does not appear as a repository language.
 
 languages:
   Python:
@@ -27,15 +29,15 @@ languages:
   Open Policy Agent:
     scanners: [opa]
     manifests: []
-    notes: Out of CodeQL scope. Runtime and admission policies are covered by opa check and opa test.
+    notes: Out of CodeQL scope. Runtime and admission policies now live in joeldwaugh/thread-ward.
   Cedar:
     scanners: [cedar-tests]
     manifests: []
-    notes: Out of CodeQL scope. Cedar examples are covered by the differential policy tests.
+    notes: Out of CodeQL scope. Cedar examples now live in joeldwaugh/thread-ward.
   Shell:
     scanners: [skill-detonation]
     manifests: []
-    notes: No dedicated shell SAST. Skill scripts are exercised by skill-detonation; production shell is limited to CI helpers.
+    notes: No dedicated shell SAST. Production shell is limited to CI helpers.
   Makefile:
     scanners: []
     manifests: [Makefile]
@@ -44,7 +46,7 @@ languages:
 manifests:
   pyproject.toml:
     scanners: [osv-scanner, pip-audit, dependency-review]
-    notes: No hashed lockfile yet. CI resolves extras into a temporary freeze for OSV-Scanner and pip-audit.
+    notes: Wardthread pyproject.toml moved to joeldwaugh/thread-ward. CI still resolves jsonschema into a temporary freeze for OSV-Scanner and pip-audit.
   Dockerfile:
     scanners: [trivy, hadolint]
   Dockerfile.sink:

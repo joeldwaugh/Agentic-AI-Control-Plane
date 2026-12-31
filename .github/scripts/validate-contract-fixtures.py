@@ -4,28 +4,39 @@ from __future__ import annotations
 
 import copy
 import json
-import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "thread-ward" / "src"))
 
-from thread_ward.schema_ids import (  # noqa: E402
-    GATEWAY_AUDIT_EVENT_ID,
-    GATEWAY_AUDIT_EVENT_LEGACY_ID,
-    schema_document_accepted,
-    schema_id_accepted,
+GATEWAY_AUDIT_EVENT_ID = (
+    "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json"
 )
-
+GATEWAY_AUDIT_EVENT_LEGACY_ID = (
+    "https://github.com/joeldwaugh/Guardloom/schemas/gateway-audit-event.schema.json"
+)
 ENVELOPE_ID = (
     "https://joelwaugh.pages.dev/schemas/control-plane/evidence-envelope.schema.json"
 )
+AUDIT_REF_ID = "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json"
 
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def schema_id_accepted(identifier: str | None, canonical: str) -> bool:
+    if not identifier:
+        return False
+    accepted = {canonical}
+    if canonical == GATEWAY_AUDIT_EVENT_ID:
+        accepted.add(GATEWAY_AUDIT_EVENT_LEGACY_ID)
+    return identifier in accepted
+
+
+def schema_document_accepted(schema: dict, canonical: str) -> bool:
+    return schema_id_accepted(schema.get("$id"), canonical)
 
 
 def validate_gateway(schema: dict, event: dict, label: str) -> None:
@@ -57,10 +68,7 @@ def main() -> int:
     Draft202012Validator(canonical_envelope).validate(envelope)
 
     ref_schema = event.get("gateway_audit_ref", {}).get("schema")
-    if ref_schema and not schema_id_accepted(
-        ref_schema,
-        "https://joelwaugh.pages.dev/schemas/control-plane/audit-ref.schema.json",
-    ):
+    if ref_schema and not schema_id_accepted(ref_schema, AUDIT_REF_ID):
         raise SystemExit(f"fixture audit-ref schema identifier rejected: {ref_schema}")
 
     print("representative fixtures valid under old and new identifier handling")

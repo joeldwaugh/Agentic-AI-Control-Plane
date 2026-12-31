@@ -164,9 +164,9 @@ jobs:
       - name: Run Bandit
         run: |
           mkdir -p ci-results/bandit
-          bandit -r thread-ward .github \
+          bandit -r .github \
             -f json -o ci-results/bandit/bandit.json || true
-          bandit -r thread-ward .github \
+          bandit -r .github \
             -f sarif -o ci-results/bandit/bandit.sarif || true
 
       - name: Upload Bandit SARIF

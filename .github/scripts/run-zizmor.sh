@@ -11,13 +11,13 @@ mkdir -p "$results"
 cd "$root"
 
 set +e
-"$ZIZMOR" --offline --strict-collection --format=json .github/workflows .github/actions \
+"$ZIZMOR" --offline --strict-collection --format=json .github/workflows \
   >"$results/zizmor.json" 2>"$results/zizmor.json.stderr"
 json_status=$?
-"$ZIZMOR" --offline --strict-collection --format=sarif .github/workflows .github/actions \
+"$ZIZMOR" --offline --strict-collection --format=sarif .github/workflows \
   >"$results/zizmor.sarif" 2>"$results/zizmor.sarif.stderr"
 sarif_status=$?
-"$ZIZMOR" --offline --strict-collection --format=plain .github/workflows .github/actions \
+"$ZIZMOR" --offline --strict-collection --format=plain .github/workflows \
   >"$results/zizmor.plain.txt" 2>&1
 plain_status=$?
 set -e
