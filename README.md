@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/joeldwaugh/thread-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/thread-architecture/actions/workflows/ci.yml)
 
-**Public Draft 0.3.** 30 October 2026 (Draft 0.2 published December 20, 2026; Draft 0.3 December 28, 2026).
+**Public Draft 0.4.** 30 December 2026 (Draft 0.2 published December 20, 2026; Draft 0.3 December 28, 2026; Draft 0.4 approved December 30, 2026).
 
 **Author:** Joel D. Waugh
 
@@ -12,7 +12,7 @@
 
 This is a vendor-neutral reference architecture for running AI agents safely inside a large organization. It starts with cybersecurity operations and is built to extend to every technology team. It is written around a fictional company, Quillmarren Group, so the ideas can be read without any one organization's systems in the way.
 
-**Codenames.** Holdthread is the umbrella (*Secure Agentic Architecture*). This repository is the Holdthread architecture paper, THREAD specification, and shared contracts. Wardthread, the runtime trust boundary and gateway, lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/thread-chart`). THREAD is the workflow-ID and delegation-chain specification. Repository names stay as they are.
+**Names.** THREAD Architecture is the umbrella (*Secure Agentic Architecture*). This repository is the THREAD Architecture paper, the THREAD Run ID specification, and the shared contracts. Wardthread, the runtime trust boundary and gateway, lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/thread-chart`). Guardloom is the Agentic SOC in [joeldwaugh/thread-loom](https://github.com/joeldwaugh/thread-loom). Lurethread is the honeypot and deception capability inside Guardloom. THREAD Run ID is the workflow-ID and delegation-chain specification.
 
 **THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. The testbed distribution is `thread-proof` and the import package is `thread_proof`. The previous `proofing` import path and CLI remain as compatibility aliases. See [naming-map.md](naming-map.md). Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
 
@@ -39,14 +39,14 @@ The design rule that runs through every section: **the worst thing an agent coul
 | — | [proofing-testbed/](proofing-testbed/README.md) | Pointer to the runnable Proofthread testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) |
 | — | [thread-ward/](thread-ward/README.md) | Pointer to Wardthread in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) |
 | — | [naming-map.md](naming-map.md) | THREAD Architecture public names, code names, and frozen wire identifiers |
-| — | [contracts/](contracts/README.md) | Shared THREAD contract schemas and the identifier registry |
+| — | [contracts/](contracts/README.md) | Shared THREAD Run ID contract schemas and the identifier registry |
 | — | [TESTING.md](TESTING.md) | How to verify a claimed test result against a GitHub Actions run |
 | — | [docs/security-scanning.md](docs/security-scanning.md) | Open-source vulnerability scanning, gating, and triage |
 | — | [docs/oscal-evidence.md](docs/oscal-evidence.md) | Pointer to Proofthread OSCAL evidence export in thread-proof |
 | — | [docs/skill-detonation-comparison.md](docs/skill-detonation-comparison.md) | Pointer to Proofthread skill-detonation comparison notes in thread-proof |
 | — | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party dependencies, datasets, and referenced frameworks, with licenses and attribution |
 | — | [NOTICE.md](NOTICE.md) | Short third-party credit list, including SkillTrace and MaliciousAgentSkillsBench |
-| — | [thread-spec.md](thread-spec.md) | THREAD: workflow ID, multi-hop delegation, and per-step identity proofing |
+| — | [thread-spec.md](thread-spec.md) | THREAD Run ID: workflow ID, multi-hop delegation, and per-step identity proofing |
 | — | [chartthread-audit-ref-contract.md](chartthread-audit-ref-contract.md) | Signed gateway audit reference that Chartthread Admin MCP must verify |
 
 ## How to read it
@@ -185,4 +185,4 @@ This repository is dual-licensed. Which license applies depends on the kind of f
 
 Apache-2.0 on the code keeps this repository compatible with contributions that use or score the MIT-licensed AgentDojo and τ-bench projects. Those upstream projects are not vendored here.
 
-Public Draft 0.3: architecture prose published under CC BY-NC 4.0 for public review and use; accompanying code and schemas under Apache-2.0.
+Public Draft 0.4: architecture prose published under CC BY-NC 4.0 for public review and use; accompanying code and schemas under Apache-2.0.

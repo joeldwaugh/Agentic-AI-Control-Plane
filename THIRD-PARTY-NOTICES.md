@@ -20,7 +20,7 @@ Wardthread runtime dependencies now live in [joeldwaugh/thread-ward](https://git
 
 | Component | Role | License | Attribution |
 |---|---|---|---|
-| [jsonschema](https://github.com/python-jsonschema/jsonschema) | JSON Schema validation of shared THREAD contracts | MIT | Copyright jsonschema contributors |
+| [jsonschema](https://github.com/python-jsonschema/jsonschema) | JSON Schema validation of shared THREAD Run ID contracts | MIT | Copyright jsonschema contributors |
 
 ## Optional extras (not installed by default, not vendored)
 
@@ -101,7 +101,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 | SPIFFE / SPIRE JWT-SVID | CNCF | Apache-2.0 | Citation and testbed identity shape. Production Wardthread should obtain SVIDs from SPIRE; this repo does not vendor SPIRE |
 | W3C Trace Context and W3C Baggage | W3C | W3C Document License | Trace identity and correlation-only propagation of `gen_ai.run.id` |
 | IETF RFC 9334, RFC 8693, RFC 8707, RFC 8785, RFC 7515 | IETF | IETF Trust Legal Provisions | Citations; RFC 8693 token exchange; RFC 7515 compact JWS for testbed tokens; RFC 8785 names the digest canonicalization |
-| OAuth Actor Profile for Delegation; Transaction Tokens | IETF drafts | IETF Trust Legal Provisions | Nested `act` chains and per-request `txn` context in THREAD |
+| OAuth Actor Profile for Delegation; Transaction Tokens | IETF drafts | IETF Trust Legal Provisions | Nested `act` chains and per-request `txn` context in THREAD Run ID |
 | Keylime | Keylime project | Apache-2.0 | Cited as the planned TPM attestation verifier. The testbed ships a stub only and does not vendor Keylime |
 | ISO/IEC 42001, IEC 61508, IEC 61511, ISA/IEC 62443 | ISO / IEC / ISA | Copyrighted standards; cited, not reproduced | Citations |
 | EU AI Act Article 14 | European Union | Official journal text | Citation |

@@ -37,13 +37,16 @@
 | **SIS** | Safety instrumented system: an engineered system that brings a process to a safe state when limits are exceeded |
 | **SOC** | Security operations center |
 | **SPIFFE** | Secure Production Identity Framework for Everyone: a standard for workload identity |
-| **THREAD** | Trusted Human-Reviewed Enforcement for Agentic Defense: the workflow-ID and delegation-chain specification. A workflow ID is not a conversation thread |
-| **Wardthread** | Codename for this Agentic AI Control Plane |
-| **Holdthread** | Codename for the umbrella Secure Agentic Architecture |
-| **Chartthread** | Codename for the Cyber Knowledge Graph |
-| **`gen_ai.run.id`** | Span attribute for the THREAD workflow ID. It tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5) and may be renamed if upstream picks another name |
-| **`thread.run_id`** | Provisional token claim that holds the trusted THREAD workflow ID. Revisit the name if production needs a registered claim URI |
-| **THREAD profile** | Runtime mode named in policy input and config. `production` is the default and denies missing THREAD fields and baggage/token mismatches. `dev` and `test` flag a mismatch. `legacy` and `test` may accept PDP inputs that have no THREAD fields |
+| **THREAD Run ID** | Trusted Human-Reviewed Enforcement for Agentic Defense: the workflow-ID and delegation-chain specification. A workflow ID is not a conversation thread |
+| **THREAD Architecture** | The umbrella Secure Agentic Architecture |
+| **Wardthread** | Runtime trust boundary and gateway |
+| **Proofthread** | Proofing framework and testbed |
+| **Chartthread** | Cyber Knowledge Graph |
+| **Guardloom** | Agentic SOC |
+| **Lurethread** | Honeypot and deception capability inside Guardloom |
+| **`gen_ai.run.id`** | Span attribute for the THREAD Run ID. It tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5) and may be renamed if upstream picks another name |
+| **`thread.run_id`** | Provisional token claim that holds the trusted THREAD Run ID. Revisit the name if production needs a registered claim URI |
+| **THREAD Run ID profile** | Runtime mode named in policy input and config. `production` is the default and denies missing THREAD Run ID fields and baggage/token mismatches. `dev` and `test` flag a mismatch. `legacy` and `test` may accept PDP inputs that have no THREAD Run ID fields |
 | **Token exchange** | OAuth 2.0 mechanism (RFC 8693) for swapping one token for another with a different audience, scope or actor |
 | **Tool gateway** | The enforcement point every in-scope agent tool call passes through |
 | **Two-person rule** | A change needs two authorized people: one to make it and another to approve it (dual authorization) |

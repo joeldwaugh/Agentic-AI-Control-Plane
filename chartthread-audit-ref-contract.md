@@ -13,7 +13,7 @@ On every gateway decision Wardthread writes a signed audit reference:
 | Field | Rule |
 |---|---|
 | `audit_id` | Unique identifier of this decision record |
-| `gen_ai.run.id` | THREAD workflow ID, 32 lowercase hex characters |
+| `gen_ai.run.id` | THREAD Run ID, 32 lowercase hex characters |
 | `decision` | `allow`, `deny`, `needs_approval`, or `escalate` |
 | `rule_id` | PDP rule that produced the decision |
 | `approver` | Human approver when an approval is bound to the workflow; otherwise empty |

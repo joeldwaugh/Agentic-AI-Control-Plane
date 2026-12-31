@@ -19,7 +19,7 @@ The CI workflow runs on every pull request, on every push to `main`, and when st
 
 The **security-scan** workflow runs on the same events, and weekly. The **scorecard** workflow runs on the same events and publishes results only from `main`. Neither is a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
 
-This repository is the Holdthread umbrella. Wardthread suites run in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread suites run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Control Plane CI keeps the umbrella checks.
+This repository is the THREAD Architecture umbrella. Wardthread suites run in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread suites run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Control Plane CI keeps the umbrella checks.
 
 | Job | What it runs | Artifact |
 |---|---|---|
