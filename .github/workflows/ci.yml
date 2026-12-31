@@ -28,16 +28,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned zizmor
-        run: .github/scripts/install-zizmor.sh "$GITHUB_WORKSPACE/.tools"
-        env:
-          ZIZMOR_VERSION: ${{ env.ZIZMOR_VERSION }}
-
-      - name: Lint workflows offline
-        run: .github/scripts/run-zizmor.sh
-        env:
-          ZIZMOR: ${{ github.workspace }}/.tools/zizmor
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/zizmor
+      - name: Install and run zizmor
+        uses: $/.github/actions/zizmor
+        with:
+          version: ${{ env.ZIZMOR_VERSION }}
+          commit: ${{ env.COMMIT_SHA }}
 
       - name: Upload zizmor results
         if: always()
@@ -179,28 +174,22 @@ jobs:
 
       - name: Write combined job summary
         id: summary
-        env:
-          ZIZMOR_RESULT: ${{ needs.zizmor.result }}
-          CONTRACTS_RESULT: ${{ needs.contracts.result }}
-          RELATIVE_LINKS_RESULT: ${{ needs.relative-links.result }}
-          LICENSE_MAP_RESULT: ${{ needs.license-map.result }}
-          CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
-        run: |
-          python3 .github/scripts/write-combined-summary.py \
-            --commit "$COMMIT_SHA" \
-            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            --artifacts-dir artifacts \
-            --out ci-results/ci-summary/summary.md \
-            --suite "zizmor" zizmor-results \
-            --suite "contracts" contracts-results \
-            --suite "relative links" relative-links-results \
-            --suite "license-map coverage" license-map-results \
-            --suite "contract copies" contract-copies-results \
-            --job-result "zizmor" "$ZIZMOR_RESULT" \
-            --job-result "contracts" "$CONTRACTS_RESULT" \
-            --job-result "relative links" "$RELATIVE_LINKS_RESULT" \
-            --job-result "license-map coverage" "$LICENSE_MAP_RESULT" \
-            --job-result "contract copies" "$CONTRACT_COPIES_RESULT"
+        uses: $/.github/actions/ci-summary
+        with:
+          commit: ${{ env.COMMIT_SHA }}
+          run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          suites: |
+            zizmor|zizmor-results
+            contracts|contracts-results
+            relative links|relative-links-results
+            license-map coverage|license-map-results
+            contract copies|contract-copies-results
+          job-results: |
+            zizmor|${{ needs.zizmor.result }}
+            contracts|${{ needs.contracts.result }}
+            relative links|${{ needs.relative-links.result }}
+            license-map coverage|${{ needs.license-map.result }}
+            contract copies|${{ needs.contract-copies.result }}
 
       - name: Upload combined summary
         if: always()

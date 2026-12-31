@@ -1,0 +1,66 @@
+name: CI summary
+description: Write the combined CI job summary from per-suite counts files.
+
+inputs:
+  commit:
+    description: Commit SHA recorded in the combined summary
+    required: true
+  run-url:
+    description: GitHub Actions run URL cited with the published counts
+    required: false
+    default: ""
+  artifacts-dir:
+    description: Directory that holds downloaded suite artifacts
+    required: false
+    default: artifacts
+  out:
+    description: Path of the combined summary markdown file
+    required: false
+    default: ci-results/ci-summary/summary.md
+  suites:
+    description: |
+      One suite per line, as `name|artifact-directory`.
+      Example: zizmor|zizmor-results
+    required: true
+  job-results:
+    description: |
+      One job result per line, as `name|result`.
+      Example: zizmor|success
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Write combined job summary
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        COMMIT: ${{ inputs.commit }}
+        RUN_URL: ${{ inputs.run-url }}
+        ARTIFACTS_DIR: ${{ inputs.artifacts-dir }}
+        OUT: ${{ inputs.out }}
+        SUITES: ${{ inputs.suites }}
+        JOB_RESULTS: ${{ inputs.job-results }}
+      run: |
+        set -euo pipefail
+        args=(
+          python3 "$ACTION_PATH/write-combined-summary.py"
+          --commit "$COMMIT"
+          --run-url "$RUN_URL"
+          --artifacts-dir "$ARTIFACTS_DIR"
+          --out "$OUT"
+        )
+        while IFS= read -r line; do
+          [[ -z "$line" ]] && continue
+          name="${line%%|*}"
+          directory="${line#*|}"
+          args+=(--suite "$name" "$directory")
+        done <<< "$SUITES"
+        while IFS= read -r line; do
+          [[ -z "$line" ]] && continue
+          name="${line%%|*}"
+          result="${line#*|}"
+          args+=(--job-result "$name" "$result")
+        done <<< "$JOB_RESULTS"
+        "${args[@]}"

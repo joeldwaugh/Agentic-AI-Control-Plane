@@ -1,0 +1,37 @@
+name: zizmor
+description: Install the pinned zizmor binary and lint GitHub Actions workflows offline.
+
+inputs:
+  version:
+    description: zizmor release to install
+    required: false
+    default: "1.34.0"
+  results-dir:
+    description: Directory for zizmor JSON, SARIF, and counts
+    required: false
+    default: ci-results/zizmor
+  commit:
+    description: Commit SHA recorded in the job summary and counts file
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install pinned zizmor
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        ZIZMOR_VERSION: ${{ inputs.version }}
+      run: |
+        "$ACTION_PATH/install-zizmor.sh" "${GITHUB_WORKSPACE}/.tools"
+
+    - name: Lint workflows offline
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        ZIZMOR: ${{ github.workspace }}/.tools/zizmor
+        RESULTS_DIR: ${{ github.workspace }}/${{ inputs.results-dir }}
+        COMMIT_SHA: ${{ inputs.commit }}
+      run: |
+        "$ACTION_PATH/run-zizmor.sh"
