@@ -1,4 +1,4 @@
-# THREAD: Trusted Human-Reviewed Enforcement for Agentic Defense
+# THREAD Run ID: Trusted Human-Reviewed Enforcement for Agentic Defense
 
 **Specification Draft 0.1.** 29 December 2026. Design answers recorded 30 December 2026.
 
@@ -8,7 +8,7 @@
 
 **Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). The Wardthread runtime is Apache License 2.0 in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). The Proofthread testbed is Apache License 2.0 in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof).
 
-THREAD is the workflow-ID and delegation-chain specification for **Wardthread**, the Agentic AI Control Plane. **Holdthread: Secure Agentic Architecture** is the umbrella. The name is not a conversation thread. A conversation ID names a chat session. A THREAD workflow ID names one unit of work.
+THREAD Run ID is the workflow-ID and delegation-chain specification for **Wardthread**, the Agentic AI Control Plane. **THREAD Architecture** (*Secure Agentic Architecture*) is the umbrella. The name is not a conversation thread. A conversation ID names a chat session. A THREAD Run ID names one unit of work.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are used in the RFC 2119 sense.
 
@@ -56,7 +56,7 @@ Cardinality of conversation and workflow is many-to-many. Implementations MUST s
 ### 2.3 Telemetry names
 
 - Spans for `invoke_agent`, `execute_tool`, MCP, and A2A MUST carry `gen_ai.run.id` when a workflow ID exists. This name tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5). It MAY be renamed if upstream picks another name. Upstream OpenTelemetry has not merged that attribute as of this draft.
-- Custom THREAD fields MUST use the vendor-neutral `thread.*` namespace, currently `thread.run.parent_id` and `thread.correlation.quality`.
+- Custom THREAD Run ID fields MUST use the vendor-neutral `thread.*` namespace, currently `thread.run.parent_id` and `thread.correlation.quality`.
 - Instrumentation MUST NOT invent a workflow ID. The Control Plane or the application supplies it.
 - When a pause starts a new trace, the resumed span SHOULD link to the earlier span when that context was stored. Query-time join on `gen_ai.run.id` remains valid when the link is missing.
 
@@ -82,15 +82,15 @@ Cardinality of conversation and workflow is many-to-many. Implementations MUST s
 ## 5. Policy, profiles, and human approval
 
 - The existing C×L model is unchanged. C3 and above still require human approval for containment actions.
-- The THREAD profile MUST be explicit in policy input and in gateway config. The default profile is `production`. A missing or unknown profile MUST use production-safe behavior.
-- In `production`, OPA and Cedar MUST deny when THREAD fields are missing, the workflow ID is missing, the token copy does not match, baggage disagrees with the token, NHI proofing failed, the chain is broken, depth is exceeded, or a recorded approval is bound to a different workflow ID.
-- In `dev`, THREAD fields are still required. A baggage mismatch is flagged and does not by itself deny the call.
-- Legacy PDP inputs with no THREAD fields are allowed only in an explicit `legacy` or `test` profile, so the existing C×L suite stays valid. The `production` profile MUST deny when THREAD fields are missing.
+- The THREAD Run ID profile MUST be explicit in policy input and in gateway config. The default profile is `production`. A missing or unknown profile MUST use production-safe behavior.
+- In `production`, OPA and Cedar MUST deny when THREAD Run ID fields are missing, the workflow ID is missing, the token copy does not match, baggage disagrees with the token, NHI proofing failed, the chain is broken, depth is exceeded, or a recorded approval is bound to a different workflow ID.
+- In `dev`, THREAD Run ID fields are still required. A baggage mismatch is flagged and does not by itself deny the call.
+- Legacy PDP inputs with no THREAD Run ID fields are allowed only in an explicit `legacy` or `test` profile, so the existing C×L suite stays valid. The `production` profile MUST deny when THREAD Run ID fields are missing.
 - The gateway always sets `thread_required` and `thread_profile` on a live request.
 - Human approvals MUST be recorded against the workflow ID so they survive an async gap that starts a new trace.
 - The run ID on a span is a correlation attribute. The PDP MAY read the trusted token copy in order to bind the chain and the approval. It MUST NOT treat baggage as an authorization input.
 
-| Profile | Missing THREAD fields | Baggage/token mismatch |
+| Profile | Missing THREAD Run ID fields | Baggage/token mismatch |
 |---|---|---|
 | `production` (default) | Deny | Deny |
 | `dev` | Deny | Flag on the audit record and span event |
@@ -134,10 +134,10 @@ C3 and above write actions MUST NOT run on an observe-only SaaS path.
 
 ## 10. Design answers
 
-These answers close the open questions from the first THREAD draft.
+These answers close the open questions from the first THREAD Run ID draft.
 
 1. Keep the token claim name `thread.run_id` for now. It is provisional. Revisit it if a registered claim URI is needed for production.
 2. The token is always authoritative. Nothing is authorized from baggage. A `dev` or `test` profile flags a baggage/token mismatch on the audit record and as a span event. The `production` profile denies the mismatch. The profile is explicit in policy input and config, and the default is production-safe.
-3. Legacy PDP inputs with no THREAD fields are allowed only in an explicit `test` or `legacy` profile, so the existing C×L suite stays valid. The `production` profile denies when THREAD fields are missing.
+3. Legacy PDP inputs with no THREAD Run ID fields are allowed only in an explicit `test` or `legacy` profile, so the existing C×L suite stays valid. The `production` profile denies when THREAD Run ID fields are missing.
 4. Keep the maximum delegation depth at 8. That value is the documented, configurable default.
 5. Keep `gen_ai.run.id` as the attribute name. It tracks the CoSAI/OTel ask (open-telemetry/semantic-conventions-genai, CoSAI #739 ask 5) and may be renamed if upstream picks another name.

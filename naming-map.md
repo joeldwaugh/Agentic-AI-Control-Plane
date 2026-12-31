@@ -7,7 +7,7 @@ This repository uses a two-layer naming convention.
 | Public names | Wardthread, Proofthread, Chartthread, Guardloom, Lurethread |
 | Code names | `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, `thread_lure` |
 
-This repository holds the Holdthread architecture paper, THREAD specification, and shared contracts. Wardthread is the runtime trust boundary and gateway in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph. Guardloom and Lurethread follow in later work.
+This repository holds the THREAD Architecture paper, the THREAD Run ID specification, and shared contracts. Wardthread is the runtime trust boundary and gateway in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread is the proofing framework and testbed in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Chartthread is the Cyber Knowledge Graph in [joeldwaugh/thread-chart](https://github.com/joeldwaugh/thread-chart). Guardloom is the Agentic SOC in [joeldwaugh/thread-loom](https://github.com/joeldwaugh/thread-loom). Lurethread is the honeypot and deception capability inside Guardloom.
 
 The Wardthread distribution is `thread-ward`. The import package is `thread_ward`. Source lives in `thread-ward/src/thread_ward/` in that repository. Runtime and admission policies live in `thread-ward/policies/`.
 
@@ -50,7 +50,7 @@ Schema `$id` values stay unchanged:
 
 [`contracts/registry.json`](contracts/registry.json) maps every current and legacy schema identifier to its owner. Readers accept both values during the compatibility period. New output uses the canonical identifier. Signed records are never rewritten.
 
-Chartthread (`joeldwaugh/thread-chart` at `63af0b0116326a92652502c704a4b46a25d089e7`) and Guardloom (`joeldwaugh/thread-loom` at `e61bb6ae61b456ce6bbe0e9e413962d43c343536`) have switched to the THREAD identifiers. Those mappings are marked switched. Legacy identifiers remain accepted aliases:
+Chartthread (`joeldwaugh/thread-chart` at `63af0b0116326a92652502c704a4b46a25d089e7`) and Guardloom (`joeldwaugh/thread-loom` at `e61bb6ae61b456ce6bbe0e9e413962d43c343536`) have switched to the THREAD Architecture identifiers. Those mappings are marked switched. Legacy identifiers remain accepted aliases:
 
 | Consumer | Legacy identifier | Canonical identifier |
 |---|---|---|
