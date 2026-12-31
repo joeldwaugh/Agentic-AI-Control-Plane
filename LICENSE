@@ -19,7 +19,6 @@ file.
      proofing-testbed/schemas/
      contracts/
      contracts.lock.json
-     thread-ward/
      proofing-testbed/scripts/
      proofing-testbed/tests/
      proofing-testbed/fixtures/
@@ -67,6 +66,8 @@ file.
      THIRD-PARTY-NOTICES.md
      thread-spec.md
      chartthread-audit-ref-contract.md
+     naming-map.md
+     thread-ward/README.md
 
    The full license text is in LICENSE-CC-BY-NC-4.0.
    https://creativecommons.org/licenses/by-nc/4.0/

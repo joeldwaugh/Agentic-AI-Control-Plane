@@ -19,49 +19,36 @@ The CI workflow runs on every pull request, on every push to `main`, and when st
 
 The **security-scan** workflow runs on the same events, and weekly. The **scorecard** workflow runs on the same events and publishes results only from `main`. Neither is a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
 
-Wardthread suites run from `thread-ward/`. The required Proofthread suites install `thread-proof` at commit `92d51cb00a44a0953272302bceebf9ac8664fb8f` and run that checkout. Each suite has its own pass or fail result. CI also lints the workflow files with zizmor.
+This repository is the Holdthread umbrella. Wardthread suites run in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Proofthread suites run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Control Plane CI keeps the umbrella checks.
 
 | Job | What it runs | Artifact |
 |---|---|---|
-| zizmor | offline zizmor 1.34.0 audit of `.github/workflows` and `.github/actions` | `zizmor-results` |
-| OPA runtime | `opa check --strict` and `opa test` for the runtime policy | `opa-runtime-results` |
-| OPA admission | `opa check --strict` and `opa test` for the admission policy | `opa-admission-results` |
-| pytest | the Proofthread pytest suite | `pytest-results` |
-| Ward pytest | the Wardthread pytest suite | `ward-pytest-results` |
-| Workbench starter validation | schema check of `fixtures/workbench/starter-manifest.json` | `workbench-starter-results` |
-| PEP both gates | `proofing gate ... --pep both` | `pep-both-results` |
-| Ward PEP both gates | Wardthread runtime and admission cases through OPA and Cedar together | `ward-pep-both-results` |
-| CLI smoke | the remaining `test.sh` CLI checks, including `--pep both` | `cli-smoke-results` |
-| skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
-| package | build the `thread-ward` wheel and sdist, install `thread-ward` alone, and fail if it imports Proofthread | `package-results` |
+| zizmor | offline zizmor 1.34.0 audit of `.github/workflows` | `zizmor-results` |
+| contracts | canonical contract schemas, registry identifiers, and representative fixtures under old and new schema identifiers | `contracts-results` |
+| relative links | relative Markdown links resolve inside this repository | `relative-links-results` |
+| license-map coverage | every tracked file matches the dual-licence map | `license-map-results` |
 | contract copies | canonical contract schemas match `contracts.lock.json`, and representative fixtures validate under old and new schema identifiers | `contract-copies-results` |
-| CI summary | combined counts for the commit | `ci-summary` |
+| CI summary | combined counts for the remaining umbrella suites; fails closed if any needed job or artifact is missing or failed | `ci-summary` |
 
 The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `language-coverage-results`, `issue-sync-results`, and `security-scan-summary`. The scorecard workflow writes `scorecard-results`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs the issue-sync unit tests on every security-scan, dry-runs the root-cause mapping on pull requests, and updates GitHub Issues on `main`, the weekly schedule, and `workflow_dispatch`.
 
 Advisory SkillTrace and MaliciousAgentSkillsBench workflows run in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). They are not Control Plane required checks.
 
-CI uses Python 3.12, OPA 1.23.3, and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
+CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 
 Machine-readable files in the artifacts:
 
-- pytest: `pytest.xml` (JUnit XML)
-- Ward pytest: `ward-pytest.xml` (JUnit XML)
-- OPA: `opa-test.json` and `opa-test.verbose.txt`
 - zizmor: `zizmor.json` and `zizmor.sarif`
 - other suites: `checks.json`
-- skill-detonation: per-sample `verdict.json`, `plan.json`, `trace.jsonl`, `coverage.json`, `samples.json`, and per-sample stdout/stderr tails
-- oscal-export: `oscal/assessment-results.json`, `oscal/assessment-plan.json`, `oscal/wardthread-component-definition.json`, and `oscal/internal-results.json`
 - every suite: `counts.json`
 
 ## How to run the same checks locally
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -e "./thread-ward[test]"
-cd thread-ward
-python -m pytest -v
+python3 .github/scripts/check-contract-copies.py --root .
+python3 .github/scripts/validate-contract-fixtures.py
+python3 .github/scripts/check-relative-links.py --root .
+python3 .github/scripts/check-license-map.py --root .
 ```
 
 Local runs help you debug. They do not replace a CI run when you publish a result.

@@ -1,7 +1,9 @@
-# thread-ward
+# Wardthread moved
 
-Wardthread runtime package. Import name `thread_ward`. Distribution name `thread-ward`.
+The Wardthread runtime now lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
 
-This package holds THREAD identity, the tool gateway, signing, and the runtime and admission policies. Proofthread depends on it. Compatibility aliases `proofing.<module>` and `thread_proof.<module>` ship only in the Proofthread distribution.
+This directory is a pointer only. The package, policies, and tests were removed from the Control Plane repository.
 
-Licence: Apache-2.0. See the repository LICENSE.
+Proofthread lives in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof).
+
+Shared THREAD contract schemas remain in [`../contracts/`](../contracts/README.md). The architecture paper and THREAD specification remain in this repository.

@@ -14,16 +14,13 @@ The repository itself stays dual-licensed: Apache-2.0 for code, policies, and sc
 
 None. No third-party source, schema dump, or dataset is committed.
 
-## Runtime and test dependencies (`thread-ward/pyproject.toml`)
+## CI contract-validation dependency
+
+Wardthread runtime dependencies now live in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). This repository still installs jsonschema in CI to validate `contracts/`.
 
 | Component | Role | License | Attribution |
 |---|---|---|---|
-| [jsonschema](https://github.com/python-jsonschema/jsonschema) | JSON Schema validation | MIT | Copyright jsonschema contributors |
-| [cedarpy](https://github.com/k9securityio/cedar-py) | Cedar policy evaluation | Apache-2.0 | k9securityio; Cedar engine from [cedar-policy/cedar](https://github.com/cedar-policy/cedar) (Apache-2.0) |
-| [cryptography](https://github.com/pyca/cryptography) | Ed25519 signing, JWT-SVID and token-exchange JWS | Apache-2.0 OR BSD-3-Clause | PyCA |
-| [PyYAML](https://pyyaml.org/) | Tool Card and Sigma YAML | MIT | Copyright Kirill Simonov and PyYAML contributors |
-| [pytest](https://github.com/pytest-dev/pytest) | Test runner (`[test]` extra) | MIT | pytest-dev |
-| [hatchling](https://github.com/pypa/hatch) | Build backend | MIT | PyPA |
+| [jsonschema](https://github.com/python-jsonschema/jsonschema) | JSON Schema validation of shared THREAD contracts | MIT | Copyright jsonschema contributors |
 
 ## Optional extras (not installed by default, not vendored)
 

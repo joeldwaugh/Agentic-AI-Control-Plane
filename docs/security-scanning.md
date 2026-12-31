@@ -70,10 +70,11 @@ Benign fixtures stay in scope.
 | [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; SARIF only | All Scorecard findings |
 | [Dependabot](https://docs.github.com/en/code-security/dependabot) | GitHub service | Weekly version updates for pip, Actions, and Docker | Not a CI gate | Update PRs |
 
-Python dependencies are version ranges in `thread-ward/pyproject.toml`.
-There is no hashed lockfile. CI resolves the extras into a temporary freeze
-file for OSV-Scanner and pip-audit. That freeze is an artifact, not a
-committed lockfile.
+This umbrella repository no longer vendors a Python package. CI installs
+`jsonschema` for contract validation and resolves that environment into a
+temporary freeze file for OSV-Scanner and pip-audit. That freeze is an
+artifact, not a committed lockfile. Wardthread dependency scanning lives in
+[joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
 
 GitHub dependency review needs the repository dependency graph. If that
 setting is off, the workflow records the API failure and falls back to a
@@ -128,8 +129,9 @@ root-cause mapping. Pushes to `main`, the weekly schedule, and
 
 ### Dismissing a false positive
 
-The Semgrep Telegram-key hits in `thread-ward/policies/admission/cases.json` and
-`thread-ward/policies/admission/admission_test.rego` are false positives. The historical gitleaks `a.token` hit in Proofthread `cli.py` moved with thread-proof. The sync job closes those
+The Semgrep Telegram-key hits that lived in Wardthread admission fixtures
+moved with [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
+The historical gitleaks `a.token` hit in Proofthread `cli.py` moved with thread-proof. The sync job closes those
 issues with the `false-positive` label and the baseline reason. To dismiss
 another finding:
 
