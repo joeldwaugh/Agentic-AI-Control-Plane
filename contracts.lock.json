@@ -27,7 +27,7 @@
     },
     {
       "path": "contracts/schemas/gateway-audit-event.schema.json",
-      "source_repo": "joeldwaugh/Guardloom",
+      "source_repo": "joeldwaugh/thread-loom",
       "source_path": "schemas/gateway-audit-event.schema.json",
       "source_commit": "1227ac4c9245573ca908fe364b2815fad85d01d5",
       "source_sha256": "1aba89c7947b41c653bcfc21bbc657afa782b444b3f96d529d205478f006dcd6",

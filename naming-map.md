@@ -20,8 +20,8 @@ The Proofthread distribution is `thread-proof`. The import package is `thread_pr
 | Retired name | Current name | Notes |
 |---|---|---|
 | `Agentic-AI-Control-Plane` | `thread-architecture` | GitHub repository rename. The old URL redirects. Do not reuse `Agentic-AI-Control-Plane` as a new repository name. |
-
-Chartthread (`Cyber-Knowledge-Graph`) and Guardloom keep their current repository names in this phase.
+| `Cyber-Knowledge-Graph` | `thread-chart` | GitHub repository rename. The old URL redirects. Do not reuse `Cyber-Knowledge-Graph` as a new repository name. |
+| `Guardloom` | `thread-loom` | Retired repository slug only. The public product name stays Guardloom. The old URL redirects. Do not reuse `Guardloom` as a new repository name. |
 
 ## Frozen wire identifiers
 
@@ -50,7 +50,7 @@ Schema `$id` values stay unchanged:
 
 [`contracts/registry.json`](contracts/registry.json) maps every current and legacy schema identifier to its owner. Readers accept both values during the compatibility period. New output uses the canonical identifier. Signed records are never rewritten.
 
-Chartthread (`joeldwaugh/Cyber-Knowledge-Graph` at `63af0b0116326a92652502c704a4b46a25d089e7`) and Guardloom (`joeldwaugh/Guardloom` at `e61bb6ae61b456ce6bbe0e9e413962d43c343536`) have switched to the THREAD identifiers. Those mappings are marked switched. Legacy identifiers remain accepted aliases:
+Chartthread (`joeldwaugh/thread-chart` at `63af0b0116326a92652502c704a4b46a25d089e7`) and Guardloom (`joeldwaugh/thread-loom` at `e61bb6ae61b456ce6bbe0e9e413962d43c343536`) have switched to the THREAD identifiers. Those mappings are marked switched. Legacy identifiers remain accepted aliases:
 
 | Consumer | Legacy identifier | Canonical identifier |
 |---|---|---|

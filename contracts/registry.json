@@ -83,10 +83,10 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536",
       "consumer_pin": {
-        "repo": "joeldwaugh/Guardloom",
+        "repo": "joeldwaugh/thread-loom",
         "path": "schemas/gateway-audit-event.schema.json",
         "source_repo": "joeldwaugh/thread-architecture",
         "source_path": "contracts/schemas/gateway-audit-event.schema.json",
@@ -103,10 +103,10 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536",
       "consumer_pin": {
-        "repo": "joeldwaugh/Guardloom",
+        "repo": "joeldwaugh/thread-loom",
         "path": "schemas/gateway-audit-event.schema.json",
         "source_repo": "joeldwaugh/thread-architecture",
         "source_path": "contracts/schemas/gateway-audit-event.schema.json",
@@ -123,7 +123,7 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -134,7 +134,7 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -145,7 +145,7 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -156,7 +156,7 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -167,7 +167,7 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -178,7 +178,7 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -189,7 +189,7 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -200,7 +200,7 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -211,7 +211,7 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -222,7 +222,7 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Guardloom",
+      "consumer_repo": "joeldwaugh/thread-loom",
       "consumer_commit": "e61bb6ae61b456ce6bbe0e9e413962d43c343536"
     },
     {
@@ -233,7 +233,7 @@
       "legacy": true,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Cyber-Knowledge-Graph",
+      "consumer_repo": "joeldwaugh/thread-chart",
       "consumer_commit": "63af0b0116326a92652502c704a4b46a25d089e7"
     },
     {
@@ -245,7 +245,7 @@
       "kind": "prefix",
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Cyber-Knowledge-Graph",
+      "consumer_repo": "joeldwaugh/thread-chart",
       "consumer_commit": "63af0b0116326a92652502c704a4b46a25d089e7"
     },
     {
@@ -256,7 +256,7 @@
       "legacy": false,
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Cyber-Knowledge-Graph",
+      "consumer_repo": "joeldwaugh/thread-chart",
       "consumer_commit": "63af0b0116326a92652502c704a4b46a25d089e7"
     },
     {
@@ -268,7 +268,7 @@
       "kind": "prefix",
       "pending_in_consumers": false,
       "status": "switched",
-      "consumer_repo": "joeldwaugh/Cyber-Knowledge-Graph",
+      "consumer_repo": "joeldwaugh/thread-chart",
       "consumer_commit": "63af0b0116326a92652502c704a4b46a25d089e7"
     }
   ]
