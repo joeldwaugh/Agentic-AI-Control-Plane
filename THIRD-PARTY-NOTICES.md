@@ -2,7 +2,7 @@
 
 This file inventories every third-party dependency, vendored file, dataset, and referenced framework used or cited by this repository. Every reuse of someone else's open source is credited here.
 
-This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelemetry, NIST, CoSAI, OWASP, CISA KEV, AgentDojo, or τ-bench data or code. Technique identifiers, control names, and short citations appear in the architecture prose. The companion [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) repository fetches public framework files at load time; its `sources/` directory is not copied here.
+This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelemetry, NIST, CoSAI, OWASP, CISA KEV, AgentDojo, or τ-bench data or code. Technique identifiers, control names, and short citations appear in the architecture prose. The companion [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/thread-chart) repository fetches public framework files at load time; its `sources/` directory is not copied here.
 
 There is no `sources/` directory in this repository. Synthetic Proofthread corpora now live in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) and are not third-party datasets.
 
@@ -110,7 +110,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 
 | Repository | Relationship | License |
 |---|---|---|
-| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Read-only graph adapter and T2 Tool Card source format | Apache-2.0 for code; CC BY-NC 4.0 for docs. See that repo's `THIRD-PARTY-NOTICES.md`. |
+| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/thread-chart) | Read-only graph adapter and T2 Tool Card source format | Apache-2.0 for code; CC BY-NC 4.0 for docs. See that repo's `THIRD-PARTY-NOTICES.md`. |
 | This repository's Proofing Framework workbench on the public site | Browser teaching tool that exports a starter bundle manifest | Same dual license as this repo |
 
 ## Marks

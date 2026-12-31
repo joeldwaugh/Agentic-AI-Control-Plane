@@ -10,8 +10,8 @@ Phase 3 of the THREAD Architecture restructure recorded Chartthread and Guardloo
 
 | Consumer | Repository | Merge commit | Status |
 |---|---|---|---|
-| Chartthread | `joeldwaugh/Cyber-Knowledge-Graph` | `63af0b0116326a92652502c704a4b46a25d089e7` | switched |
-| Guardloom | `joeldwaugh/Guardloom` | `e61bb6ae61b456ce6bbe0e9e413962d43c343536` | switched |
+| Chartthread | `joeldwaugh/thread-chart` | `63af0b0116326a92652502c704a4b46a25d089e7` | switched |
+| Guardloom | `joeldwaugh/thread-loom` | `e61bb6ae61b456ce6bbe0e9e413962d43c343536` | switched |
 
 Legacy identifiers stay listed as accepted aliases. Guardloom also holds a byte-identical pinned copy of `contracts/schemas/gateway-audit-event.schema.json` from Control Plane `a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9` (SHA-256 `38a9c09ef567da2862148b112b562b08ec36b62612d5c32a71f26a9acc08cf6e`). The outpace lab schemas were not moved and are not listed here.
 
